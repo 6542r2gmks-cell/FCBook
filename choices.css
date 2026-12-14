@@ -1,0 +1,7 @@
+.run .footer button.settings{display:inline;padding:4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;box-shadow:none;width:auto}
+#choiceDialog{max-width:min(90vw,450px);max-height:89dvh;border:none;border-radius:18px;color:#16375a;background:white;padding:22px;font:16px/1.4 system-ui,sans-serif;text-align:left}
+#choiceDialog::backdrop{background:#0d2845aa}
+#choiceDialog p,#choiceDialog h3{margin:10px 0;text-align:left;color:#173451}
+#choiceDialog button{background:#123b62;color:white;border-radius:12px;font:700 16px system-ui;padding:12px;min-height:44px;border:0;cursor:pointer;margin:7px 5px 5px 0;width:auto}
+#choiceDialog :is(input,select){font:inherit;border:1px solid #96acc2;padding:9px;width:100%;border-radius:8px;margin:5px 0}
+#choiceDialog label{display:block;margin:10px 0}

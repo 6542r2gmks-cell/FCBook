@@ -2,20 +2,14 @@
 
 <html lang="en">
 <head>
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "w6qgve6wev");
-</script>
+    
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>The Great Refinery Run: A Fueling Curiosity Game</title>
     
     <link rel="canonical" href="https://www.fuelingcuriosity.com/game.html">
     
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛽️</text></svg>">
+    <link rel="icon" href="media/icon.svg">
 
     <meta name="description" content="Play The Great Refinery Run! An interactive STEM game that puts you in the control room. Learn petroleum refining, distillation, and gasoline blending with this engaging companion to the book Fueling Curiosity.">
     <meta name="author" content="Taylor Bloomquist">
@@ -55,29 +49,37 @@
     }
     </script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-
-    <script>
-      window.__GAME_STAGING__ = /(?:\/staging\/|game-next\.html$)/i.test(window.location.pathname);
-
-      if (!window.__GAME_STAGING__) {
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function(){ window.dataLayer.push(arguments); };
-
-        const gaScript = document.createElement('script');
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-9HQSSELPK5';
-        document.head.appendChild(gaScript);
-
-        window.gtag('js', new Date());
-        window.gtag('config', 'G-9HQSSELPK5');
-      }
-    </script>
-
+    <script src="matter-0.19.0.min.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js"></script>
-</head>
-<body>
+    <link rel="stylesheet" href="run.css?v=523">
+    <script src="script.js?v=523"></script>
+<style id="paperStyle50">#print50{display:none}
+@page{size:letter portrait;margin:.4in}
+@media print{body.run:has(#print50)>:not(#print50){display:none!important}html:has(#print50),body:has(#print50){display:block!important;background:#fff!important;overflow:visible!important;height:auto!important;width:auto!important;margin:0!important;padding:0!important}#print50{display:block!important}}
+#print50{font:11pt/1.36 Arial,sans-serif;color:#143556;text-align:left;max-width:7.6in;margin:auto}
+#diploma50{text-align:center;padding:22pt;border:5pt double #156e72;break-inside:avoid}
+#diploma50 h1{font:700 25pt Georgia,serif;margin:7pt 0}
+#diploma50 h2{font:700 13pt Arial;color:#116961;margin:5pt}
+#diploma50 p{font:11pt/1.35 Arial;margin:10pt auto;max-width:420pt}
+#diploma50 .seal50{letter-spacing:3pt;font-weight:bold;color:#925316}
+#diploma50 .name50{font:italic bold 22pt Georgia;color:#12345a;overflow-wrap:anywhere}
+#diploma50 h3{font:700 13pt Arial;margin:6pt;color:#975413}
+#diploma50 ol{display:grid;grid-template-columns:1fr 1fr;gap:6pt 20pt;text-align:left;font:10pt/1.3 Arial;padding-left:18pt;margin:14pt auto}
+#diploma50 li{padding:0 2pt}
+#diploma50 .numbers50,#diploma50 .ribbons50{font:bold 10.5pt/1.55 Arial;border-block:1pt solid #aed2d5;padding:9pt;color:#036861}
+#diploma50 small{font:9pt Arial;color:#354b5e}
+#sheet50{padding:12pt}
+</style><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="choices.css"><script defer src="measure.js?v=524"></script></head>
+<body class="run" data-level="0">
+<header id="deck" hidden>
+ <button id="atlas" aria-label="Refinery map and badges">Map <b id="count"></b></button>
+ <div id="route"><b id="levelMode"></b><strong id="cargo"></strong><div id="rail" aria-label="Journey progress"></div></div>
+ <button id="help" aria-label="How to play this unit">?</button><button id="speak" aria-label="Read instructions aloud">🔊</button>
+ <button id="pause" aria-label="Pause, hints and settings">Ⅱ</button>
+</header>
+<div id="notice" role="status"></div>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="panelTop"><strong id="panelTitle"></strong><button id="resume">Resume</button></div><div id="panelBody"></div></dialog>
+
 
 <!-- 
   Hello World! 👋
@@ -88,7 +90,7 @@
   I invite your feedback, critiques, feature requests, questions, or whatever else is on your mind. Let's make it fun! 🛢️🔬
 -->
 
-<main id="game-container">
+<main id="game-container" aria-label="The Great Refinery Run">
 
 <!-- Fun Fact Overlay (appears between phases) -->
 <div id="fun-fact-overlay" class="fun-fact-overlay" aria-live="polite">
@@ -101,152 +103,128 @@
         <button id="fun-fact-next-btn" class="btn interactive-element" type="button" onclick="Game.nextFact()">Next</button>
         <button id="fun-fact-close-btn" class="btn btn-game interactive-element" type="button" onclick="Game.closeFactsBrowser()">Close</button>
     </div>
-    <span id="fun-fact-tap" class="fun-fact-tap">Tap anywhere to continue</span>
+    <span id="fun-fact-tap" class="fun-fact-tap" role="button" tabindex="0">Continue</span><div id="fact-tools"><button id="expand" aria-controls="fun-fact-text">Tell me more</button><button id="sayFact"><span aria-hidden="true">🔊</span> Listen</button></div>
 </div>
 <!-- PHASE 0: Splash Screen -->
 <section id="phase-0" class="screen active splash-screen" aria-labelledby="splash-title">
 
-    <div class="splash-emojis" aria-hidden="true">
-        <span class="splash-emoji se1">🛢️</span>
-        <span class="splash-emoji se2">⛽</span>
-        <span class="splash-emoji se3">✈️</span>
-        <span class="splash-emoji se4">🚛</span>
-        <span class="splash-emoji se5">🔥</span>
-        <span class="splash-emoji se6">🧪</span>
-    </div>
-
-    <div class="splash-badge">⚙️ Interactive STEM Adventure</div>
-
-    <h1 id="splash-title" class="splash-title">The Great<br>Refinery Run</h1>
-
-    <p class="splash-subtitle">From Crude to Consumer —<br>guide oil through every step of the refinery!</p>
-
-    <div class="splash-pipeline" aria-hidden="true">
-        <span>🛢️</span>
-        <span class="pipe-arrow">→</span>
-        <span>🏭</span>
-        <span class="pipe-arrow">→</span>
-        <span>⛽</span>
-        <span class="pipe-arrow">→</span>
-        <span>🚛</span>
-    </div>
-
-    <div class="splash-actions">
+<div class="hero50"><a class="home51 outside50" href="index.html" aria-label="Home at FuelingCuriosity.com"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.3" d="M2 11L12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg>FuelingCuriosity.com</a><h1 class="splash-title" id="splash-title">The Great <br>Refinery Run</h1>
+<svg id="sky50" viewBox="0 0 600 206" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="evening50" x2="0" y2="1"><stop stop-color="#10375b"/><stop offset=".46" stop-color="#4584a4"/><stop offset=".81" stop-color="#ffbf83"/><stop offset="1" stop-color="#e99673"/></linearGradient>
+<linearGradient id="steel50"><stop stop-color="#356584"/><stop offset=".4" stop-color="#d2ecec"/><stop offset=".67" stop-color="#81b6cb"/><stop offset="1" stop-color="#205478"/></linearGradient>
+<linearGradient id="sea50" x2="0" y2="1"><stop stop-color="#2397a9"/><stop offset="1" stop-color="#10375b"/></linearGradient>
+<path id="cloud50" d="M0 0Q2 -9 16 -8Q27 -27 50 -13Q66 -16 71 -6Q84 -7 90 0Z"/>
+</defs>
+<path fill="url(#evening50)" d="M0 0H600V174H0Z"/>
+<circle cx="384" cy="103" r="54" fill="#ffda88" opacity=".21"/><circle cx="384" cy="103" r="40" fill="#fff0b1"/>
+<g fill="#fdf3d9" opacity=".47" class="breeze50"><use href="#cloud50" x="33" y="73"/><use href="#cloud50" x="290" y="48"/><use href="#cloud50" x="482" y="77"/></g>
+<g fill="none" stroke="#fff4d4" stroke-width="2"><path d="M382 58q5 -3 9 3q3 -6 10 -5M406 43q4 -2 7 3q2 -6 9 -4"/></g>
+<g fill="#315875" opacity=".85"><path d="M0 169v-16h12v16Z"/><path d="M16 169v-39h12v39Z"/><path d="M16 165v-67h4v67Z"/><path d="M32 169v-26h12v26Z"/><path d="M48 169v-49h12v49Z"/><path d="M64 169v-36h12v36Z"/><path d="M64 165v-64h4v64Z"/><path d="M80 169v-23h12v23Z"/><path d="M96 169v-46h12v46Z"/><path d="M112 169v-33h12v33Z"/><path d="M112 165v-61h4v61Z"/><path d="M128 169v-20h12v20Z"/><path d="M144 169v-43h12v43Z"/><path d="M160 169v-30h12v30Z"/><path d="M160 165v-58h4v58Z"/><path d="M176 169v-17h12v17Z"/><path d="M192 169v-40h12v40Z"/><path d="M208 169v-27h12v27Z"/><path d="M208 165v-55h4v55Z"/><path d="M224 169v-50h12v50Z"/><path d="M240 169v-37h12v37Z"/><path d="M256 169v-24h12v24Z"/><path d="M256 165v-52h4v52Z"/><path d="M272 169v-47h12v47Z"/><path d="M288 169v-34h12v34Z"/><path d="M304 169v-21h12v21Z"/><path d="M304 165v-49h4v49Z"/><path d="M320 169v-44h12v44Z"/><path d="M336 169v-31h12v31Z"/><path d="M352 169v-18h12v18Z"/><path d="M352 165v-46h4v46Z"/><path d="M368 169v-41h12v41Z"/><path d="M384 169v-28h12v28Z"/><path d="M400 169v-51h12v51Z"/><path d="M400 165v-79h4v79Z"/><path d="M416 169v-38h12v38Z"/><path d="M432 169v-25h12v25Z"/><path d="M448 169v-48h12v48Z"/><path d="M448 165v-76h4v76Z"/><path d="M464 169v-35h12v35Z"/><path d="M480 169v-22h12v22Z"/><path d="M496 169v-45h12v45Z"/><path d="M496 165v-73h4v73Z"/><path d="M512 169v-32h12v32Z"/><path d="M528 169v-19h12v19Z"/><path d="M544 169v-42h12v42Z"/><path d="M544 165v-70h4v70Z"/><path d="M560 169v-29h12v29Z"/><path d="M576 169v-16h12v16Z"/><path d="M592 169v-39h12v39Z"/><path d="M592 165v-67h4v67Z"/></g><g transform="translate(105 128)"><path d="M0 0l34.0 -12L68 0Z" fill="#d8f2f3"/><rect width="68" height="43" fill="url(#steel50)"/><path d="M0 2h68M0 12h68" stroke="#285575" stroke-width="3"/></g><g transform="translate(456 116)"><path d="M0 0l44.0 -12L88 0Z" fill="#d8f2f3"/><rect width="88" height="55" fill="url(#steel50)"/><path d="M0 2h88M0 12h88" stroke="#285575" stroke-width="3"/></g><g transform="translate(517 136)"><path d="M0 0l40.0 -12L80 0Z" fill="#d8f2f3"/><rect width="80" height="35" fill="url(#steel50)"/><path d="M0 2h80M0 12h80" stroke="#285575" stroke-width="3"/></g><g transform="translate(5 144)"><path d="M0 0l29.0 -12L58 0Z" fill="#d8f2f3"/><rect width="58" height="27" fill="url(#steel50)"/><path d="M0 2h58M0 12h58" stroke="#285575" stroke-width="3"/></g><g transform="translate(145 79)"><rect width="22" height="108" rx="11.0" fill="url(#steel50)" stroke="#113b5a" stroke-width="2"/><path d="M11.0 0v-9" stroke="#173b55" stroke-width="3"/><circle cx="11.0" cy="-10" r="3.2" fill="#ff915e" class="lamp50"/><path d="M19 14V88" stroke="#1f4865" stroke-width="3"/><path d="M-6 18h34" stroke="#103752" stroke-width="5"/><path d="M-5 16v-5h32v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 12v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 39h34" stroke="#103752" stroke-width="5"/><path d="M-5 37v-5h32v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 33v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 60h34" stroke="#103752" stroke-width="5"/><path d="M-5 58v-5h32v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 54v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 81h34" stroke="#103752" stroke-width="5"/><path d="M-5 79v-5h32v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 75v4m9 -4v4m9 -4v4" stroke="#ffe29f"/></g><g transform="translate(204 33)"><rect width="32" height="154" rx="16.0" fill="url(#steel50)" stroke="#113b5a" stroke-width="2"/><path d="M16.0 0v-9" stroke="#173b55" stroke-width="3"/><circle cx="16.0" cy="-10" r="3.2" fill="#ff915e" class="lamp50"/><path d="M29 14V134" stroke="#1f4865" stroke-width="3"/><path d="M-6 18h44" stroke="#103752" stroke-width="5"/><path d="M-5 16v-5h42v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 12v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 39h44" stroke="#103752" stroke-width="5"/><path d="M-5 37v-5h42v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 33v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 60h44" stroke="#103752" stroke-width="5"/><path d="M-5 58v-5h42v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 54v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 81h44" stroke="#103752" stroke-width="5"/><path d="M-5 79v-5h42v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 75v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 102h44" stroke="#103752" stroke-width="5"/><path d="M-5 100v-5h42v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 96v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 123h44" stroke="#103752" stroke-width="5"/><path d="M-5 121v-5h42v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 117v4m9 -4v4m9 -4v4" stroke="#ffe29f"/></g><g transform="translate(258 66)"><rect width="23" height="121" rx="11.5" fill="url(#steel50)" stroke="#113b5a" stroke-width="2"/><path d="M11.5 0v-9" stroke="#173b55" stroke-width="3"/><circle cx="11.5" cy="-10" r="3.2" fill="#ff915e" class="lamp50"/><path d="M20 14V101" stroke="#1f4865" stroke-width="3"/><path d="M-6 18h35" stroke="#103752" stroke-width="5"/><path d="M-5 16v-5h33v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 12v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 39h35" stroke="#103752" stroke-width="5"/><path d="M-5 37v-5h33v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 33v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 60h35" stroke="#103752" stroke-width="5"/><path d="M-5 58v-5h33v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 54v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 81h35" stroke="#103752" stroke-width="5"/><path d="M-5 79v-5h33v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 75v4m9 -4v4m9 -4v4" stroke="#ffe29f"/></g><g transform="translate(302 102)"><rect width="18" height="85" rx="9.0" fill="url(#steel50)" stroke="#113b5a" stroke-width="2"/><path d="M9.0 0v-9" stroke="#173b55" stroke-width="3"/><circle cx="9.0" cy="-10" r="3.2" fill="#ff915e" class="lamp50"/><path d="M15 14V65" stroke="#1f4865" stroke-width="3"/><path d="M-6 18h30" stroke="#103752" stroke-width="5"/><path d="M-5 16v-5h28v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 12v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 39h30" stroke="#103752" stroke-width="5"/><path d="M-5 37v-5h28v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 33v4m9 -4v4m9 -4v4" stroke="#ffe29f"/></g><g transform="translate(429 82)"><rect width="19" height="105" rx="9.5" fill="url(#steel50)" stroke="#113b5a" stroke-width="2"/><path d="M9.5 0v-9" stroke="#173b55" stroke-width="3"/><circle cx="9.5" cy="-10" r="3.2" fill="#ff915e" class="lamp50"/><path d="M16 14V85" stroke="#1f4865" stroke-width="3"/><path d="M-6 18h31" stroke="#103752" stroke-width="5"/><path d="M-5 16v-5h29v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 12v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 39h31" stroke="#103752" stroke-width="5"/><path d="M-5 37v-5h29v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 33v4m9 -4v4m9 -4v4" stroke="#ffe29f"/><path d="M-6 60h31" stroke="#103752" stroke-width="5"/><path d="M-5 58v-5h29v5" stroke="#ffce68" stroke-width="1.6" fill="none"/><path d="M0 54v4m9 -4v4m9 -4v4" stroke="#ffe29f"/></g><g fill="none" stroke-linejoin="round"><path id="tube50" d="M25 161H186V67H202M241 108H248V141H336V161H576M88 168V121H145M398 159V119H429M287 169V154H363" stroke="#113350" stroke-width="10"/><use href="#tube50" stroke="#eea042" stroke-width="6"/><use href="#tube50" stroke="#fff0a2" stroke-dasharray="11 37" stroke-width="3" class="pipe50"/></g>
+<path d="M0 168H600V178H0Z" fill="#0b2843"/><path d="M0 176H600V206H0Z" fill="url(#sea50)"/>
+<g stroke="#8dd5dd" opacity=".65" stroke-linecap="round"><path d="M17 183h73m38 9h28m25 -11h60m-35 14h32m243 -13h77m-47 9h17M56 198h69m215 -10h69"/></g>
+<g transform="translate(283 145)"><g class="sail50"><path fill="#fff6d5" d="M18 26V9h26v17M14 12V6h35v6"/><path stroke="#224768" stroke-width="4" d="M19 9h7m4 0h6m3 0h6"/><path d="M30 5V-5M55 23V14H144V22M77 14v10m21 -10v10m21 -10v10" fill="none" stroke="#163853" stroke-width="3"/><path fill="#0d2d48" d="M0 22H138l8 -6h26l-18 23H13Z"/><path d="M8 32H160l-7 8H14Z" fill="#fc754f"/><path d="M14 27H132" stroke="#f4cb76" stroke-dasharray="4 6" stroke-width="2"/></g></g>
+</svg><p class="tag50">Follow oil from the well to the customer.<br>Earn your certificate across 16 units.</p>
+<small class="credit50">By Taylor Bloomquist · Inspired by <br><i>Fueling Curiosity: The ABCs of Refining</i></small></div>    <div id="launchNote" role="status"><strong>Waiting for the game to start</strong><p>If this message stays on screen, open the game in Safari or Chrome with JavaScript enabled. File previews may block play.</p></div>
+    <div class="splash-actions" hidden>
+<div id="choose">Choose your difficulty</div>
+<div id="modes" role="group" aria-labelledby="choose">
+<button data-mode="explorer"><strong>Explorer</strong><b>Easy</b><small>More time & hints</small></button>
+<button data-mode="engineer"><strong>Engineer</strong><b>Challenging</b><small>Fewer hints</small></button>
+</div><span id="mode-note" aria-live="polite"></span>
         <button class="btn btn-splash interactive-element" onclick="Game.startOrResume()" aria-label="Start The Great Refinery Run">Start the Run!
         </button>
-        <button class="btn btn-secondary btn-splash-secondary interactive-element" onclick="Game.openFactsBrowser()" aria-label="Browse all refinery fun facts without playing the game">Just the Facts</button>
-    </div>
-
-    <p class="splash-facts-note">Browse every refinery fun fact. No gameplay. No V-804 credit.</p>
-
-    <div class="splash-byline">
-        <p>By <strong>Taylor Bloomquist</strong></p>
-        <p class="splash-copyright">© 2026 Taylor Bloomquist · All rights reserved</p>
-        <p class="splash-tagline">Inspired by <em>Fueling Curiosity: The ABCs of Refining</em></p>
-    </div>
-
+        <button class="btn btn-secondary btn-splash-secondary interactive-element" onclick="Game.openFactsBrowser()" aria-label="Browse all refinery fun facts without playing the game">Just the Facts<span class="more512"> · No gameplay</span></button>
+<div class="nav50"><button id="introHelp">How to play</button><button id="player50">Player 1</button></div>
+<button id="school50">Educator mode</button></div>
 </section>
 
 <!-- PHASE 1: Extraction -->
 
 <section id="phase-1" class="screen" aria-labelledby="phase1-title">
 
-  <h2 id="phase1-title">Phase 1: Extraction</h2>
+  <h2 id="phase1-title">Extract crude oil</h2>
 
-  <div class="extraction-scene" role="img" aria-label="Oil extraction cross-section showing pump jack pulling crude from underground reservoir">
-    
-    <!-- Sky / Surface -->
-    <div class="ext-sky">
-      <div class="ext-sun">☀️</div>
-      <div class="ext-cloud ext-cloud--1">☁️</div>
-    </div>
-
-    <!-- Pump Jack Assembly (above ground) -->
-    <div class="ext-surface">
-      <div id="pumpjack" class="ext-pumpjack interactive-element" role="button" tabindex="0" aria-label="Oil Pumpjack — tap to extract crude oil">
-        <div class="ext-pump-base"></div>
-        <div class="ext-pump-arm" id="pump-arm">
-          <div class="ext-pump-head"></div>
-          <div class="ext-pump-counterweight"></div>
-        </div>
-        <div class="ext-pump-motor"></div>
-      </div>
-    </div>
-
-    <!-- Underground Cross-Section -->
-    <div class="ext-underground">
-      <!-- Wellbore pipe -->
-      <div class="ext-wellbore" id="wellbore">
-        <div class="ext-wellbore-pipe"></div>
-        <!-- Oil bubbles spawn here via JS -->
-      </div>
-
-      <!-- Earth layers -->
-      <div class="ext-layer ext-layer--topsoil"></div>
-      <div class="ext-layer ext-layer--rock"></div>
-      <div class="ext-layer ext-layer--shale"></div>
-      <div class="ext-layer ext-layer--reservoir" id="oil-reservoir">
-        <!-- Animated oil dots in reservoir -->
-        <span class="ext-oil-dot" style="left:15%;top:30%">🟤</span>
-        <span class="ext-oil-dot" style="left:45%;top:50%">🟤</span>
-        <span class="ext-oil-dot" style="left:70%;top:25%">🟤</span>
-        <span class="ext-oil-dot" style="left:30%;top:65%">🟤</span>
-        <span class="ext-oil-dot" style="left:80%;top:55%">🟤</span>
-      </div>
-    </div>
-
-    <!-- Collection Tank + Pipeline (right side) -->
-    <div class="ext-surface-pipe" id="surface-pipe"></div>
-
-    <div class="ext-collection">
-      <div class="ext-tank-label">Storage Tank</div>
-      <div class="tank-container interactive-element" role="button" tabindex="0" aria-label="Crude oil storage tank filling up">
-        <div id="oil-level"></div>
-        </div>
-      <div class="ext-pipeline" id="ext-pipeline">
-        <div class="ext-pipeline-pipe"></div>
-        <div class="ext-pipeline-label">→ To Refinery</div>
-      </div>
-    </div>
-
-
+  <div class="extraction-scene" id="pumpScene" role="group" aria-label="Oil well and storage tank">
+    <svg viewBox="0 0 400 340" aria-hidden="true" width="100%" height="100%">
+      <defs>
+       <linearGradient id="sky42" x2="0" y2="1"><stop stop-color="#57bce8"/><stop offset="1" stop-color="#fff1bc"/></linearGradient>
+       <linearGradient id="tank42"><stop stop-color="#aac7d4"/><stop offset=".34" stop-color="white"/><stop offset="1" stop-color="#9ab2c5"/></linearGradient>
+       <pattern id="sand42" width="26" height="20" patternUnits="userSpaceOnUse"><circle cx="7" cy="4" r="2" fill="#ffdfa0"/><circle cx="20" cy="15" r="4" fill="#192739"/></pattern>
+       <clipPath id="vessel42"><rect x="284" y="92" width="88" height="96" rx="6"/></clipPath>
+      </defs>
+      <rect width="400" height="210" fill="url(#sky42)"/>
+      <circle cx="338" cy="43" r="31" fill="#fff7ba" opacity=".55"/><circle cx="338" cy="43" r="23" fill="#fff1a1"/>
+      <path d="M12 46q4-15 20-13q13-29 37-5q28-4 31 18zM217 38q2-10 13-10q12-20 27-2q14-2 17 12z" fill="white" opacity=".83"/>
+      <path fill="#d3a36d" d="M0 150L21 142L40 105H93L106 135L165 158L214 144L229 122H270L294 152L400 123V204H0Z"/>
+      <path d="M0 166Q75 137 193 169T400 151V203H0" fill="#ac8055"/>
+      <path d="M0 186Q125 169 400 180V205H0" fill="#edbf73"/>
+      <path fill="#b97848" d="M0 198H400V340H0Z"/>
+      <path fill="#865038" d="M0 222Q80 248 220 217T400 225V340H0Z"/>
+      <path fill="#563846" d="M0 247Q98 280 246 240T400 245V340H0Z"/>
+      <path id="rock42" fill="#243045" d="M0 281Q111 257 240 277T400 268V340H0Z"/>
+      <use href="#rock42" fill="url(#sand42)" opacity=".45"/>
+      <rect y="286" width="400" height="54" fill="url(#sand42)" opacity=".42"/>
+      <g stroke="#15334a" stroke-width="6" fill="none" stroke-linejoin="round">
+       <path d="M94 193L133 88L175 193ZM109 152H158M109 152L169 188M157 152L97 188"/>
+       <path d="M74 194H256" stroke-width="10"/>
+       <path d="M53 311V174H262V110H287" stroke-width="17"/>
+       <path d="M53 311V174H262V110H287" stroke="#acc7d2" stroke-width="11"/>
+       <path id="stream42" d="M53 311V174H262V110H287" stroke="#43251b" stroke-width="7" stroke-dasharray="15 10"/>
+       <path d="M53 92V171" stroke-width="4"/>
+       <path d="M218 75L215 156" stroke-width="7" class="pitman42"/>
+       <g class="beam42">
+        <rect x="54" y="79" width="183" height="16" rx="4" fill="#ff9b33"/>
+        <path d="M71 55Q39 62 47 112L78 100L83 63Z" fill="#e65a2c"/>
+        <circle cx="133" cy="87" r="10" fill="#e4edf0"/><circle cx="218" cy="87" r="5" fill="white"/>
+       </g>
+       <g class="wheel42"><circle cx="215" cy="156" r="29" fill="#357985"/><path d="M194 156H236M215 134V178"/><circle cx="215" cy="156" r="7" fill="#ffd45f"/><path d="M192 156A23 23 0 0 0 238 156" stroke="#ff8b43" stroke-width="9"/></g>
+       <path d="M281 92L299 76H357L375 92V189H281Z" fill="url(#tank42)"/>
+       <rect id="fill42" x="284" y="92" width="88" height="96" stroke="none" fill="#482d23" clip-path="url(#vessel42)"/>
+       <path d="M275 193H382" stroke-width="10"/>
+      </g>
+      <g fill="#112f48" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle">
+       <rect fill="#fff" x="291" y="123" width="74" height="34" rx="8"/><text x="328" y="146" id="tankRead42" font-size="20">0%</text>
+       <rect x="96" y="290" width="206" height="34" rx="17"/><text x="199" y="313" fill="#ffe4a5" font-size="16">Oil in porous rock</text>
+      </g>
+    </svg>
+    <div id="pumpjack" class="interactive-element" role="button" tabindex="0" aria-label="Tap the pumpjack"></div>
+    <div class="tank-container interactive-element" role="button" tabindex="0" aria-label="Tap the storage tank"></div>
   </div>
-
-  <p>Tap the pump jack, the tank, or the button to extract crude oil!</p>
-
-  <button id="pump-btn" class="btn interactive-element" aria-label="Pump oil to refinery button">Pump to Refinery! (0/5)</button>
-
+  <div id="stroke42" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p>Tap the pump five times to fill the tank.</p>
+  <button id="pump-btn" class="btn interactive-element" aria-label="Pump oil to refinery">Pump oil · 0/5</button>
 </section>
 
 <!-- PHASE 1b: Desalter -->
 <section id="phase-desalter" class="screen" aria-labelledby="desalter-title">
-    <h2 id="desalter-title">Phase 1b: The Desalter</h2>
-    <p>Crude oil has salty water in it! Zap the salt 🧂 and water 💧 before they escape the grid! But don't zap the oil ⚫️! </p>
+    <h2 id="desalter-title">Desalter</h2>
+    <p>Tap salt 🧂 and water 💧. Let oil flow past.</p>
     
-    <div id="desalter-status" style="min-height: 24px; margin-bottom: 10px; font-weight: bold; color: var(--color-navy); transition: color 0.3s;">
+    <progress aria-label="Seconds left" id="saltClock" value="8" max="8"></progress><div id="desalter-status" style="min-height: 24px; margin-bottom: 10px; font-weight: bold; color: var(--color-navy); transition: color 0.3s;">
         Grid powering up...
     </div>
 
     <div id="desalter-container" class="cleaning-vat" style="transition: border-color 0.2s;"></div>
     
     <button id="to-tower-btn" class="btn btn-game interactive-element hidden" onclick="Game.goToDistillation()">To Distillation Tower!</button>
-    <button id="desalter-restart-btn" class="btn interactive-element hidden" onclick="Game.mapJump('desalter')">Restart Desalter</button>
+    <button id="desalter-restart-btn" class="btn interactive-element hidden" onclick="Game.mapJump('desalter')">Try the desalter again</button>
 </section>
 
 
 <!-- PHASE 2: Distillation -->
 <section id="phase-2" class="screen" aria-labelledby="phase2-title">
-    <h2 id="phase2-title">Phase 2: Distillation</h2>
-    <p>Inside the tower, crude oil gets heated and separates by weight! Choose a product path:</p>
+    <h2 id="phase2-title">Distillation tower</h2>
+    <div id="kit520"></div>
 
     <div class="tower-container" aria-label="Distillation tower">
         <div class="tower-cap"></div>
         <div class="tower-body">
-            <button class="btn tower-btn top interactive-element" onclick="Game.chooseProduct('lpg')">LPG 💨<br><small>(Top - Lightest)</small></button>
-            <button class="btn tower-btn top interactive-element" onclick="Game.chooseProduct('naphtha')">Naphtha 🧪</button>
-            <button class="btn tower-btn middle interactive-element" onclick="Game.chooseProduct('jetfuel')">Jet Fuel ✈️</button>
-            <button class="btn tower-btn bottom interactive-element" onclick="Game.chooseProduct('diesel')">Diesel 🚛</button>
-            <button class="btn tower-btn interactive-element" style="background:#4a5568; color:white;" onclick="Game.chooseProduct('resid')">Resid 🪨<br><small>(Bottom - Heaviest)</small></button>
+            <button class="btn tower-btn top interactive-element" onclick="Game.chooseProduct('lpg')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#b4eef6"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path d="M24 16V7H40V16M32 15V9M28 10H36" fill="none"/><rect x="15" y="15" width="34" height="38" rx="11" fill="#ff6553"/><path fill="#bd3640" d="M21 53H43V57H21Z"/><path d="M32 45C14 40 31 29 32 21Q45 34 38 42Z" fill="#ffdb57"/><path d="M20 30V25L23 21" stroke="white"/></g></svg><span class="cut44"><b>LPG</b><small>Alkylation → Gasoline</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <button class="btn tower-btn top interactive-element" onclick="Game.chooseProduct('naphtha')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#d7effe"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path fill="white" d="M24 9H40V15H38V27L53 49Q56 56 47 56H17Q8 55 12 48L26 27V15H24Z"/><path fill="#9262ef" d="M22 34Q30 30 40 36L49 50Q49 52 46 52H18Q15 52 18 47Z" stroke="none"/><g fill="#fff" stroke="none"><circle cx="25" cy="44" r="3"/><circle cx="35" cy="39" r="2"/></g><g fill="#a677ff" stroke-width="2"><circle cx="48" cy="20" r="4"/><circle cx="54" cy="9" r="3"/></g></g></svg><span class="cut44"><b>Naphtha</b><small>Reformer → Gasoline</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <button class="btn tower-btn middle interactive-element" onclick="Game.chooseProduct('jetfuel')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#a4e4ff"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path d="M5 46H23M15 54H33M6 36H15" stroke="#fff" stroke-width="5"/><g transform="rotate(-30 32 32)"><path fill="#ff7449" d="M9 33L6 15H13L23 31M32 29L17 8H26L46 29"/><path fill="white" d="M6 31L42 26Q54 25 60 34Q62 41 44 41H16Z"/><path fill="#2986e2" d="M31 36L16 54H27L47 36"/><path d="M48 30L53 32M36 32H37M28 33H29" stroke-width="4"/></g></g></svg><span class="cut44"><b>Jet fuel</b><small>Fly a plane</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <button class="btn tower-btn bottom interactive-element" onclick="Game.chooseProduct('diesel')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ffdf91"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><rect x="4" y="17" width="34" height="26" fill="white" rx="6"/><path d="M5 34H37" stroke="#2d9df1" stroke-width="6"/><path fill="#fd5846" d="M38 46V20H51L60 34V46H7V42H38Z"/><path fill="#cdfaff" d="M44 25H50L55 34H44Z"/><g stroke-width="5" fill="#dceeff"><circle cx="16" cy="47" r="6"/><circle cx="48" cy="47" r="6"/></g></g></svg><span class="cut44"><b>Diesel</b><small>Fuel a truck</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <button class="btn tower-btn interactive-element" style="background:#4a5568; color:white;" onclick="Game.chooseProduct('resid')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ffd2ac"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><rect x="12" y="10" width="39" height="46" rx="6" fill="#566484"/><path d="M11 20H52M11 46H52" stroke="#172f51" stroke-width="5"/><path d="M31 22Q12 43 31 43Q49 43 31 22Z" fill="#ffca42"/><path d="M20 14H35" stroke="white"/></g></svg><span class="cut44"><b>Residue</b><small>Vacuum tower</small></span><span aria-hidden="true" class="arrow44">›</span></button>
         </div>
         <div class="tower-base"></div>
     </div>
@@ -254,7 +232,7 @@
 
 <!-- PHASE 3: Hydrotreating -->
 <section id="phase-3" class="screen" aria-labelledby="phase3-title">
-    <h2 id="phase3-title">Phase 3: Hydrotreating</h2>
+    <h2 id="phase3-title">Hydrotreating</h2>
     <p id="cleaning-text">We need to clean the sulfur out!</p>
     <div id="sulfur-container" class="cleaning-vat"></div>
     <button id="to-processing-btn" class="btn btn-game interactive-element hidden" onclick="Game.startProcessing()">Send to Processing!</button>
@@ -263,11 +241,11 @@
 <!-- HF Alkylation -->
 <section id="phase-alky" class="screen">
     <h2>HF Alkylation Unit</h2>
-    <p>Tap the 🫧 molecules in the emulsion layer to make Alkylate! <strong>Warning:</strong> Drag the dark tar (ASO) 🟤 to the Acid Regen box before acid purity drops below 80%!</p>
+    <p>Tap 5 bubbles. Tap or drag dark drops to Acid Regen. Stay above 80%.</p>
     
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
         <span id="alky-purity" style="font-weight: bold; color: #2e7d32;">Acid Purity: 100%</span>
-        <span id="alky-progress" style="font-weight: bold; color: var(--color-navy);">Alkylate: 0/4</span>
+        <span id="alky-progress" style="font-weight: bold; color: var(--color-navy);">Alkylate: 0/5</span>
     </div>
 
         <div id="alky-system" class="interactive-element">
@@ -291,7 +269,7 @@
 <!-- Catalytic Reformer -->
 <section id="phase-reformer" class="screen">
     <h2>Catalytic Reformer</h2>
-    <p>Naphtha is low octane! 🔥 the furnace to heat the straight molecules, release Hydrogen, and reshape them into powerful Ring ⬡ molecules!</p>
+    <p>Keep the heat in the green band for 3 reactions of 7 seconds each.</p>
     <div id="reformer-container" class="fuel-box"></div>
     <button id="reformer-done-btn" class="btn btn-game interactive-element hidden" onclick="Game.routeToGasoline()">To Gasoline Blender!</button>
 </section>
@@ -299,15 +277,15 @@
 <!-- Vacuum Tower -->
 <section id="phase-vac" class="screen">
     <h2>Vacuum Tower</h2>
-    <p>Resid is too thick to distill normally! Remove the air pressure so the heavy oil boils at a lower temperature.</p>
+    <p>Tap each air bubble to lower the pressure.</p>
     <div id="vac-container" class="fuel-box"></div>
 
     <div id="vac-choices" class="hidden tower-container" style="margin-top:20px;">
         <h3>Vacuum Fractionator</h3>
         <div class="tower-cap"></div>
         <div class="tower-body">
-            <button class="btn tower-btn middle interactive-element" onclick="Game.chooseVacPath('vgo')">VGO (Vacuum Gas Oil)</button>
-            <button class="btn tower-btn bottom interactive-element" onclick="Game.chooseVacPath('vtb')">VTB (Vacuum Tower Bottoms)</button>
+            <button class="btn tower-btn middle interactive-element" onclick="Game.chooseVacPath('vgo')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ffe7ae"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path fill="#f74e3a" d="M26 55Q4 46 15 25L21 31Q36 22 27 6Q43 12 45 29L51 22Q62 59 26 55Z"/><path fill="#ffcf3e" d="M32 55Q15 51 35 28Q54 52 32 55Z"/></g></svg><span class="cut44"><b>Vacuum gas oil</b><small>Crack it in the FCC</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <button class="btn tower-btn bottom interactive-element" onclick="Game.chooseVacPath('vtb')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ffd5ae"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path fill="#33435c" d="M31 6Q26 17 14 32A19 19 0 1 0 49 32Z"/><path d="M19 35Q15 41 20 47" stroke="#aec6e1" stroke-width="4"/><path d="M51 10V22M45 16H57" stroke="#fe821b" stroke-width="4"/></g></svg><span class="cut44"><b>Vacuum bottoms</b><small>Send to the Coker</small></span><span aria-hidden="true" class="arrow44">›</span></button>
         </div>
         <div class="tower-base"></div>
     </div>
@@ -320,25 +298,37 @@
 <!-- Coker Frac Unit -->
 <section id="phase-coker-frac" class="screen" aria-labelledby="coker-frac-title">
     <h2 id="coker-frac-title">Coker Fractionator</h2>
-    <p>The hot vapors from the drum separate into cracked products! Choose one to process:</p>
+    <p>Choose a tray or explore the solid coke below.</p>
     <div id="coker-frac-container"></div>
 </section>
 
 <!-- FCC Unit -->
 <section id="phase-fcc" class="screen">
     <h2>Fluid Catalytic Cracking (FCC)</h2>
-    <p>VGO molecules 🟠 are too big to use as fuel! Tap them to CRACK them apart! Cracking causes coke buildup ⚫! Don't forget to <strong>regen</strong> your catalyst.</p>
+    <p>Tap orange oil to split it. Tap black catalyst or drag it to the regenerator.</p>
     <div id="fcc-container" class="fuel-box"></div>
 
     <div id="fcc-frac" class="hidden tower-container" style="margin-top:20px;">
         <h3>FCC Fractionator</h3>
-        <p>Cracked molecules are separated into cracked products! Choose one to process:</p>
+        <p>Tap a tray with an arrow to continue.</p>
         <div class="tower-cap"></div>
         <div class="tower-body">
-            <button class="btn tower-btn top interactive-element" onclick="Game.chooseProduct('lpg')">LPG 💨</button>
-            <button class="btn tower-btn middle interactive-element" onclick="Game.chooseProduct('gasoline')">Gasoline 🚗</button>
-            <button class="btn tower-btn bottom interactive-element" onclick="Game.chooseProduct('diesel')">FCC Diesel 🚛</button>
-            <div class="asphalt-label" style="background:#2d3748;">Slurry goes to sales!🛢️</div>
+            <button class="btn tower-btn top interactive-element" onclick="Game.chooseProduct('lpg')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#b4eef6"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path d="M24 16V7H40V16M32 15V9M28 10H36" fill="none"/><rect x="15" y="15" width="34" height="38" rx="11" fill="#ff6553"/><path fill="#bd3640" d="M21 53H43V57H21Z"/><path d="M32 45C14 40 31 29 32 21Q45 34 38 42Z" fill="#ffdb57"/><path d="M20 30V25L23 21" stroke="white"/></g></svg><span class="cut44"><b>LPG</b><small>Alkylation → Gasoline</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <button class="btn tower-btn middle interactive-element" onclick="Game.chooseProduct('gasoline')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#a6efdb"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><path fill="none" stroke-width="4" d="M37 30Q46 29 46 41C46 55 57 56 56 43V22L48 14"/><path fill="#ff614a" d="M10 54V14Q10 8 16 8H34Q40 8 40 14V54Z"/><rect x="15" y="14" width="20" height="14" rx="3" fill="#cefbff"/><path d="M7 55H43M52 20L54 27" stroke-width="5"/><path d="M25 32Q13 48 25 48Q37 48 25 32Z" fill="#ffda5c"/></g></svg><span class="cut44"><b>Gasoline</b><small>Treat &amp; blend</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <button class="btn tower-btn bottom interactive-element" onclick="Game.chooseProduct('diesel')"><svg class="pic44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ffdf91"/><g stroke="#123353" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8"><rect x="4" y="17" width="34" height="26" fill="white" rx="6"/><path d="M5 34H37" stroke="#2d9df1" stroke-width="6"/><path fill="#fd5846" d="M38 46V20H51L60 34V46H7V42H38Z"/><path fill="#cdfaff" d="M44 25H50L55 34H44Z"/><g stroke-width="5" fill="#dceeff"><circle cx="16" cy="47" r="6"/><circle cx="48" cy="47" r="6"/></g></g></svg><span class="cut44"><b>Diesel</b><small>Inspect the pipe</small></span><span aria-hidden="true" class="arrow44">›</span></button>
+            <div class="slurry517" role="note">
+              <svg class="pic44" viewBox="0 0 64 64" aria-hidden="true">
+                <rect width="64" height="64" rx="17" fill="#ffda92"/>
+                <g stroke="#102f48" stroke-width="3" stroke-linejoin="round">
+                  <path fill="#9ec6d6" d="M0 12H29Q38 12 38 21V26H24V23H0"/>
+                  <rect x="20" y="21" width="22" height="7" rx="2" fill="#f6faff"/>
+                  <path d="M31 32Q18 46 22 52C26 60 39 59 41 50Q42 45 31 32Z" fill="#48291e"/>
+                </g>
+                <path d="M5 16H23M26 46L29 42" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+                <g fill="#ffb95c"><circle cx="34" cy="46" r="1.7"/><circle cx="30" cy="51" r="1.6"/><circle cx="36" cy="51" r="1"/></g>
+              </svg>
+              <span class="cut44"><b>Slurry oil</b><small>This heavy oil can carry tiny bits of catalyst.</small></span>
+            </div>
         </div>
         <div class="tower-base"></div>
     </div>
@@ -346,7 +336,7 @@
 
 <!-- PHASE 4: Blending & Processing -->
 <section id="phase-4" class="screen" aria-labelledby="phase4-title">
-    <h2 id="phase4-title">Phase 4: Blending &amp; Processing</h2>
+    <h2 id="phase4-title">Fuel lab</h2>
     <div id="minigame-container" aria-live="polite"></div>
     <div id="lab-check" class="hidden">
         <button id="test-btn" class="btn btn-game interactive-element"></button>
@@ -359,35 +349,35 @@
 
 <!-- PHASE 5: Logistics (Enhanced — 5 options) -->
 <section id="phase-5" class="screen" aria-labelledby="phase5-title">
-    <h2 id="phase5-title">Phase 5: Logistics</h2>
-    <p>Your product is ready! How do you want to deliver it?</p>
+    <h2 id="phase5-title">Delivery dispatch</h2>
+    <p id="order42"></p><button id="readOrder42" type="button"><span aria-hidden="true">🔊</span> Read the order and choices</button><strong id="pick42">Tap one way to deliver the fuel.</strong>
     <div id="product-display" class="product-icon" aria-hidden="true"></div>
 
     <div class="transport-options">
         <button class="btn transport-btn interactive-element" onclick="Game.chooseLogistics('truck')">
-            <span class="transport-emoji">🚛</span>
+            <span class="transport-emoji" aria-hidden="true"></span>
             <span class="transport-label">Tanker Truck</span>
             <span class="transport-detail">~9,000 gallons</span>
         </button>
         <button class="btn transport-btn interactive-element" onclick="Game.chooseLogistics('railcar')">
-            <span class="transport-emoji">🚂</span>
+            <span class="transport-emoji" aria-hidden="true"></span>
             <span class="transport-label">Rail Car</span>
             <span class="transport-detail">~ 3 trucks/rail car</span>
         </button>
         <button class="btn transport-btn interactive-element" onclick="Game.chooseLogistics('barge')">
-            <span class="transport-emoji">🛳️</span>
+            <span class="transport-emoji" aria-hidden="true"></span>
             <span class="transport-label">Barge</span>
-            <span class="transport-detail">= 100 trucks</span>
+            <span class="transport-detail">≈ 100 trucks</span>
         </button>
         <button class="btn transport-btn interactive-element" onclick="Game.chooseLogistics('ship')">
-            <span class="transport-emoji">🚢</span>
+            <span class="transport-emoji" aria-hidden="true"></span>
             <span class="transport-label">Ocean Tanker</span>
             <span class="transport-detail">10+ million gallons</span>
         </button>
         <button class="btn transport-btn transport-btn--full interactive-element" onclick="Game.chooseLogistics('pipeline')">
-            <span class="transport-emoji">🚰</span>
+            <span class="transport-emoji" aria-hidden="true"></span>
             <span class="transport-label">Pipeline</span>
-            <span class="transport-detail">Millions of gallons/day &middot; Lowest cost per gallon</span>
+            <span class="transport-detail">Millions of gallons/day &middot; Continuous flow</span>
         </button>
     </div>
 </section>
@@ -403,205 +393,64 @@
 
 <!-- FINALE -->
 <section id="finale" class="screen" aria-labelledby="finale-title">
-    <h2 id="finale-title">Mission Accomplished! 🥳 You did your part to contribute to the 630 million gallons of fuel the US needs EVERY day.</h2>
-    <p id="finale-message" class="finale-message"></p>
+    <h2 id="finale-title">Delivery complete!</h2><div id="summary"></div><p id="finale-message" class="finale-message"></p>
+    <button id="nextRoute" class="btn btn-game"></button>
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
     <div class="finale-actions">
         <button class="btn interactive-element" onclick="Game.resetGame()">Play Again</button>
-        <a href="index.html" class="btn btn-secondary interactive-element" style="text-decoration: none;">Back to Home</a>
+<button class="btn btn-secondary" id="startOver50">Game home</button>
     </div>
 </section>
 
 <!-- Pump Swap Minigame -->
 <section id="phase-pump-swap" class="screen pump-swap-screen" aria-labelledby="pump-swap-title">
-    <div class="pump-swap-kicker">Hot Swap Challenge</div>
-    <h2 id="pump-swap-title">Pump A Is Shaking Apart</h2>
-    <div class="pump-swap-topbar">
-        <p class="pump-swap-intro">Reliability just called it in: vibration is spiking fast. Bring Pump B online and pull Pump A out before the seal lets go. Follow the lettered toggle lights to make the swap.</p>
-        <button id="pump-procedure-btn" class="btn btn-secondary interactive-element pump-procedure-btn" onclick="Game.showPumpProcedurePopup()">
-            Procedure
-        </button>
-    </div>
+    <h2 id="pump-swap-title">Pump swap</h2>
 
-    <div class="pump-status-strip">
-        <div class="pump-status-card">
-            <span class="pump-status-label">Feed flow</span>
-            <span id="pump-flow-status" class="pump-flow-status">FLOW STABLE</span>
-            <div class="pump-flow-meter" aria-hidden="true">
-                <div id="pump-flow-bar" class="pump-flow-bar"></div>
-            </div>
-        </div>
-        <div class="pump-status-card pump-status-card--vibration">
-            <span class="pump-status-label">Pump A vibration</span>
-            <div class="pump-vibration-track">
-                <div id="pump-a-vib-bar" class="pump-vibration-fill"></div>
-            </div>
-            <strong id="pump-a-vib-text">18%</strong>
-        </div>
-        <div class="pump-status-card">
-            <span class="pump-status-label">Standby</span>
-            <strong id="pump-b-state-text">Ready but isolated</strong>
-        </div>
-    </div>
-
-    <div id="pump-skid" class="pump-skid pump-skid--compact" aria-label="Twin feed pumps with shared suction and discharge headers">
-        <div class="pump-manifold pump-manifold--discharge">
-            <span class="pump-manifold-label">To Fractionator</span>
-            <div id="pump-header-discharge-line" class="pump-flow-line pump-flow-line--header" aria-hidden="true"></div>
-        </div>
-
-        <div class="pump-train-grid">
-            <article id="pump-a-container" class="pump-train pump-train--primary pump-train--compact" aria-labelledby="pump-a-title">
-                <div class="pump-train-topline">
-                    <h3 id="pump-a-title">Pump A</h3>
-                    <span id="pump-a-badge" class="pump-train-badge pump-train-badge--alarm">Primary online</span>
-                </div>
-                <div class="pump-train-role">Primary</div>
-
-                <div class="pump-train-visual pump-train-visual--compact">
-                    <div class="pump-component-row pump-component-row--discharge">
-                        <div id="pump-a-discharge-line" class="pump-flow-line pump-flow-line--vertical" aria-hidden="true"></div>
-                        <div class="pump-component-tag">Discharge Valve</div>
-                        <button id="btn-a-discharge" class="pump-toggle pump-toggle--switch interactive-element" onclick="Game.togglePumpComponent('A', 'discharge')" aria-pressed="true">
-                            <span class="pump-step-badge" aria-hidden="true">D</span>
-                            <span class="pump-toggle-light" aria-hidden="true"></span>
-                            <span id="pump-a-discharge-state" class="pump-toggle-state">Open</span>
-                        </button>
-                    </div>
-
-                    <div class="pump-component-row pump-component-row--motor">
-                        <div id="pump-a-pump-body" class="pump-body pump-body--compact">
-                            <div class="pump-body-shell">
-                                <div class="pump-volute"></div>
-                                <div class="pump-shaft"></div>
-                                <div class="pump-motor-shell"></div>
-                                <div class="pump-baseplate"></div>
-                            </div>
-                            <div class="pump-body-caption">Vibrating pump</div>
-                        </div>
-                        <button id="btn-a-motor" class="pump-toggle pump-toggle--switch interactive-element" onclick="Game.togglePumpComponent('A', 'motor')" aria-pressed="true">
-                            <span class="pump-step-badge" aria-hidden="true">E</span>
-                            <span class="pump-toggle-light" aria-hidden="true"></span>
-                            <span class="pump-toggle-copy">
-                                <span class="pump-toggle-label">Motor</span>
-                                <span id="pump-a-motor-state" class="pump-toggle-state">Running</span>
-                            </span>
-                        </button>
-                    </div>
-
-                    <div class="pump-component-row pump-component-row--suction">
-                        <div id="pump-a-suction-line" class="pump-flow-line pump-flow-line--vertical" aria-hidden="true"></div>
-                        <div class="pump-component-tag">Suction Valve</div>
-                        <button id="btn-a-suction" class="pump-toggle pump-toggle--switch interactive-element" onclick="Game.togglePumpComponent('A', 'suction')" aria-pressed="true">
-                            <span class="pump-step-badge" aria-hidden="true">F</span>
-                            <span class="pump-toggle-light" aria-hidden="true"></span>
-                            <span id="pump-a-suction-state" class="pump-toggle-state">Open</span>
-                        </button>
-                    </div>
-                </div>
-            </article>
-
-            <article id="pump-b-container" class="pump-train pump-train--standby pump-train--compact" aria-labelledby="pump-b-title">
-                <div class="pump-train-topline">
-                    <h3 id="pump-b-title">Pump B</h3>
-                    <span id="pump-b-badge" class="pump-train-badge">Standby isolated</span>
-                </div>
-                <div class="pump-train-role">Standby</div>
-
-                <div class="pump-train-visual pump-train-visual--compact">
-                    <div class="pump-component-row pump-component-row--discharge">
-                        <div id="pump-b-discharge-line" class="pump-flow-line pump-flow-line--vertical" aria-hidden="true"></div>
-                        <div class="pump-component-tag">Discharge Valve</div>
-                        <button id="btn-b-discharge" class="pump-toggle pump-toggle--switch interactive-element" onclick="Game.togglePumpComponent('B', 'discharge')" aria-pressed="false">
-                            <span class="pump-step-badge" aria-hidden="true">C</span>
-                            <span class="pump-toggle-light" aria-hidden="true"></span>
-                            <span id="pump-b-discharge-state" class="pump-toggle-state">Closed</span>
-                        </button>
-                    </div>
-
-                    <div class="pump-component-row pump-component-row--motor">
-                        <div id="pump-b-pump-body" class="pump-body pump-body--compact">
-                            <div class="pump-body-shell">
-                                <div class="pump-volute"></div>
-                                <div class="pump-shaft"></div>
-                                <div class="pump-motor-shell"></div>
-                                <div class="pump-baseplate"></div>
-                            </div>
-                            <div class="pump-body-caption">Standby pump</div>
-                        </div>
-                        <button id="btn-b-motor" class="pump-toggle pump-toggle--switch interactive-element" onclick="Game.togglePumpComponent('B', 'motor')" aria-pressed="false">
-                            <span class="pump-step-badge" aria-hidden="true">B</span>
-                            <span class="pump-toggle-light" aria-hidden="true"></span>
-                            <span class="pump-toggle-copy">
-                                <span class="pump-toggle-label">Motor</span>
-                                <span id="pump-b-motor-state" class="pump-toggle-state">Stopped</span>
-                            </span>
-                        </button>
-                    </div>
-
-                    <div class="pump-component-row pump-component-row--suction">
-                        <div id="pump-b-suction-line" class="pump-flow-line pump-flow-line--vertical" aria-hidden="true"></div>
-                        <div class="pump-component-tag">Suction Valve</div>
-                        <button id="btn-b-suction" class="pump-toggle pump-toggle--switch interactive-element" onclick="Game.togglePumpComponent('B', 'suction')" aria-pressed="false">
-                            <span class="pump-step-badge" aria-hidden="true">A</span>
-                            <span class="pump-toggle-light" aria-hidden="true"></span>
-                            <span id="pump-b-suction-state" class="pump-toggle-state">Closed</span>
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </div>
-
-        <div class="pump-manifold pump-manifold--suction">
-            <span class="pump-manifold-label">From Feed Drum</span>
-            <div id="pump-header-suction-line" class="pump-flow-line pump-flow-line--header" aria-hidden="true"></div>
-        </div>
-    </div>
-
+<div class="pump-swap-topbar"><p>Keep oil flowing. Switch from A to B.</p><button id="pump-procedure-btn" onclick="Game.showPumpProcedurePopup()">Procedure</button></div>
+<div class="pump-status-strip"><div><span id="pump-flow-status"></span><div class="track43"><div id="pump-flow-bar"></div></div></div><div>A vibration <strong id="pump-a-vib-text"></strong><div class="track43"><div id="pump-a-vib-bar"></div></div></div><span hidden id="pump-b-state-text"></span></div>
+<div id="pump-skid" class="pump-skid">
+<div class="rail43" id="pump-header-discharge-line">↑ To fractionator</div>
+<div class="trains43"><article id="pump-a-container"><h3 id="pump-a-title">Pump A</h3><div id="pump-a-badge"></div><button id="btn-a-discharge" class="pump-toggle interactive-element discharge43" onclick="Game.togglePumpComponent('A', 'discharge')" aria-pressed="true"><span id="pump-a-discharge-line" class="valve43"><svg aria-hidden="true" viewBox="0 0 64 64"><g stroke="#d9ecfb" stroke-width="2" fill="currentColor"><path d="M18 18H46L18 46H46Z"/><path d="M32 32H52M52 22V42" fill="none" stroke-width="4"/><circle cx="32" cy="32" r="7" fill="#102d44"/></g><path class="slot43" d="M32 28V36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="words43"><b>Discharge</b><span id="pump-a-discharge-state"></span></span></button><button id="btn-a-motor" class="pump-toggle interactive-element motor43" onclick="Game.togglePumpComponent('A', 'motor')" aria-pressed="true"><span id="pump-a-pump-body" class="machine43"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M24 18V0h16v18M24 46V64h16V46" fill="#a2b8ce"/>
+  <path d="M7 51h50v6H7zM19 44h26l4 7H15z" fill="#819fb4" stroke="#112944" stroke-width="2"/>
+  <circle cx="32" cy="32" r="24" fill="currentColor" stroke="#effaff" stroke-width="2"/>
+  <circle cx="32" cy="32" r="19" fill="#0b3451" stroke="#11304b" stroke-width="2"/>
+  <g class="rotor43"><path transform="rotate(0 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(60 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(120 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(180 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(240 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(300 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/></g><circle cx="32" cy="32" r="6" fill="#ffbb49" stroke="#102d44" stroke-width="2"/></svg></span><span class="words43"><b>Motor</b><span id="pump-a-motor-state"></span></span></button><button id="btn-a-suction" class="pump-toggle interactive-element suction43" onclick="Game.togglePumpComponent('A', 'suction')" aria-pressed="true"><span id="pump-a-suction-line" class="valve43"><svg aria-hidden="true" viewBox="0 0 64 64"><g stroke="#d9ecfb" stroke-width="2" fill="currentColor"><path d="M18 18H46L18 46H46Z"/><path d="M32 32H52M52 22V42" fill="none" stroke-width="4"/><circle cx="32" cy="32" r="7" fill="#102d44"/></g><path class="slot43" d="M32 28V36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="words43"><b>Suction</b><span id="pump-a-suction-state"></span></span></button></article><article id="pump-b-container"><h3 id="pump-b-title">Pump B</h3><div id="pump-b-badge"></div><button id="btn-b-discharge" class="pump-toggle interactive-element discharge43" onclick="Game.togglePumpComponent('B', 'discharge')" aria-pressed="false"><span id="pump-b-discharge-line" class="valve43"><svg aria-hidden="true" viewBox="0 0 64 64"><g stroke="#d9ecfb" stroke-width="2" fill="currentColor"><path d="M18 18H46L18 46H46Z"/><path d="M32 32H52M52 22V42" fill="none" stroke-width="4"/><circle cx="32" cy="32" r="7" fill="#102d44"/></g><path class="slot43" d="M32 28V36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="words43"><b>Discharge</b><span id="pump-b-discharge-state"></span></span></button><button id="btn-b-motor" class="pump-toggle interactive-element motor43" onclick="Game.togglePumpComponent('B', 'motor')" aria-pressed="false"><span id="pump-b-pump-body" class="machine43"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M24 18V0h16v18M24 46V64h16V46" fill="#a2b8ce"/>
+  <path d="M7 51h50v6H7zM19 44h26l4 7H15z" fill="#819fb4" stroke="#112944" stroke-width="2"/>
+  <circle cx="32" cy="32" r="24" fill="currentColor" stroke="#effaff" stroke-width="2"/>
+  <circle cx="32" cy="32" r="19" fill="#0b3451" stroke="#11304b" stroke-width="2"/>
+  <g class="rotor43"><path transform="rotate(0 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(60 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(120 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(180 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(240 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/><path transform="rotate(300 32 32)" d="M31 31Q21 22 31 14Q29 25 39 29Z" fill="#d2faff"/></g><circle cx="32" cy="32" r="6" fill="#ffbb49" stroke="#102d44" stroke-width="2"/></svg></span><span class="words43"><b>Motor</b><span id="pump-b-motor-state"></span></span></button><button id="btn-b-suction" class="pump-toggle interactive-element suction43" onclick="Game.togglePumpComponent('B', 'suction')" aria-pressed="false"><span id="pump-b-suction-line" class="valve43"><svg aria-hidden="true" viewBox="0 0 64 64"><g stroke="#d9ecfb" stroke-width="2" fill="currentColor"><path d="M18 18H46L18 46H46Z"/><path d="M32 32H52M52 22V42" fill="none" stroke-width="4"/><circle cx="32" cy="32" r="7" fill="#102d44"/></g><path class="slot43" d="M32 28V36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="words43"><b>Suction</b><span id="pump-b-suction-state"></span></span></button></article></div>
+<div class="rail43" id="pump-header-suction-line">↑ From feed drum</div>
+</div>
     <div id="pump-feedback-panel" class="pump-feedback-panel" role="status" aria-live="polite">
         <strong id="pump-feedback-title" class="pump-feedback-title">Control Room</strong>
         <span id="pump-feedback-body" class="pump-feedback-body">Awaiting operator action.</span>
     </div>
 
-    <button id="pump-retry-btn" class="btn btn-primary interactive-element hidden" onclick="Game.startPumpSwap({ skipShowPhase: true, product: 'jetfuel', nextPhase: '3' })">
+    <button id="pump-retry-btn" class="btn btn-primary interactive-element hidden" onclick="Game.showPhase('pump-swap')">
         Retry Swap
     </button>
 
-    <div id="pump-dead-overlay" class="pump-dead-overlay" aria-hidden="true">
-        <div class="pump-dead-card" role="dialog" aria-modal="true" aria-labelledby="pump-dead-title" aria-describedby="pump-dead-body">
-            <p class="pump-dead-kicker">Pump Swap Failed</p>
-            <h3 id="pump-dead-title">Swap is down</h3>
-            <p id="pump-dead-body">This run is in a dead state. Restart the swap to try again.</p>
-            <div id="pump-dead-cause" class="pump-dead-cause"></div>
-            <p class="pump-dead-note">Recommendation: read the procedure before restarting.</p>
-            <div class="pump-dead-actions">
-                <button id="pump-dead-restart-btn" class="btn btn-primary interactive-element" type="button" onclick="Game.restartPumpSwapFromDeadState()">Restart Swap</button>
-                <button id="pump-dead-procedure-btn" class="btn btn-secondary interactive-element" type="button" onclick="Game.openPumpProcedureFromDeadState()">Read Procedure</button>
-            </div>
-        </div>
-    </div>
-
     <div id="pump-procedure-overlay" class="pump-procedure-overlay" role="dialog" aria-modal="true" aria-labelledby="pump-procedure-title">
         <div class="pump-procedure-dialog">
-            <h3 id="pump-procedure-title">Standard Operating Procedure: Hot Swap</h3>
+            <h3 id="pump-procedure-title">Pump swap • game guide</h3>
             <ol class="pump-procedure-list">
-                <li><span class="pump-procedure-step" aria-hidden="true">A</span><strong>Open Pump B Suction:</strong> Flood the spare pump with liquid to protect the mechanical seals.</li>
-                <li><span class="pump-procedure-step" aria-hidden="true">B</span><strong>Start Pump B Motor:</strong> Spin up the spare pump against its closed discharge valve.</li>
-                <li><span class="pump-procedure-step" aria-hidden="true">C</span><strong>Open Pump B Discharge:</strong> Establish forward flow through the spare pump.</li>
-                <li><span class="pump-procedure-step" aria-hidden="true">D</span><strong>Close Pump A Discharge:</strong> Pinch off the bad pump to prevent fluid from slamming backward.</li>
-                <li><span class="pump-procedure-step" aria-hidden="true">E</span><strong>Stop Pump A Motor:</strong> Shut down the vibrating equipment.</li>
-                <li><span class="pump-procedure-step" aria-hidden="true">F</span><strong>Close Pump A Suction:</strong> Fully isolate the bad pump so maintenance can safely pull the casing.</li>
+                <li><strong>Open B suction:</strong> Flood the spare pump with liquid to protect the mechanical seals.</li>
+                <li><strong>Start B motor:</strong> Spin up the spare pump against its closed discharge valve.</li>
+                <li><strong>Open B discharge:</strong> Establish forward flow through the spare pump.</li>
+                <li><strong>Close A discharge:</strong> Pinch off the bad pump to prevent fluid from slamming backward.</li>
+                <li><strong>Stop A motor:</strong> Shut down the vibrating equipment.</li>
+                <li><strong>Close A suction:</strong> Check the flow indicator. Pump B now supplies the tower.</li>
             </ol>
-            <button class="btn interactive-element pump-procedure-close" onclick="Game.closePumpProcedurePopup()">Acknowledge</button>
+            <button class="btn interactive-element pump-procedure-close" onclick="Game.closePumpProcedurePopup()">Show steps on pumps</button>
         </div>
     </div>
 </section>
 
 <!-- Pipe X-Ray Minigame -->
 <section id="phase-pipe-xray" class="screen" aria-labelledby="pipe-xray-title">
-    <h2 id="pipe-xray-title">Pipe X-Ray Maintenance</h2>
-    <p>Incoming Diesel pipe integrity compromised! Scan for thin spots, tap to mark them, then switch to the clamp tool to fix them!</p>
+    <h2 id="pipe-xray-title">Pipe X-ray</h2>
+    <p>Scan all 3 rows. Mark weak spots with a tap, then select Pipe Clamp and tap the marks.</p>
     
     <div style="background: #f8fafc; padding: 10px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 2px solid #cbd5e1; width: 100%; max-width: 400px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
@@ -645,7 +494,7 @@
         </div>
     </div>
 
-    <button id="pxray-restart-btn" class="btn interactive-element hidden" onclick="Game.startPipeXray({ skipShowPhase: true, product: 'diesel', nextPhase: '3' })" style="margin-top: 25px;">Restart Maintenance</button>
+    <button id="pxray-restart-btn" class="btn interactive-element hidden" onclick="Game.showPhase('pipe-xray')" style="margin-top: 25px;">Restart Maintenance</button>
 </section>
 
 <!-- Sulfur Recovery Unit -->
@@ -660,48 +509,41 @@
 <div id="game-map" class="hidden">
     <h3 style="margin-top:0;">Refinery Control Map 🗺️</h3>
     <div id="v804-tracker" class="v804-tracker">
-        <span class="v804-label">🏅 V-804 Certification</span>
+        <span class="v804-label">🏅 V-804 game progress</span>
         <div class="v804-bar-row">
             <progress id="v804-progress-bar" value="0" max="16"></progress>
             <strong id="v804-count">0 / 16</strong>
         </div>
     </div>
-    <div class="finale-cta game-map-cta">
-        <h3>Keep the learning going!</h3>
-        <p>Discover more about how refineries power our world with the ABCs of Refining on Amazon.</p>
-        <a href="https://www.amazon.com/Fueling-Curiosity-Refining-Taylor-Bloomquist/dp/B0GP1XS7KW?crid=13FAKUKYF3W4S&dib=eyJ2IjoiMSJ9.DxFcy8J4xfsiF8dVYbkS1OoXX2gPXxtgJiRWf-Q9vseT5e2-ZEb84l_ef1e9zFwN.RDJXO29XpMaNEeBwLo0WhWmD_ueXTKw-GAWvQe1G9C0&dib_tag=se&keywords=fueling+curiosity&qid=1772510171&s=books&sprefix=fueling+curiosity%2Cstripbooks%2C177&sr=1-1&linkCode=ll2&tag=fuelingcurios-20&linkId=c157bd22829bccccc9f5436f8d6366b2&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="text-decoration: none;" onclick="if(typeof gtag==='function'){gtag('event','generate_lead',{'event_category':'conversion','event_label':'Game Map Amazon Click'});}">📚 Get the Book on Amazon</a>
-    </div>
-    <p class="footer-disclosure">
-        As an Amazon Associate, we earn from qualifying purchases. This website is intended for parents, educators, and industry professionals.
-    </p>
+<div class="game-map-cta"><button id="lessonLink50">Free classroom activity</button><a class="outside50" href="index.html">Fueling Curiosity home</a></div>
     <p style="font-size:0.85rem;color:#555;margin:4px 0 8px;">Tap a unit to jump. Green = certified ✅</p>
     <div class="map-grid">
-        <button data-unit="extraction" onclick="Game.mapJump('1')">Extraction</button>
-        <button data-unit="desalter" onclick="Game.mapJump('desalter')">Desalter</button>
-        <button data-unit="distillation" onclick="Game.mapJump('2')">Distillation</button>
-        <button data-unit="pump-swap" onclick="Game.mapJump('pump-swap', 'jetfuel')">Pump Swap</button>
-        <button data-unit="hydrotreating" onclick="Game.mapJump('3', 'lpg')">Hydrotreating</button>
-        <button data-unit="alky" onclick="Game.mapJump('alky')">HF Alky</button>
-        <button data-unit="reformer" onclick="Game.mapJump('reformer')">Reformer</button>
-        <button data-unit="vac" onclick="Game.mapJump('vac')">Vacuum Tower</button>
-        <button data-unit="coker" onclick="Game.mapJump('coker')">Coker Unit</button>
-        <button data-unit="fcc" onclick="Game.mapJump('fcc')">FCC Unit</button>
-        <button data-unit="pipe-xray" onclick="Game.mapJump('pipe-xray', 'diesel')">Pipe X-Ray</button>
-        <button data-unit="gasoline" id="map-gasoline" onclick="Game.mapJump('4', 'gasoline')">⛽ Gasoline</button>
-        <button data-unit="jetfuel" id="map-jetfuel" onclick="Game.mapJump('4', 'jetfuel')">✈️ Jet Fuel</button>
-        <button data-unit="ulsd" id="map-ulsd" onclick="Game.mapJump('4', 'diesel')">🛢️ ULSD</button>
-        <button data-unit="logistics" onclick="Game.mapJump('5', 'gasoline')">Logistics</button>
-        <button data-unit="sru" onclick="Game.mapJump('sru')">Sulfur Recovery</button>
+        <button data-unit="extraction" data-phase="1" data-product="">Extraction</button>
+        <button data-unit="desalter" data-phase="desalter" data-product="">Desalter</button>
+        <button data-unit="distillation" data-phase="2" data-product="">Distillation</button>
+        <button data-unit="pump-swap" data-phase="pump-swap" data-product="jetfuel">Pump Swap</button>
+        <button data-unit="hydrotreating" data-phase="3" data-product="lpg">Hydrotreating</button>
+        <button data-unit="alky" data-phase="alky" data-product="">HF Alky</button>
+        <button data-unit="reformer" data-phase="reformer" data-product="">Reformer</button>
+        <button data-unit="vac" data-phase="vac" data-product="">Vacuum Tower</button>
+        <button data-unit="coker" data-phase="coker" data-product="">Coker Unit</button>
+        <button data-unit="fcc" data-phase="fcc" data-product="">FCC Unit</button>
+        <button data-unit="pipe-xray" data-phase="pipe-xray" data-product="diesel">Pipe X-Ray</button>
+        <button data-unit="gasoline" id="map-gasoline" data-phase="4" data-product="gasoline">⛽ Gasoline</button>
+        <button data-unit="jetfuel" id="map-jetfuel" data-phase="4" data-product="jetfuel">✈️ Jet Fuel</button>
+        <button data-unit="ulsd" id="map-ulsd" data-phase="4" data-product="diesel">🛢️ ULSD</button>
+        <button data-unit="logistics" data-phase="5" data-product="gasoline">Logistics</button>
+        <button data-unit="sru" data-phase="sru" data-product="">Sulfur Recovery</button>
     </div>
 <div id="v804-form" class="v804-form hidden">
   <h3>🎓 V-804 Refinery Explorer Certificate</h3>
   <p style="font-size:0.85rem;color:#555">
-    You've completed all 16 units! Enter your name and choose your Explorer title.
+    You've completed all 16 units! Choose a title. A nickname is optional and stays in this browser until you print or save.
   </p>
 
   <input type="text"
          id="v804-name"
-         placeholder="Your Name"
+         aria-label="Certificate name" autocomplete="off" placeholder="Nickname (optional)"
          class="v804-input"
          maxlength="40">
 
@@ -719,30 +561,9 @@
   <button class="btn interactive-element"
           id="v804-print-btn"
           style="background:#2e7d32;color:#fff;margin-top:10px;">
-    🖨️ Print Certificate
+    🖨️ Print / Save PDF
   </button>
-  <div style="margin-top: 25px; display: flex; flex-direction: column; align-items: center; gap: 8px;">
-
-    <div style="border: 1px solid #DCDCDC; border-radius: 12px; padding: 15px; display: flex; width: 340px; background: #fff; text-align: left; box-sizing: border-box;">
-        <div style="display: flex; flex: 0 0 96px; padding-right: 15px;">
-            <img src="https://image-hub-cloud.lightningsource.com/2011-04-01/Images/front_cover/x200/sku/9798234008206.jpg?viewkey=ff666fcc7b952069140c6453cd0755c2d25d0a11a33eed27df8a5da78e1daa29" style="width: 100%; height: auto; align-self: flex-start;" alt="Fueling Curiosity Book" />
-        </div>
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
-            <div style="font: normal normal bold 15px/20px Georgia, serif; color: #1a365d; margin-bottom: 4px;">
-                Fueling Curiosity: The ABCs of Refining
-            </div>
-            <div style="font: italic normal normal 12px/16px sans-serif; color: #555; margin-bottom: 12px;">
-                 Taylor Bloomquist
-             </div>
-             <div>
-                <a href="https://shop.ingramspark.com/b/084?params=lxb2EjiVwKeMxy3iDJ9g1N7prsgdbBS6GztDtL40nV8" target="_blank" style="background: #FEBE10; border-radius:8px; color:black; text-decoration:none; padding: 6px 20px; display: inline-block; font: normal normal bold 14px/20px sans-serif; text-align: center;">Buy Now</a>
-             </div>
-        </div>
-    </div>
-</div>
-</div>
-</div>
-
+</div></div>
 <!-- No-JS Fallback -->
 
 <noscript>
@@ -750,39 +571,18 @@
         <h2>About The Great Refinery Run</h2>
         <p>The Great Refinery Run is an interactive STEM demonstration designed to showcase the accessibility of the refining information available in the book <em>Fueling Curiosity</em>. In this interactive journey, users guide crude oil through several critical stages:</p>
         <ul>
-            <li><strong>Phase 1: Extraction:</strong> Simulating a pumpjack pulling raw crude oil from the ground into a storage tank.</li>
+            <li><strong>Extract crude oil:</strong> Simulating a pumpjack pulling raw crude oil from the ground into a storage tank.</li>
             <li><strong>Phase 1b: Desalting:</strong> Removing salt and water from crude oil using electrostatic voltage.</li>
-            <li><strong>Phase 2: Distillation:</strong> Heating the crude oil in a distillation tower to separate it into fractions like Gasoline, Jet Fuel, Diesel, and heavy Resid.</li>
-            <li><strong>Phase 3: Hydrotreating:</strong> Removing sulfur impurities from the raw product through hydrotreating to make the fuel clean.</li>
+            <li><strong>Distillation tower:</strong> Heating the crude oil in a distillation tower to separate it into fractions like Gasoline, Jet Fuel, Diesel, and heavy Resid.</li>
+            <li><strong>Hydrotreating:</strong> Removing sulfur impurities from the raw product through hydrotreating to make the fuel clean.</li>
             <li><strong>Phase 4: Processing and Blending:</strong> Depending on the product chosen, players visually blend components or purify fuels through unit-specific minigames.</li>
-            <li><strong>Phase 5: Logistics:</strong> Learning how finished products safely reach consumers via Tanker Trucks, Railcars, River Barges, Ocean Tanker Ships, or underground Pipelines.</li>
+            <li><strong>Delivery dispatch:</strong> Learning how finished products safely reach consumers via Tanker Trucks, Railcars, River Barges, Ocean Tanker Ships, or underground Pipelines.</li>
         </ul>
         <p>Please enable JavaScript in your browser to play the interactive simulation!</p>
     </div>
 </noscript>
 
-<footer class="footer">
-<div style="text-align: center; margin: 25px 0 10px 0;">
-        <a href="index.html" class="btn interactive-element" style="text-decoration: none; padding: 10px 24px; background-color: #1a365d; color: #ffffff; border: 2px solid #0f2341; border-radius: 5px; font-weight: bold;">🏠 Return to Homepage</a>
-        <p style="font-size: 0.85rem; color: #64748b; margin: 8px 0 0 0; font-style: italic;">Take a break? We will remember where you left off!</p>
-    </div>
-
-    <p>Copyright &copy; 2026 by Taylor Bloomquist. All rights reserved.</p>
-    
-     <p style="margin: 15px 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-        <a href="report-bug.html" class="btn btn-secondary" style="text-decoration: none; padding: 8px 16px; font-size: 0.9rem; background: #e2e8f0; color: #1a365d; border: 2px solid #cbd5e0;">🐞 Report a Bug</a>
-        
-        <button onclick="if(confirm('Are you sure you want to completely restart the refinery? This will erase your current progress.')) { localStorage.removeItem('refineryRunProgress'); window.location.reload(); }" class="btn btn-secondary interactive-element" style="padding: 8px 16px; font-size: 0.9rem; background: #fed7d7; color: #c53030; border: 2px solid #feb2b2;">🔄 Hard Reset</button>
-    </p>
-
-    <p>Questions? Contact us at <a href="mailto:hello@fuelingcuriosity.com">hello@fuelingcuriosity.com</a></p>
-    <p class="footer-privacy-link">
-        <a href="privacy.html">Privacy Policy</a>
-    </p>
-    <p class="footer-disclosure">
-        As an Amazon Associate, we earn from qualifying purchases. This website is intended for parents, educators, and industry professionals.
-    </p>
-</footer>
+<footer class="footer"><p>Educational simulation · Does not replace operating procedures or training.</p><p>© 2026 Taylor Bloomquist · Version 5.2.3</p><p class="outside50"><a href="index.html">Website home</a> · <a href="privacy.html">Privacy</a> · <a href="report-bug.html">Report a problem</a> · <button class="settings" hidden>Adult play statistics</button></p></footer>
 </body>
 </html>
 
