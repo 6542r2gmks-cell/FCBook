@@ -1367,3 +1367,24 @@ radial-gradient(ellipse 67px 6px at 70px 100%,#ffb23f,#692e1000) 0 0/142px 100%;
 .run #panel .routes button[aria-pressed=true]{background:#09665e;box-shadow:inset 0 0 0 2px #68dfc3}
 .run #panel .map-grid button{touch-action:manipulation}
 .run #panel .map-grid button[data-unit]:focus-visible{outline:3px solid #bc5700;outline-offset:2px}
+
+.arrival524{display:grid;gap:4px;background:#e2f8f1;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.34;color:#123858}
+.arrival524 strong{color:#006451;font-size:18px}
+@media(min-width:1024px) and (min-height:600px){
+ .run:not([data-level="0"]) :is(#deck,#game-container){max-width:clamp(1120px,135vh,1720px)}
+ .run #route{font-size:clamp(17px,1.95vh,25px)}
+ .run #rail span{font-size:clamp(12px,1.32vh,17px);height:1.55em;line-height:1.55}
+ .run #phase-5.screen.active{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:14px;align-items:center;justify-items:center;align-content:center;grid-auto-rows:max-content}
+ .run #phase-5 .transport-options{grid-column:2;grid-row:1/5;align-self:center;max-width:432px}
+ .run #phase-5 :is(h2,#readOrder42,#order42,#pick42){grid-column:1}
+ .run #phase-5 .transport-btn .transport-detail{font-size:15px}
+ .run #phase-5 .transport-btn .transport-label{font-size:18px}
+ .run #fieldGuide p{font-size:clamp(17px,1.85vh,22px)}
+ .run #panel:not(.playing46){zoom:1.12;max-height:80dvh}
+}
+@media(min-width:1400px) and (min-height:980px){
+ .run #panel:not(.playing46){zoom:1.28;max-height:71dvh}
+}
+
+#panel #b45 header button[data-do=status524]{font:inherit;font-size:13px;line-height:1.18;padding:3px 5px;min-width:0;flex:1;min-height:44px}
+#panel #b45 header button[data-do=status524] b{font-size:13px}

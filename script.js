@@ -255,8 +255,9 @@ function howTo(){
  };
  return pages[missionKey()]||pages['1'];
 }
-function directions(){
+function directions(live=true){
  const key=missionKey(), text=howTo().slice(0,-2).join(' ');
+ if(!live)return text;
  const status={
   '1':'pump-btn',desalter:'desalter-status','3':'cleaning-text','pump-swap':'pump-feedback-body',
   'pipe-xray':'pxray-score',alky:'alky-progress',reformer:'rfm-status',vac:'vac-status',coker:'coker-status',
@@ -673,6 +674,19 @@ function prepareStage(id,el){
  window.scrollTo(0,0);
 }
 function enhanceStage(id,el){
+ if(id==='finale'){
+   fit();
+   openPanel('map');
+   const receipt=document.createElement('div');
+   receipt.className='arrival524';
+   const heading=document.createElement('strong');
+   heading.textContent='✓ '+(products[state.product]||'Fuel')+' delivered by '+(mission||orders[0])[4].toLowerCase()+'!';
+   receipt.append(heading,document.createTextNode($('finale-message').textContent));
+   $('panelBody').prepend(receipt);
+   $('resume').textContent='Summary';
+   $('panel').scrollTop=0;
+   return;
+ }
  if(id==='sru'){$('sru-stage').append($('sru-overlay'));addTrim();fit();lesson();return}
  if(id==='4'&&state.product==='gasoline')hintMix();
  if(id==='pump-swap'&&(easy()||showSteps44))guidePump();
@@ -686,7 +700,10 @@ function scheduleFit(){if(!layoutFrame)layoutFrame=window.requestAnimationFrame(
 function fit(){
  const el=document.querySelector('.screen.active');if(!el||el.id==='phase-0')return;
  const card=$('game-container'),a=card.clientWidth-12-($('fieldGuide').offsetWidth?300:0),b=card.clientHeight-14;
- el.style.setProperty("--stage",Math.min(820,innerHeight<511&&innerWidth>innerHeight?Math.max(740,a):Math.max(320,a))+"px");
+ const desktop=innerWidth>=1024&&innerHeight>=600;
+ const cap=desktop?Math.min(1.7,Math.max(1.12,innerHeight/780)):1;
+ const stage=desktop?Math.min(820,Math.max(660,Math.floor(a/cap))):820;
+ el.style.setProperty("--stage",Math.min(stage,innerHeight<511&&innerWidth>innerHeight?Math.max(740,a):Math.max(320,a))+"px");
  if(!a||!b)return;
  const w=el.offsetWidth,h=el.offsetHeight;
  let bottom=h,right=w,left=0;
@@ -696,7 +713,7 @@ function fit(){
     const c=child.getBoundingClientRect();
     bottom=Math.max(bottom,(c.bottom-r.top)/scale);right=Math.max(right,(c.right-r.left)/scale);left=Math.min(left,(c.left-r.left)/scale);
  }
- const k=Math.max(.1,Math.min(a/(w+2*Math.max(-left,right-w)),b/Math.max(1,bottom),a>=900?1.11:1));
+ const k=Math.max(.1,Math.min(a/(w+2*Math.max(-left,right-w)),b/Math.max(1,bottom),desktop?cap:(a>=900?1.11:1)));
  if(Math.abs(k-scale)>.002){scale=k;el.style.zoom=k}
  el.style.setProperty('--lift',Math.min(0,h-bottom)+'px');
 }
@@ -827,7 +844,13 @@ function openPanel(type,title,content){
  if(window.fcActive?.()){
   const end=document.createElement('button');end.textContent='Turn off analytics';end.onclick=()=>{window.fcStop?.();end.remove()};body.querySelector('.tools').append(end)
  }
- $('switchHome50').onclick=()=>location.reload();$('again').onclick=()=>say(tip);$('showMap').onclick=()=>openPanel('map');
+ if(tip.trim()!==directions(false).trim()){
+   const statusBtn=document.createElement('button');
+   statusBtn.textContent='🔊 Live status';
+   statusBtn.onclick=()=>say(directions().slice(directions(false).length).trim());
+   $('again').after(statusBtn);
+ }
+ $('switchHome50').onclick=()=>location.reload();$('again').onclick=()=>say(directions(false));$('showMap').onclick=()=>openPanel('map');
  for(const [id,key,name] of [['tone','sound','Sound'],['buzz','vibrate','Vibration']]){
    const b=$(id),draw=()=>b.textContent=name+(book[key]?' on':' off');draw();
    if(key==='vibrate'&&!navigator.vibrate)b.hidden=true;
@@ -969,7 +992,7 @@ function boot(){
  $('lessonLink50').onclick=lesson50;
  panel.oncancel=e=>{e.preventDefault();if($('b45')?.open)return hub45();if(!requiredLesson)closePanel()};
  $('resume').onclick=closePanel;$('atlas').onclick=()=>openPanel('map');$('pause').onclick=()=>openPanel('pause');
- $('speak').onclick=()=>say(directions());$('help').onclick=()=>lesson(true);$('introHelp').onclick=overview;
+ $('speak').onclick=()=>say(directions(false));$('help').onclick=()=>lesson(true);$('introHelp').onclick=overview;
  $('fact-tools').onpointerdown=e=>e.stopPropagation();
  $('sayFact').onclick=()=>say($('fun-fact-text').innerText);
  $('fun-fact-tap').onclick=()=>currentFunFactDismiss?.();
@@ -977,7 +1000,7 @@ function boot(){
  all('.tower-body').forEach(vapor42);
  document.addEventListener('visibilitychange',()=>{if(!$('b45')?.open&&document.hidden&&state.phase!=='0'&&!panel.open)openPanel('pause')});
  window.addEventListener('blur',()=>{if(!$('b45')?.open&&!panel.open&&document.querySelector('.screen.active')&&!['0','finale'].includes(state.phase))openPanel('pause')});
- window.addEventListener('resize',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);
+ document.fonts?.ready.then(scheduleFit);window.addEventListener('resize',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);
  document.addEventListener('pointerdown',e=>{if(e.target.closest('button,.interactive-element,.comp-tank-body,.ulsd-tote-unit'))tone(400)},true);
  map.querySelector('.map-grid').addEventListener('click',e=>{
    const btn=e.target.closest('button[data-unit]');
@@ -1051,7 +1074,7 @@ function sidebar(id){
  if(node.hidden)return;
  const key=({'1':'extraction','2':'distillation','3':'hydrotreating','4':state.product==='diesel'?'ulsd':state.product,'5':'logistics'})[id]||id;
  node.innerHTML='<small>FIELD GUIDE &nbsp; / &nbsp; 0'+(u[0]+1)+'</small>'+symbol(key)+'<strong>'+(id==='4'?howTo()[0]:u[1])+'</strong><p>'+(id==='4'?howTo()[1]:u[2])+'</p><button id="readGuide"><span aria-hidden="true">🔊</span> Listen</button>';
- $('readGuide').onclick=()=>say(directions());
+ $('readGuide').onclick=()=>say(directions(false));
 }
 function scoreUnit(id){
  book.stars??={};if(typeof book.stars!=='object')book.stars={};
@@ -5968,7 +5991,7 @@ function chooseLogistics(transport,confirmed=false) {
         const gameMap = getEl('game-map');
         if(gameMap){gameMap.classList.remove('hidden');setMapButtonsDisabled(false);saveProgress()}
 
-        registerPhaseTimeout('finale', triggerConfetti, 500);
+        
     }, 3200);
 }
 
@@ -8064,7 +8087,7 @@ function size45(){
  const wide=(bay.clientWidth>bay.clientHeight&&bay.clientWidth>530)||bay.clientWidth>900;
  f.classList.toggle('wide45',wide);
  f.style.width=(wide?Math.min(980,Math.max(740,bay.clientWidth-16)):Math.min(470,Math.max(340,bay.clientWidth-12)))+'px';
- const scale=Math.min(1,(bay.clientWidth-8)/f.offsetWidth,(bay.clientHeight-8)/f.offsetHeight);
+ const scale=Math.min(innerWidth>=1100?Math.min(1.5,innerHeight/800):1,(bay.clientWidth-8)/f.offsetWidth,(bay.clientHeight-8)/f.offsetHeight);
  f.style.zoom=Math.max(.73,scale);
  bay.scrollTop=0;if(level45===0)draw45();
  }
@@ -8073,6 +8096,13 @@ window.addEventListener('resize',size45);
 function frame45(content){
  const focus=bay.querySelector(':focus')?.dataset.do;
  bay.innerHTML='<div class="wrap45"><header>'+button45(level45<0?'exit':'hub',level45<0?'× Close':'‹ Map')+'<b>'+(hard45?'Engineer':'Explorer')+' · '+bonusCount45()+'/4 ★</b>'+button45('read','<span aria-hidden="true">🔊</span> Listen')+'</header>'+content+'</div>';
+ if(level45>=0){
+   const badge=bay.querySelector('header b');
+   const status=document.createElement('button');status.dataset.do='status524';
+   status.setAttribute('aria-label','Read live game status using the device voice');
+   status.append(badge.cloneNode(true),document.createElement('br'),'🔊 Status');
+   badge.replaceWith(status);
+ }
  let next=all('button',bay).find(x=>x.dataset.do===focus&&!x.disabled);
  (next||bay.querySelector('header button')).focus({preventScroll:true});size45();
 }
@@ -8105,7 +8135,8 @@ function paint45(){
 bay.onclick=e=>{
  const el=e.target.closest('[data-do]');if(!el||el.disabled||e.detail&&performance.now()<suppress45&&el.dataset.drag!=null)return;
  const k=el.dataset.do;
- if(el.closest('.pond47')&&e.detail)return;if(k==='read'){say(b.won?labs45[level45][3]+(b.long?' '+labs45[level45][4]:'')+' '+b.won:(level45===1&&b.phase===2?'Turn each pipe until the blue water reaches the next tile. Follow the zigzag to OUT.':labs45[level45][0]+'. '+labs45[level45][2])+' '+bay.querySelector('.board45').innerText+' '+bay.querySelector('.hint45').innerText);return}
+ if(el.closest('.pond47')&&e.detail)return;if(k==='read'){say(b.won?labs45[level45][3]+(b.long?' '+labs45[level45][4]:''):(level45===1&&b.phase===2?'Turn each pipe until the blue water reaches the next tile. Follow the zigzag to OUT.':labs45[level45][0]+'. '+labs45[level45][2]));return}
+ if(k==='status524'){say(b.won||[bay.querySelector('.board45')?.innerText,bay.querySelector('.hint45')?.innerText].filter(Boolean).join('. '));return}
  stop520();
  if(k==='hub')return hub45();if(k.startsWith('go'))return start45(+k.slice(2));if(k==='reset')return start45(level45);
  if(k==='more'){b.long=!b.long;paint45();return}
