@@ -1,0 +1,32 @@
+# Fueling Curiosity
+
+> Independent children's STEM education project introducing petroleum refining, chemical engineering and energy production through an illustrated picture book, a free browser game and printable educational resources.
+
+Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refinery professional and father.
+
+## Book
+
+- [Fueling Curiosity: The ABCs of Refining](https://fuelingcuriosity.com/#book): Illustrated A-to-Z introduction to petroleum refining for children and families.
+- [Purchase on Amazon](https://www.amazon.com/dp/B0GP1XS7KW?tag=fuelingcurios-20): Paperback, ISBN 9798234008206. As an Amazon Associate, the site earns from qualifying purchases.
+
+## Interactive STEM game
+
+- [The Great Refinery Run](https://fuelingcuriosity.com/game.html): Free browser game following crude oil from well to customer, with 16 units, narration and a printable certificate. No account or app required.
+- [Educator mode](https://fuelingcuriosity.com/game.html?educator=1): Classroom-oriented game experience.
+
+## Free educational resources
+
+- [Refinery coloring book](https://fuelingcuriosity.com/refinery-coloring-book.pdf): Printable coloring activities for ages 5+.
+- [STEM activity pack](https://fuelingcuriosity.com/fueling-curiosity-stem-activity-pack.pdf): Coloring pages, vocabulary and discussion questions; vocabulary for ages 8+.
+- [Teacher's game guide](https://fuelingcuriosity.com/educator-guide.pdf): 30-minute lesson with worksheet and answers.
+
+## Schools and industry
+
+- [Classroom sets and bulk orders](https://fuelingcuriosity.com/schools.html): Classroom visits, sponsored donations, employee family days, museum shops and wholesale orders.
+- [Author biography](https://fuelingcuriosity.com/#author): About Taylor Bloomquist.
+
+## Optional
+
+- [Privacy policy](https://fuelingcuriosity.com/privacy.html)
+- Contact: hello@fuelingcuriosity.com
+- [Content Signals](https://fuelingcuriosity.com/robots.txt): AI training is not permitted; search and AI-assisted retrieval are permitted. Original illustrations and book content remain copyrighted.
