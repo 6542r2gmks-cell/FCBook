@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>The Great Refinery Run: A Fueling Curiosity Game</title>
     
-    <link rel="canonical" href="https://www.fuelingcuriosity.com/game.html">
+    <link rel="canonical" href="https://fuelingcuriosity.com/game.html">
     
     <link rel="icon" href="media/icon.svg">
 
@@ -16,38 +16,86 @@
 
     <meta property="og:site_name" content="Fueling Curiosity">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.fuelingcuriosity.com/game.html">
+    <meta property="og:url" content="https://fuelingcuriosity.com/game.html">
     <meta property="og:title" content="The Great Refinery Run: A Fueling Curiosity Game">
     <meta property="og:description" content="From Crude to Consumer – An Interactive STEM Adventure. Step into the refinery control room today.">
-    <meta property="og:image" content="https://www.fuelingcuriosity.com/social-preview.jpg">
+    <meta property="og:image" content="https://fuelingcuriosity.com/social-preview.jpg">
     <meta property="og:image:alt" content="A screenshot of The Great Refinery Run interactive STEM game">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://www.fuelingcuriosity.com/game.html">
+    <meta name="twitter:url" content="https://fuelingcuriosity.com/game.html">
     <meta name="twitter:title" content="The Great Refinery Run: A Fueling Curiosity Game">
     <meta name="twitter:description" content="From Crude to Consumer – An Interactive STEM Adventure.">
-    <meta name="twitter:image" content="https://www.fuelingcuriosity.com/social-preview.jpg">
+    <meta name="twitter:image" content="https://fuelingcuriosity.com/social-preview.jpg">
     
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": [
+        "VideoGame",
+        "SoftwareApplication"
+      ],
+      "@id": "https://fuelingcuriosity.com/game.html#game",
       "name": "The Great Refinery Run",
-      "url": "https://www.fuelingcuriosity.com/game.html",
+      "url": "https://fuelingcuriosity.com/game.html",
+      "image": "https://fuelingcuriosity.com/social-preview.jpg",
+      "inLanguage": "en",
       "operatingSystem": "WebBrowser",
+      "browserRequirements": "Requires a web browser with JavaScript enabled.",
       "applicationCategory": "EducationalApplication",
-      "description": "An interactive STEM adventure that teaches the complex 'Crude to Consumer' petroleum refining pipeline.",
+      "description": "A free interactive STEM game following crude oil from well to customer through 16 units, with read-aloud narration and a printable certificate.",
       "creator": {
-        "@type": "Person",
-        "name": "Taylor Bloomquist"
+        "@id": "https://fuelingcuriosity.com/#author"
       },
+      "isBasedOn": {
+        "@id": "https://fuelingcuriosity.com/#book"
+      },
+      "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "url": "https://fuelingcuriosity.com/game.html"
       }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fuelingcuriosity.com/#author",
+      "name": "Taylor Bloomquist",
+      "url": "https://fuelingcuriosity.com/#author",
+      "description": "Texas A&M chemical engineering graduate, refinery professional and father.",
+      "sameAs": [
+        "https://www.linkedin.com/in/taylor-bloomquist-95b4a332"
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://fuelingcuriosity.com/#book",
+      "name": "Fueling Curiosity: The ABCs of Refining",
+      "author": {
+        "@id": "https://fuelingcuriosity.com/#author"
+      },
+      "publisher": {
+        "@id": "https://fuelingcuriosity.com/#publisher"
+      },
+      "url": "https://fuelingcuriosity.com/#book",
+      "image": "https://fuelingcuriosity.com/FuelingCover.jpg",
+      "isbn": "9798234008206",
+      "inLanguage": "en",
+      "bookFormat": "https://schema.org/Paperback",
+      "description": "An illustrated A-to-Z introduction to petroleum refining for children and families."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fuelingcuriosity.com/#publisher",
+      "name": "Fueling Curiosity Press",
+      "url": "https://fuelingcuriosity.com/"
     }
-    </script>
+  ]
+}
+</script>
 
     <script src="matter-0.19.0.min.js"></script>
     <link rel="stylesheet" href="styles.css">
