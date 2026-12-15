@@ -5,3 +5,20 @@
 #choiceDialog button{background:#123b62;color:white;border-radius:12px;font:700 16px system-ui;padding:12px;min-height:44px;border:0;cursor:pointer;margin:7px 5px 5px 0;width:auto}
 #choiceDialog :is(input,select){font:inherit;border:1px solid #96acc2;padding:9px;width:100%;border-radius:8px;margin:5px 0}
 #choiceDialog label{display:block;margin:10px 0}
+
+#fcCookies{position:fixed;z-index:1000;right:18px;bottom:max(16px,env(safe-area-inset-bottom));box-sizing:border-box;width:min(410px,calc(100vw - 36px));max-height:75dvh;overflow:auto;border-radius:18px;padding:17px 19px;background:#fffefa;border:1px solid #97bacb;box-shadow:0 6px 36px #102b4f33;text-align:left;font:15px/1.38 system-ui,sans-serif;color:#143652}
+#fcCookies h3{font:bold 19px/1.2 system-ui;margin:0;color:#103356}
+#fcCookies p{font:inherit;margin:7px 0;color:inherit}
+:is(#fcCookies,#choiceDialog) a{color:#00645f;text-decoration:underline}
+:is(#fcCookies,#choiceDialog) .adOpt{display:flex;align-items:center;gap:10px;font:14px/1.38 system-ui;color:#234764;margin:10px 0;cursor:pointer}
+:is(#fcCookies,#choiceDialog) .adOpt input{width:20px;height:20px;flex:none;accent-color:#076a64;margin:0}
+:is(#fcCookies,#choiceDialog) .fcActions{display:flex;gap:8px;margin-top:12px}
+:is(#fcCookies,#choiceDialog) .fcActions button{flex:1;min-width:0;min-height:44px;padding:7px 3px;margin:0;border:1px solid #11556a;background:#125166;color:white;border-radius:11px;font:700 15px/1.2 system-ui;cursor:pointer;box-shadow:none}
+:is(#fcCookies,#choiceDialog) .fcActions button:hover{background:#00645f}
+:is(#fcCookies,#choiceDialog) .fcSkip{background:none;color:#174565;font:600 15px system-ui;text-decoration:underline;min-height:44px;border:none;cursor:pointer;box-shadow:none;margin:0}
+@media(max-width:520px){#fcCookies{width:calc(100vw - 16px);right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:13px;font-size:14px}#fcCookies h3{font-size:17px}}
+
+@media(max-height:650px) and (max-width:540px){
+ #fcCookies{position:static;margin:8px auto;max-height:none}
+ body:has(#fcCookies) header+main{margin-top:0}
+}

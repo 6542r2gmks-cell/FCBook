@@ -1,4 +1,4 @@
-// Optional, per-page audience measurement. No external requests before an affirmative choice.
+// Optional adult measurement. No external requests before an affirmative choice.
 (()=>{
 'use strict';
 const id='G-9HQSSELPK5', key='fcstats';
@@ -12,11 +12,27 @@ const blocked=()=>isSchool()||navigator.globalPrivacyControl===true||navigator.d
 const events=new Set(['amazon_hero','amazon_sample','amazon_author','game_link','preview_open','preview_page','pdf_coloring','pdf_pack','pdf_guide','class_link','bulk_link','quote_email','quote_draft']);
 const settings=document.querySelector('.settings'),panel=document.createElement('dialog');
 panel.id='choiceDialog';panel.setAttribute('aria-label','Visitor choices');document.body.append(panel);
-let frame=null,adult=false,limited=false;
+let frame=null,adult=false,limited=false,expiryTimer;
 const adsId='AW-18046036427', destination=adsId+'/WzU9CJiQ7JEcEMvTgp1D';
 const homepage=!game&&['/','/index.html'].includes(location.pathname);
 const amazon=new Set(['amazon_hero','amazon_sample','amazon_author']);
 let ads=false,sent=false;
+const marketing=homepage||(!game&&location.pathname.endsWith('/schools.html'));
+const sessionKey='fc.measure.525';
+function remember(value){
+ try{
+  if(!value)sessionStorage.removeItem(sessionKey);
+  else sessionStorage.setItem(sessionKey,JSON.stringify({value,until:Date.now()+1800000}));
+ }catch{}
+}
+function previous(){
+ try{
+  const p=JSON.parse(sessionStorage.getItem(sessionKey));
+  if(p?.until>Date.now()&&['off','stats','both','limited'].includes(p.value))return p.value;
+ }catch{}
+ return '';
+}
+
 function landing(path,allowAds){
  const u=new URL(location.origin+path),incoming=new URLSearchParams(location.search);
  const source=incoming.get('utm_source')?.toLowerCase();
@@ -43,27 +59,35 @@ function purge(){
 }
 
 function stop(leaving=false){
- const wasAds=ads;
+ clearTimeout(expiryTimer);const wasAds=ads;
  if(frame){
   frame.contentWindow['ga-disable-'+id]=true;
   if(wasAds)window['ga-disable-'+adsId]=true;
-  if(!wasAds)frame.remove();
+  if(!homepage)frame.remove();
   frame=null;
-  purge();
+  if(!leaving||game)purge();
  }
  ads=false;
  settings.textContent=game?'Adult play statistics':'Analytics choices';
- if(wasAds&&!leaving)location.replace(location.pathname+location.hash);
+ if(homepage&&!leaving&&window.gtag)location.replace(location.pathname+location.hash);
 }
 function enable(withAds=false){
  if(!adult||!live||blocked()||frame)return;
+ if(marketing){
+   let remaining=1800000;
+   try{const pref=JSON.parse(sessionStorage.getItem(sessionKey));if(pref)remaining=Math.max(0,pref.until-Date.now())}catch{}
+   expiryTimer=setTimeout(()=>{adult=false;stop()},remaining);
+ }
  ads=withAds&&homepage;
  const path=game?'/game.html':location.pathname.endsWith('schools.html')?'/schools.html':'/';
  const url=landing(path,ads);
- if(ads){
+ if(!url.searchParams.has('utm_source')&&homepage&&new URLSearchParams(location.search).has('gclid')){
+   url.searchParams.set('utm_source','google');url.searchParams.set('utm_medium','cpc');
+ }
+ if(homepage){
   // A normal top-level Google tag can read the click ID from the landing URL.
   const hash=['#book','#resources','#author','#game'].includes(location.hash)?location.hash:'';
-  try{history.replaceState(null,'',url.href+hash)}catch{ads=false;return}
+  try{history.replaceState(history.state,'',url.href+hash)}catch{ads=false;return}
   frame={contentWindow:window};
  }else{
   frame=document.createElement('iframe');frame.hidden=true;frame.title='Optional statistics';frame.referrerPolicy='no-referrer';
@@ -72,6 +96,8 @@ function enable(withAds=false){
  const win=frame.contentWindow,doc=win.document;
  win.dataLayer=[];win.gtag=function(){win.dataLayer.push(arguments)};
  const g=win.gtag;
+ win['ga-disable-'+id]=false;
+ if(ads)win['ga-disable-'+adsId]=false;
  g('consent','default',{ad_storage:ads?'granted':'denied',ad_user_data:ads?'granted':'denied',ad_personalization:'denied',analytics_storage:'granted'});
  g('js',new Date());
  const params={page_location:url.href,page_referrer:'',page_title:game?'The Great Refinery Run':path==='/'?'Fueling Curiosity':'Bulk orders'};
@@ -82,7 +108,8 @@ function enable(withAds=false){
  g('config',id,{...common,cookie_prefix:key});
  if(ads)g('config',adsId,common);
  g('event','page_view',{...params,send_to:id});
- const tag=doc.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+(ads?adsId:id);doc.head.append(tag);
+ if(game)g('event','adult_playtest_start',{send_to:id});
+ const tag=doc.createElement('script');tag.async=true;tag.onerror=()=>{if(frame?.contentWindow===win)settings.textContent='Analytics unavailable · Turn off'};tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+(ads?adsId:id);doc.head.append(tag);
  settings.textContent=ads?'Analytics and Ads on · Turn off':'Analytics on · Turn off';
 }
 window.measure=k=>{if(blocked()){if(frame)stop();return}if(!frame||!events.has(k))return;
@@ -95,45 +122,77 @@ window.measure=k=>{if(blocked()){if(frame)stop();return}if(!frame||!events.has(k
    }
  }else g('event',k,{send_to:id})};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-event]');if(el)window.measure(el.dataset.event)},true);
-window.addEventListener('pagehide',()=>{if(frame)stop(true);adult=false;panel.close()});
-window.addEventListener('pageshow',e=>{if(e.persisted&&window['ga-disable-'+adsId])location.replace(location.pathname+location.hash)});
-const close=()=>panel.close();
-const choose=()=>{
- panel.innerHTML='<h3>Optional analytics</h3>'+(game?'<p>Only allow if you are playing yourself. Turn off before handing the device to a child. Game statistics include difficulty, units, help, routes and completions. No recordings or player names.</p>':'')+'<p>Google Analytics uses session cookies and browser information to count page views, book clicks and resource use on this page. No ad personalization. Turn off in the footer anytime.</p><p><a href="privacy.html">Privacy details</a></p><div class="buttons"><button class="btn blue" id="no">Keep off</button><button class="btn blue" id="yes">Allow</button></div>';
- if(homepage){
-   panel.querySelector('.buttons').insertAdjacentHTML('beforebegin','<label style="font-size:15px;font-weight:400"><input type="checkbox" id="adOK" style="width:auto"> Also allow Google Ads conversion measurement using click IDs and cookies when I click through to Amazon. Optional. No personalized ads.</label>');
-   panel.querySelector('#yes').textContent='Allow selected';
-   panel.querySelector('#no').textContent='Decline all';
- }
- panel.querySelector('#no').onclick=close;panel.querySelector('#yes').onclick=()=>{const selected=panel.querySelector('#adOK')?.checked===true;close();panel.replaceChildren();enable(selected)};
- panel.querySelector('#no').focus();
-};
-function check(kind){
- panel.innerHTML='<h3>Visitor choices</h3><p>Enter your birth month and year to check which options apply. These answers stay on this device and are discarded immediately. You can skip this and use all books, activities and games.</p><form autocomplete="off"><label>Birth month<select id="month" required><option value="">Choose month</option>'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+new Date(2000,i,1).toLocaleString('en-US',{month:'long'})+'</option>').join('')+'</select></label><label>Birth year<input type="number" inputmode="numeric" min="1900" max="'+new Date().getFullYear()+'" required></label><button class="btn blue">Continue</button> <button class="choice" type="button">Skip</button></form>';
- panel.querySelector('.choice').onclick=close;
- panel.querySelector('form').onsubmit=e=>{
- e.preventDefault();const d=new Date(),y=Number(panel.querySelector('input').value),m=Number(panel.querySelector('select').value);
- adult=(d.getFullYear()-y)*12+d.getMonth()+1-m>216;
- limited=!adult;e.target.reset();show(kind);
+const close=()=>{if(panel.open)panel.close();panel.replaceChildren()};
+const banner=document.createElement('aside');
+banner.id='fcCookies';banner.setAttribute('aria-label','Cookie choices');
+const detail='<a href="privacy.html" target="_blank" rel="noopener">Privacy</a>';
+const signup=()=>{panel.innerHTML='<h3>Email updates</h3><p>Subscribe on Mailchimp for occasional book and classroom updates. Unsubscribe anytime.</p><p><a href="https://fuelingcuriosity.us2.list-manage.com/subscribe?u=02e6b77d4f08f66dcd6e46354&amp;id=a5e67c4b9a" target="_blank" rel="noreferrer noopener">Continue to Mailchimp ↗</a></p><button>Close</button>';panel.querySelector('button').onclick=close};
+function message(msg){
+ panel.innerHTML='<p></p><button>Close</button>';panel.querySelector('p').textContent=msg;
+ panel.querySelector('button').onclick=close;
+}
+function disable(){
+ banner.remove();adult=false;remember('off');purge();stop();
+}
+function choices(root,news=false){
+ const inline=root===banner;
+ const title=news?'Email updates':game?'Share adult play statistics?':'Cookie choices';
+ const copy=news?'Choose your age group to continue.':game?'Playing yourself? Allow Google Analytics session cookies for this game, including units, routes and retries. Turn off in Pause before sharing.':'Allow Google Analytics cookies to count visits, book clicks and downloads?';
+ root.innerHTML='<h3>'+title+'</h3><p>'+copy+' '+detail+'</p>'+
+ (homepage&&!news?'<label class="adOpt"><input type="checkbox"> Also allow Google Ads cookies for Amazon clicks. No personalized ads.</label>':'')+
+ '<div class="fcActions"><button type="button" class="fcNo">'+(news?'Cancel':'Decline')+'</button><button type="button" class="fcYes">'+(news?'Continue':'Accept')+'</button></div>';
+ root.querySelector('.fcNo').onclick=()=>{if(!news)disable();if(!inline)close()};
+ const yes=root.querySelector('.fcYes');
+ yes.onclick=()=>{
+   const paid=!!root.querySelector('.adOpt input:checked');
+   const finish=()=>{
+     if(news)return signup();
+     if(blocked()||!live)return;
+     if(marketing)remember(paid?'both':previous()==='both'&&!homepage?'both':'stats');
+     if(inline)banner.remove();else close();
+     enable(paid);
+   };
+   if(adult)return finish();
+   root.innerHTML='<h3>Choose your age group</h3><p>Your choice stays on this device. You can use the site without answering.</p><div class="fcActions"><button>Under 13</button><button>13–17</button><button>18+</button></div><button class="fcSkip">Skip</button>';
+   root.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+     if(i===2){adult=true;finish();return}
+     if(i!==3){limited=true;remember('limited');purge();banner.remove()}
+     else if(!news)remember('off');
+     if(inline)banner.remove();else close();
+   });
+   const h=root.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true});
  };
 }
 function show(kind){
+ banner.remove();
  if(!panel.open)panel.showModal();
- let msg='';
- if(kind==='news'&&ads)msg='Turn off measurement before opening the email signup options.';
- else if(kind==='stats'&&frame){stop();msg='Optional analytics is now off.'}
- else if(limited)msg='Analytics is off. You can still read the book preview, play and print every activity.';
- else if(kind==='stats'&&isSchool())msg='Educator mode keeps analytics off.';
- else if(kind==='stats'&&(!live||blocked()))msg=blocked()?'Analytics is off because of your browser privacy settings.':'Analytics is off in this preview. The live site requires permission before loading Google Analytics.';
- else if(!adult)return check(kind);
- else if(kind==='stats')return choose();
- else msg='Subscribe on Mailchimp for occasional book and classroom updates. You can unsubscribe at any time. <p><a href="https://fuelingcuriosity.us2.list-manage.com/subscribe?u=02e6b77d4f08f66dcd6e46354&amp;id=a5e67c4b9a" target="_blank" rel="noreferrer noopener">Continue to Mailchimp ↗</a></p>';
- panel.innerHTML='<h3>Visitor choices</h3><p>'+msg+'</p><button class="btn blue">Close</button>';panel.querySelector('button').onclick=close;panel.querySelector('button').focus();
+ if(kind==='news'&&ads)return message('Turn off measurement before opening email signup.');
+ if(limited||previous()==='limited')return message('Optional features are off. You can still play, read and print.');
+ if(isSchool())return message('Educator mode keeps analytics off.');
+ if(kind==='news')return adult?signup():choices(panel,true);
+ if(blocked()||!live)return message('Analytics is off in this browser or preview.');
+ if(frame){disable();return message('Optional measurement is off.')}
+ choices(panel);
 }
-panel.onclose=()=>panel.replaceChildren();
 settings.hidden=false;settings.onclick=()=>show('stats');
+function init(){
+ if(!live||blocked()){if(isSchool()){remember(null);purge()}return}
+ const pref=previous();
+ if(pref==='limited'){limited=true;return}
+ if(game){
+   if(new URLSearchParams(location.search).get('playtest')==='1'&&pref!=='off')show('stats');
+   return;
+ }
+ if(!marketing||pref==='off')return;
+ if(pref==='stats'||pref==='both'){adult=true;enable(pref==='both');return}
+ choices(banner);
+ const header=document.querySelector('header');
+ if(header)header.after(banner);else document.body.append(banner);
+}
+window.addEventListener('pagehide',()=>{banner.remove();if(frame)stop(true);adult=false;close()});
+window.addEventListener('pageshow',e=>{if(e.persisted){if(homepage&&window.gtag)location.reload();else init()}});
 if(game){
- const allowed=new Set('run_start level_start map_jump unit_complete unit_retry help_open bonus_start bonus_complete select_content level_end'.split(' '));
+ const allowed=new Set('run_start level_start map_jump unit_complete unit_certified unit_retry help_open bonus_start bonus_complete select_content level_end'.split(' '));
  const units=new Set('home extraction desalter distillation hydrotreating gasoline jetfuel ulsd logistics pump-swap pipe-xray vac alky reformer fcc coker coker-frac sru heat water control dock transport finale'.split(' '));
  const products=new Set('lpg naphtha jetfuel diesel gasoline resid vtb vgo gasoil truck railcar ship barge pipeline'.split(' '));
  window.fcEvent=(event,unit,item,mode)=>{
@@ -143,27 +202,17 @@ if(game){
   frame.contentWindow.gtag('event',event,{send_to:id,unit_name:unit,difficulty:mode==='engineer'?'engineer':'explorer',...(products.has(item)?{route_choice:item}:{})});
  };
  window.fcActive=()=>!!frame;
- window.fcStop=stop;
+ window.fcStop=disable;
 }
 window.fcClassChange=on=>{
  classroom=on;
- if(on){adult=false;stop();panel.close()}
+ if(on){adult=false;remember(null);banner.remove();purge();close();stop()}
  settings.hidden=game&&on;
 };
 window.addEventListener('storage',e=>{if(e.key==='rr50.class'&&e.newValue==='1')window.fcClassChange(true)});
-if(game){
- settings.hidden=isSchool();
- if(new URLSearchParams(location.search).get('playtest')==='1'&&!isSchool())window.addEventListener('load',()=>show('stats'),{once:true});
-}else{
- const news=document.createElement('button');news.textContent='Email updates';news.className='settings';news.onclick=()=>show('news');settings.before(news);
- if(live&&!blocked()){
-  const prompt=document.createElement('div');prompt.className='meter';
-  prompt.innerHTML='Optional measurement is off. <button>Review choices</button> · <button>Dismiss</button>';
-  prompt.firstElementChild.onclick=()=>{prompt.remove();show('stats')};
-  prompt.lastElementChild.onclick=()=>prompt.remove();
-  if(homepage)document.querySelector('header').after(prompt);else document.querySelector('#quote')?.before(prompt);
-  window.addEventListener('storage',()=>{if(isSchool())prompt.remove()});
-  settings.addEventListener('click',()=>prompt.remove());
- }
+if(game)settings.hidden=isSchool();
+else if(marketing){
+ const news=document.createElement('button');news.textContent='Email updates';news.className='settings';news.onclick=()=>show('news');settings.after(news);
 }
+init();
 })();
