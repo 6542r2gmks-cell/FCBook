@@ -6,7 +6,7 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 
 ## Book
 
-- [Fueling Curiosity: The ABCs of Refining](https://fuelingcuriosity.com/#book): Illustrated A-to-Z introduction to petroleum refining for children and families.
+- [Fueling Curiosity: The ABCs of Refining](https://fuelingcuriosity.com/#book): Illustrated A-to-Z introduction to petroleum refining for children and families, with a separate Beyond the ABCs: Refining Explained section for parents, educators and curious adults. The website offers companion lessons and a limited book preview, not the complete manuscript.
 - [Purchase on Amazon](https://www.amazon.com/dp/B0GP1XS7KW?tag=fuelingcurios-20): Paperback, ISBN 9798234008206. As an Amazon Associate, the site earns from qualifying purchases.
 
 ## Interactive STEM game
@@ -19,6 +19,15 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 - [Refinery coloring book](https://fuelingcuriosity.com/refinery-coloring-book.pdf): Printable coloring activities for ages 5+.
 - [STEM activity pack](https://fuelingcuriosity.com/fueling-curiosity-stem-activity-pack.pdf): Coloring pages, vocabulary and discussion questions; vocabulary for ages 8+.
 - [Teacher's game guide](https://fuelingcuriosity.com/educator-guide.pdf): 30-minute lesson with worksheet and answers.
+
+## Refinery science and educator resources
+
+- [How refineries work](https://fuelingcuriosity.com/learn.html): How does crude oil become gasoline, jet fuel and diesel? Explore refinery science, chemical engineering and the free interactive refinery game.
+- [Distillation](https://fuelingcuriosity.com/distillation.html): Learn how atmospheric and vacuum distillation separate crude oil into fractions by boiling range. Explore a free interactive refinery game.
+- [Catalytic cracking](https://fuelingcuriosity.com/cracking.html): Understand how fluid catalytic cracking converts heavier gas oils into smaller hydrocarbons and how the catalyst is reused.
+- [Fuel blending](https://fuelingcuriosity.com/fuel-blending.html): Learn how refining streams are treated, tested and blended to meet gasoline, jet fuel and diesel specifications.
+- [Process control](https://fuelingcuriosity.com/process-control.html): Learn how sensors, controllers, alarms and refinery operators work together to monitor industrial processes.
+- [Educator resources](https://fuelingcuriosity.com/educators.html): Free printable refinery STEM activities, a teacher game guide, vocabulary and a browser simulation for classroom and homeschool learning.
 
 ## Schools and industry
 

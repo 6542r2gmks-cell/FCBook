@@ -86,7 +86,7 @@ function enable(withAds=false){
  }
  if(homepage){
   // A normal top-level Google tag can read the click ID from the landing URL.
-  const hash=['#book','#resources','#author','#game'].includes(location.hash)?location.hash:'';
+  const hash=['#book','#resources','#author','#game','#bulk-orders','#reviews-title','#main'].includes(location.hash)?location.hash:'';
   try{history.replaceState(history.state,'',url.href+hash)}catch{ads=false;return}
   frame={contentWindow:window};
  }else{
@@ -118,9 +118,12 @@ window.measure=k=>{if(blocked()){if(frame)stop();return}if(!frame||!events.has(k
    g('event','amazon_click',{placement:k.slice(7),send_to:id});
    if(ads&&!sent){
      sent=true;
-     g('event','conversion',{send_to:destination,value:1.0,currency:'USD'});
+     g('event','conversion',{send_to:destination});
    }
- }else g('event',k,{send_to:id})};
+ }else {
+   g('event',k,{send_to:id});
+   if(['pdf_coloring','pdf_pack','pdf_guide'].includes(k))g('event','educator_resource_click',{resource:k,send_to:id});
+ }};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-event]');if(el)window.measure(el.dataset.event)},true);
 const close=()=>{if(panel.open)panel.close();panel.replaceChildren()};
 const banner=document.createElement('aside');
@@ -192,7 +195,7 @@ function init(){
 window.addEventListener('pagehide',()=>{banner.remove();if(frame)stop(true);adult=false;close()});
 window.addEventListener('pageshow',e=>{if(e.persisted){if(homepage&&window.gtag)location.reload();else init()}});
 if(game){
- const allowed=new Set('run_start level_start map_jump unit_complete unit_certified unit_retry help_open bonus_start bonus_complete select_content level_end'.split(' '));
+ const allowed=new Set('run_start level_start map_jump unit_complete unit_certified unit_retry help_open bonus_start bonus_complete select_content level_end game_complete certificate_print_requested'.split(' '));
  const units=new Set('home extraction desalter distillation hydrotreating gasoline jetfuel ulsd logistics pump-swap pipe-xray vac alky reformer fcc coker coker-frac sru heat water control dock transport finale'.split(' '));
  const products=new Set('lpg naphtha jetfuel diesel gasoline resid vtb vgo gasoil truck railcar ship barge pipeline'.split(' '));
  window.fcEvent=(event,unit,item,mode)=>{

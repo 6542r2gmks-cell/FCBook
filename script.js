@@ -441,6 +441,7 @@ function printHere50(html){
 }
 function certificate50(){
  if(state.completedUnits.length!==16)return;
+ track('certificate_print_requested',{unit_id:'finale'});
  const name=$('v804-name').value.trim()||'Player '+slot50;
  const esc=v=>{const el=document.createElement('span');el.textContent=v;return el.innerHTML};
  const {engineer,stars,hard,awards}=stats50();
@@ -1072,7 +1073,7 @@ function sidebar(id){
  const node=$('fieldGuide'),u=units[id];
  node.hidden=!u||['finale','transport','sru'].includes(id);
  if(node.hidden)return;
- const key=({'1':'extraction','2':'distillation','3':'hydrotreating','4':state.product==='diesel'?'ulsd':state.product,'5':'logistics'})[id]||id;
+ const key=({'0':'home','1':'extraction','2':'distillation','3':'hydrotreating','4':state.product==='diesel'?'ulsd':state.product,'5':'logistics'})[id]||id;
  node.innerHTML='<small>FIELD GUIDE &nbsp; / &nbsp; 0'+(u[0]+1)+'</small>'+symbol(key)+'<strong>'+(id==='4'?howTo()[0]:u[1])+'</strong><p>'+(id==='4'?howTo()[1]:u[2])+'</p><button id="readGuide"><span aria-hidden="true">🔊</span> Listen</button>';
  $('readGuide').onclick=()=>say(directions(false));
 }
@@ -1226,7 +1227,7 @@ function scoreUnit(id){
     /** Track GA4 event safely */
     function track(eventName, params={}) {
         if(class50||IS_STAGING_PATH||!window.fcEvent)return;
-        const unit=({'1':'extraction','2':'distillation','3':'hydrotreating','4':state.product==='diesel'?'ulsd':state.product,'5':'logistics'})[state.phase]||state.phase;
+        const unit=({'0':'home','1':'extraction','2':'distillation','3':'hydrotreating','4':state.product==='diesel'?'ulsd':state.product,'5':'logistics'})[state.phase]||state.phase;
         const choice=params.item_id||'';
         window.fcEvent(eventName,params.unit_id||unit,choice,book.mode);
     }
@@ -1264,6 +1265,7 @@ function scoreUnit(id){
             updateV804Tracker();
             updateMapUI();
             track('unit_certified', { unit_id: unitId, total: state.completedUnits.length });
+            if(state.completedUnits.length===V804_TOTAL_UNITS)track('game_complete',{unit_id:'finale'});
         }
     }
 
