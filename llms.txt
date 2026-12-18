@@ -20,13 +20,29 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 - [STEM activity pack](https://fuelingcuriosity.com/fueling-curiosity-stem-activity-pack.pdf): Coloring pages, vocabulary and discussion questions; vocabulary for ages 8+.
 - [Teacher's game guide](https://fuelingcuriosity.com/educator-guide.pdf): 30-minute lesson with worksheet and answers.
 
-## Refinery science and educator resources
+## Refinery questions
 
-- [How refineries work](https://fuelingcuriosity.com/learn.html): How does crude oil become gasoline, jet fuel and diesel? Explore refinery science, chemical engineering and the free interactive refinery game.
-- [Distillation](https://fuelingcuriosity.com/distillation.html): Learn how atmospheric and vacuum distillation separate crude oil into fractions by boiling range. Explore a free interactive refinery game.
-- [Catalytic cracking](https://fuelingcuriosity.com/cracking.html): Understand how fluid catalytic cracking converts heavier gas oils into smaller hydrocarbons and how the catalyst is reused.
-- [Fuel blending](https://fuelingcuriosity.com/fuel-blending.html): Learn how refining streams are treated, tested and blended to meet gasoline, jet fuel and diesel specifications.
-- [Process control](https://fuelingcuriosity.com/process-control.html): Learn how sensors, controllers, alarms and refinery operators work together to monitor industrial processes.
+- [Why does the US import oil if it also exports oil?](https://fuelingcuriosity.com/crude-trade.html)
+
+- [Explore all 18 questions](https://fuelingcuriosity.com/learn.html)
+- [How much gasoline comes from a barrel of oil?](https://fuelingcuriosity.com/barrel-of-oil.html)
+- [How do operators know a tank is filling up?](https://fuelingcuriosity.com/control-room.html)
+- [Can a refinery make more gasoline from heavy oil?](https://fuelingcuriosity.com/cracking.html)
+- [How does fractional distillation separate crude oil?](https://fuelingcuriosity.com/distillation.html)
+- [Why does diesel fuel have so little sulfur?](https://fuelingcuriosity.com/fuel-blending.html)
+- [Why can gas prices rise when crude oil gets cheaper?](https://fuelingcuriosity.com/gas-prices.html)
+- [How does gas get to a gas station?](https://fuelingcuriosity.com/how-fuel-travels.html)
+- [How is gasoline made?](https://fuelingcuriosity.com/how-gasoline-is-made.html)
+- [What does an oil refinery do?](https://fuelingcuriosity.com/how-refineries-work.html)
+- [Can jet fuel freeze in flight?](https://fuelingcuriosity.com/jet-fuel.html)
+- [Is premium gas worth it if my car takes regular?](https://fuelingcuriosity.com/octane.html)
+- [How much does a gallon of gasoline weigh?](https://fuelingcuriosity.com/oil-products.html)
+- [How do gasoline and diesel share a pipeline without mixing?](https://fuelingcuriosity.com/pipelines.html)
+- [Why can a sensor show what happened a minute ago?](https://fuelingcuriosity.com/process-control.html)
+- [Why do refineries burn gas instead of using it?](https://fuelingcuriosity.com/refinery-flares.html)
+- [Why are refinery towers so tall?](https://fuelingcuriosity.com/refinery-towers.html)
+- [Why does oil float on water?](https://fuelingcuriosity.com/water-treatment.html)
+
 - [Educator resources](https://fuelingcuriosity.com/educators.html): Free printable refinery STEM activities, a teacher game guide, vocabulary and a browser simulation for classroom and homeschool learning.
 
 ## Schools and industry

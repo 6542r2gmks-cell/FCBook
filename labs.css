@@ -1,0 +1,11 @@
+#experiment{display:grid;grid-template-columns:1.2fr 1fr;gap:4%;align-items:start}
+.plate{border:1px solid #c4dbe4;border-radius:18px;padding:20px;background:linear-gradient(150deg,#f7fbff,#edf5f7);color:#153751}
+.plate h2{font:700 clamp(20px,2vw,25px)/1.2 Fraunces,serif;margin:0 0 12px;letter-spacing:0}
+#graphic svg{display:block;width:100%;max-width:470px;margin:auto;font-family:DM,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.plate label{display:flex;justify-content:space-between;gap:5px;font-size:16px;font-weight:bold;margin-top:12px}
+#reading{color:#085d62;white-space:nowrap}
+#vary{width:100%;height:44px;accent-color:#067969;margin:0;cursor:pointer}
+#finding{white-space:pre-line;font-size:15px;border-top:1px solid #c4dbe4;padding-top:10px;font-variant-numeric:tabular-nums}
+.interpret{padding:16px 0}.interpret details{border-block:1px solid var(--line);margin:0 0 16px}.interpret summary{padding:14px 0;font-weight:bold}.interpret a{font-size:15px}
+.guide article.sub{padding:30px 0;width:min(100%,770px);margin:auto}
+@media(max-width:760px){#experiment{display:block}.plate{padding:14px 10px}.interpret{padding:24px 4px 0}.guide article.sub{padding-top:10px}}

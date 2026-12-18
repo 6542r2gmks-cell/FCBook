@@ -14,6 +14,7 @@ const settings=document.querySelector('.settings'),panel=document.createElement(
 panel.id='choiceDialog';panel.setAttribute('aria-label','Visitor choices');document.body.append(panel);
 let frame=null,adult=false,limited=false,expiryTimer;
 const adsId='AW-18046036427', destination=adsId+'/WzU9CJiQ7JEcEMvTgp1D';
+const bookOrigin=['delivery','distillation'].includes(new URLSearchParams(location.search).get('from'))?'game':'site';
 const homepage=!game&&['/','/index.html'].includes(location.pathname);
 const amazon=new Set(['amazon_hero','amazon_sample','amazon_author']);
 let ads=false,sent=false;
@@ -108,6 +109,13 @@ function enable(withAds=false){
  g('config',id,{...common,cookie_prefix:key});
  if(ads)g('config',adsId,common);
  g('event','page_view',{...params,send_to:id});
+ // The public book page only, after adult permission. Never inject on game or classroom pages.
+ if(homepage&&!doc.querySelector('script[data-cf-beacon],script[src*="static.cloudflareinsights.com/beacon"]')){
+   const beacon=doc.createElement('script');beacon.type='module';
+   beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
+   beacon.dataset.cfBeacon=JSON.stringify({token:'2d3b93d2de72410d838d7f106685c4e6'});
+   doc.head.append(beacon);
+ }
  if(game)g('event','adult_playtest_start',{send_to:id});
  const tag=doc.createElement('script');tag.async=true;tag.onerror=()=>{if(frame?.contentWindow===win)settings.textContent='Analytics unavailable · Turn off'};tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+(ads?adsId:id);doc.head.append(tag);
  settings.textContent=ads?'Analytics and Ads on · Turn off':'Analytics on · Turn off';
@@ -115,13 +123,13 @@ function enable(withAds=false){
 window.measure=k=>{if(blocked()){if(frame)stop();return}if(!frame||!events.has(k))return;
  const g=frame.contentWindow.gtag;
  if(homepage&&amazon.has(k)){
-   g('event','amazon_click',{placement:k.slice(7),send_to:id});
+   g('event','amazon_click',{placement:k.slice(7),book_origin:bookOrigin,send_to:id});
    if(ads&&!sent){
      sent=true;
      g('event','conversion',{send_to:destination});
    }
  }else {
-   g('event',k,{send_to:id});
+   g('event',k,{send_to:id,...(homepage?{book_origin:bookOrigin}:{})});
    if(['pdf_coloring','pdf_pack','pdf_guide'].includes(k))g('event','educator_resource_click',{resource:k,send_to:id});
  }};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-event]');if(el)window.measure(el.dataset.event)},true);
@@ -140,7 +148,7 @@ function disable(){
 function choices(root,news=false){
  const inline=root===banner;
  const title=news?'Email updates':game?'Share adult play statistics?':'Cookie choices';
- const copy=news?'Choose your age group to continue.':game?'Playing yourself? Allow Google Analytics session cookies for this game, including units, routes and retries. Turn off in Pause before sharing.':'Allow Google Analytics cookies to count visits, book clicks and downloads?';
+ const copy=news?'Choose your age group to continue.':game?'Playing yourself? Allow Google Analytics session cookies for this game, including units, routes and retries. Turn off in Pause before sharing.':'Allow Google Analytics cookies to count visits, book clicks and downloads?'+(homepage?' Cloudflare Web Analytics also measures page performance.':'')+'';
  root.innerHTML='<h3>'+title+'</h3><p>'+copy+' '+detail+'</p>'+
  (homepage&&!news?'<label class="adOpt"><input type="checkbox"> Also allow Google Ads cookies for Amazon clicks. No personalized ads.</label>':'')+
  '<div class="fcActions"><button type="button" class="fcNo">'+(news?'Cancel':'Decline')+'</button><button type="button" class="fcYes">'+(news?'Continue':'Accept')+'</button></div>';
@@ -195,7 +203,7 @@ function init(){
 window.addEventListener('pagehide',()=>{banner.remove();if(frame)stop(true);adult=false;close()});
 window.addEventListener('pageshow',e=>{if(e.persisted){if(homepage&&window.gtag)location.reload();else init()}});
 if(game){
- const allowed=new Set('run_start level_start map_jump unit_complete unit_certified unit_retry help_open bonus_start bonus_complete select_content level_end game_complete certificate_print_requested'.split(' '));
+ const allowed=new Set('mission_start first_delivery card_saved book_interest run_start level_start map_jump unit_complete unit_certified unit_retry help_open bonus_start bonus_complete select_content level_end game_complete certificate_print_requested'.split(' '));
  const units=new Set('home extraction desalter distillation hydrotreating gasoline jetfuel ulsd logistics pump-swap pipe-xray vac alky reformer fcc coker coker-frac sru heat water control dock transport finale'.split(' '));
  const products=new Set('lpg naphtha jetfuel diesel gasoline resid vtb vgo gasoil truck railcar ship barge pipeline'.split(' '));
  window.fcEvent=(event,unit,item,mode)=>{

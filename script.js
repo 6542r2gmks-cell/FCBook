@@ -63,9 +63,11 @@ let persistent50=true;
 try{localStorage.setItem('run.check','ok');localStorage.removeItem('run.check')}catch{persistent50=false;document.body.classList.add('session-only')}
 function pref50(key,defaultValue=''){try{return localStorage.getItem('rr50.'+key)??defaultValue}catch{return defaultValue}}
 function set50(k,v){try{localStorage.setItem('rr50.'+k,String(v));return true}catch{document.body.classList.add('session-only');return false}}
-const slot50=Math.max(1,Math.min(36,parseInt(pref50('player'),10)||1)),prefix50=slot50===1?'':'rr50.'+slot50+'.';
-let class50=options50.get('educator')==='1'||pref50('class')==='1';
-if(class50)set50('class',1);
+const slot50=Math.max(1,Math.min(36,parseInt(pref50('player'),10)||1)),prefix50=(location.pathname.includes('/staging/')&&options50.get('educator')==='1'?'classroom54.':'')+(slot50===1?'':'rr50.'+slot50+'.');
+// The private test menu launches a separate classroom session.
+const privateTest54=location.pathname.includes('/staging/');
+let class50=options50.get('educator')==='1'||(!privateTest54&&pref50('class')==='1');
+if(class50&&!privateTest54)set50('class',1);
 document.body.classList.toggle('school50',class50);
 
     const ram=new Map();
@@ -283,6 +285,7 @@ function lesson(review=false){if(review)track('help_open');
  openPanel('lesson',copy[0],'<div class="lesson"><div class="eyebrow">'+(review?'How to play':timed?'Timer paused':'Your mission')+' · '+$('levelMode').textContent+'</div><h3>'+copy[1]+'</h3>'+block+'<ol>'+copy.slice(2,-2).map(t=>'<li>'+t+'</li>').join('')+'</ol><div id="sample"></div><div class="lessonActions"><button id="narrate"><span aria-hidden="true">🔊</span> Read to me</button><button id="ready">'+(review?'Back to game':first?'I’m ready':'Play now')+'</button></div></div>');
  $('resume').hidden=true;
  const ready=$('ready'),sample=$('sample');
+ if(key==='2'||key==='5')sample.before(plateButton54(key==='2'?6:4));
  ready.disabled=jet||sulfur;
  let extra='';
  $('narrate').onclick=()=>say(copy.slice(0,-2).join('. ')+' '+extra);
@@ -347,6 +350,90 @@ const mode=val=>{
  updateHome50();
  badgeMode();
 };
+
+// Allow a near miss on empty space inside a moving target's own playfield.
+// Direct hits, touch, modal controls and ambiguous gaps keep their native behavior.
+const movingTargets='.desalter-drop,.alky-mol,.alky-tar,.air-molecule,.vac-hole,#sulfur-container .physics-body[data-tap],.fcc-feed-mol,.fcc-cat--spent';
+document.addEventListener('pointerdown',e=>{
+ if(!e.isTrusted||e.pointerType!=='mouse'||e.button!==0||frozen||document.querySelector('dialog[open],#fun-fact-overlay.active'))return;
+ const screen=e.target.closest('.screen.active');
+ if(!screen||e.target.closest(movingTargets+',button,a,input,select,[data-tap],[role=button]'))return;
+ const hits=[];
+ for(const el of screen.querySelectorAll(movingTargets)){
+  const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+  if(!r.width||!r.height||style.pointerEvents==='none'||style.visibility!=='visible'||+style.opacity<.08||el.classList.contains('drag-mirror'))continue;
+  const x=e.clientX,y=e.clientY;
+  const d=Math.hypot(Math.max(r.left-x,x-r.right,0),Math.max(r.top-y,y-r.bottom,0));
+  if(d>Math.min(18,Math.max(13,(64-Math.min(r.width,r.height))/2)))continue;
+  if(!el.parentElement.contains(e.target)||!el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)))continue;
+  hits.push({el,d});
+ }
+ hits.sort((a,b)=>a.d-b.d);
+ if(!hits.length||hits[1]?.d-hits[0].d<3)return;
+ const el=hits[0].el;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(el.matches('.alky-tar,.fcc-cat--spent'))el.setPointerCapture(e.pointerId);
+ el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY,button:0,buttons:1,pointerType:'mouse'}));
+},true);
+
+function requestedUnit(){
+ const key=options50.get('mission');
+ const bonus=['heat','water',null,'control','dock'].indexOf(key);
+ if(key&&bonus>=0)return {textContent:labs45[bonus][0],dataset:{unit:key,bonus}};
+ return [...document.querySelectorAll('.map-grid [data-unit]')].find(b=>b.dataset.unit===key);
+}
+function savePostcard(cargo,method,preview=false){
+ const c=document.createElement('canvas');c.width=1200;c.height=680;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#092943';ctx.fillRect(0,0,1200,680);
+ ctx.fillStyle='#f7bd57';ctx.fillRect(0,0,1200,14);
+ function line(t,x,y,size,color='#f9f6eb'){ctx.fillStyle=color;ctx.font='bold '+size+'px system-ui';ctx.fillText(t,x,y,1080)}
+ line('FUELING CURIOSITY     /     THE GREAT REFINERY RUN',60,89,26,'#80e3d9');
+ line(preview?'Sample delivery':'Delivery complete!',56,210,87);
+ line(cargo+'  •  '+method,62,290,39,'#f7bd57');
+ line((preview?6:state.completedUnits.length)+' of 16 units mastered',62,371,42);
+ for(let i=0;i<16;i++){
+  const h=48+((i*31)%80),x=64+i*44;
+  ctx.fillStyle=(preview?i<6:state.completedUnits.includes(V804_UNITS[i].id))?'#60d2bf':'#42617b';
+  ctx.fillRect(x,552-h,32,h);ctx.fillRect(x+10,536-h,12,16);ctx.fillRect(x-3,566-h,38,5)
+ }
+ line('Play your own shift at fuelingcuriosity.com',62,620,27);
+ ctx.fillStyle='white';ctx.fillRect(844,310,296,296);ctx.fillStyle='black';
+ ["11111110000110100100001111111", "10000010110100100000101000001", "10111010111010111010001011101", "10111010110111000101101011101", "10111010001101001101101011101", "10000010001110100010101000001", "11111110101010101010101111111", "00000000101010000001000000000", "10000010110100000110111001110", "11001100110111110111000110110", "00110111000111110100111010000", "10001100110101011011110101000", "11000011001101001000101100001", "11101001111100010011101110011", "10000010101000011110101111100", "10001001000010000000100110101", "11001010000100010101000001100", "10111100111001111111101110111", "11010111111000010001101011001", "10011000001111001001011110000", "10001011100010100100111110111", "00000000101100110111100011000", "11111110001000011001101011100", "10000010010000100001100010001", "10111010001011111011111111001", "10111010010011111111010101101", "10111010010000111101011111110", "10000010011010010001001001101", "11111110111101110101001110100"].forEach((row,y)=>[...row].forEach((bit,x)=>{if(bit==='1')ctx.fillRect(876+8*x,342+8*y,8,8)}));
+
+ return c.toDataURL('image/png');
+}
+const plates54={
+  6:['D is for Distillation','Find the hottest part of the tower. Where do the lightest products leave?'],
+  4:['B is for Barge','Find the tug. What moves the cargo when the barge has no engine of its own?'],
+  17:['O is for Operator','Compare the people in the field and in the control room. What can each see?']
+};
+function art54(n){
+ const [title,prompt]=plates54[n];
+ const d=document.createElement('dialog');d.className='art54';
+ d.innerHTML='<button autofocus>‹ Back</button><h2>'+title+'</h2><img src="media/page'+n+'.webp" alt="'+title+'"><p>'+prompt+'</p>';
+ document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();
+ if(!class50)track('book_interest',{unit_id:n===6?'distillation':n===4?'logistics':'control'});
+}
+function plateButton54(n){
+ const b=document.createElement('button');b.type='button';b.className='plate54';
+ b.innerHTML='<img alt="" src="media/page'+n+'.webp"><span>From the book<br><strong>'+plates54[n][0]+' ›</strong></span>';
+ b.onclick=e=>{e.stopPropagation();art54(n)};return b;
+}
+function card54(cargo,method,demo=false){
+ const box=document.createElement('div');box.className='card54';
+ const url=savePostcard(cargo,method,demo);
+ box.innerHTML='<img alt="Refinery Run achievement card with QR code" /><div><a download="Refinery-Run.png">Save card</a><button type="button">Share</button></div><small>Scan to open the public game</small>';
+ box.querySelector('img').src=url;
+ const a=box.querySelector('a'),share=box.querySelector('button');a.href=url;
+ a.onclick=()=>{if(!demo)track('card_saved',{unit_id:'logistics'})};
+ const raw=atob(url.split(',')[1]);
+ if(!window.File||!navigator.canShare){share.remove();return box}
+ const file=new File([Uint8Array.from(raw,c=>c.charCodeAt(0))],'Refinery-Run.png',{type:'image/png'});
+ if(!navigator.canShare?.({files:[file]}))share.remove();
+ else share.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')box.querySelector('small').textContent='Use Save card to keep the image.'}};
+ return box;
+}
 function updateHome50(){
  document.body.classList.toggle('school50',class50);
  $('school50').innerHTML='Educator<span class="long512"> mode</span><span class="short512">s</span>'+(class50?' ✓':'');
@@ -358,7 +445,7 @@ function schoolPanel50(){
  openPanel('school','Educator mode','<div class="edu50 school51"><button role="switch" id="enable50" aria-checked="'+class50+'">Classroom settings <b>'+(class50?'On':'Off')+'</b></button><p>Turn off analytics, hide outside links and mute sound effects. Listen still works.</p><button id="lesson50">Open 30-minute lesson</button></div>');
  $('resume').textContent='Done';
  $('enable50').onclick=()=>{
-  class50=!class50;set50('class',+class50);window.fcClassChange?.(class50);
+  class50=!class50;if(!privateTest54)set50('class',+class50);window.fcClassChange?.(class50);
   for(const field of ['engineer50','grades50'])if(!Array.isArray(book[field]))book[field]=[];
 if(class50){book.sound=false;book.vibrate=false;saveBook();stop520()}
   try{const u=new URL(location.href);u.searchParams.delete('educator');history.replaceState(null,'',u.href)}catch{}
@@ -627,7 +714,8 @@ function prepareStage(id,el){
  }else{
    const resume=pendingResume?.phase;
    const text=resume&&units[resume]&&!['finale','transport'].includes(resume)?'Continue · '+units[resume][1]:'Start the Run!';
-   $('splashMap').hidden=$('game-map').classList.contains('hidden'); const btn=el.querySelector('.btn-splash');btn.textContent=text;btn.setAttribute('aria-label',text);
+   $('splashMap').hidden=$('game-map').classList.contains('hidden'); const btn=el.querySelector('.btn-splash');const name=el.querySelector('.btn-splash').dataset.missionName;
+   btn.textContent=name?'Play · '+name:text;btn.setAttribute('aria-label',btn.textContent);
  }
  scale=1;el.style.zoom='1';
  // Keep physics in a stable local coordinate system even when the viewport rotates.
@@ -656,11 +744,16 @@ function prepareStage(id,el){
    };
    $('finale-message').textContent=facts[mode];
    const icon=scene51(mode,'badge');
-   $('summary').innerHTML='<div class="ticket48"><span aria-hidden="true">'+icon+'</span><div><strong>'+cargo+'</strong><small>'+shipment[4]+'</small></div><button id="trace48">View route</button></div><div class="stamps48"><b>'+state.completedUnits.length+' / 16 units</b><b>'+book.trips.length+' / 5 delivery methods</b></div>';
+   $('summary').innerHTML='<div class="ticket48"><span aria-hidden="true">'+icon+'</span><div><strong>'+cargo+'</strong><small>'+shipment[4]+'</small></div><button id="trace48">'+(class50?'View route':'Route & card')+'</button></div><div class="stamps48"><b>'+state.completedUnits.length+' / 16 units</b><b>'+book.trips.length+' / 5 delivery methods</b></div>';
    $('trace48').onclick=()=>{
     const route=book.route.filter(k=>Object.hasOwn(units,k)&&!['transport','finale','5'].includes(k)).map(k=>units[k][1]);
     route.push(shipment[4]+' delivery');
-    openPanel('receipt','This delivery','<ol id="receipt48">'+route.map(x=>'<li>'+x+'</li>').join('')+'</ol>');
+    const extra=class50?'':'<div class="tripLinks"><button id="card53">View QR card</button><a id="preview53" href="index.html?from=delivery#book">Look inside the book</a><a href="how-fuel-travels.html">Follow the fuel</a><a href="activities.html">Print an activity</a></div>';
+    openPanel('receipt','Delivery complete · '+state.completedUnits.length+'/16','<ol id="receipt48">'+route.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+extra);
+    if(!class50){
+     $('card53').onclick=()=>{$('card53').replaceWith(card54(cargo,shipment[4]))};
+     $('preview53').onclick=()=>track('book_interest',{unit_id:'logistics'});
+    }
     $('resume').textContent='Close';
    };
    const next=V804_UNITS.find(u=>!state.completedUnits.includes(u.id));
@@ -870,6 +963,14 @@ function drawMap(){
  const awards=[['Oil Explorer','extraction'],['Clean Crude','desalter'],['Tower Expert',book.cuts.length>=5],['Molecule Master',['alky','reformer','fcc','coker'].every(k=>state.completedUnits.includes(k))],['Lab Technician',['gasoline','jetfuel','ulsd'].some(k=>state.completedUnits.includes(k))],['Blend Master',book.grades.length>=4],['Logistics Leader',book.trips.length>=5],['Reliability Hero',['pipe-xray','pump-swap'].every(k=>state.completedUnits.includes(k))],['Sulfur Specialist','sru'],['Refinery Explorer',state.completedUnits.length===16]];
  $('panelBody').innerHTML='<p>'+state.completedUnits.length+' / 16 units • '+book.cuts.length+' / 5 tower paths • '+book.trips.length+' / 5 deliveries</p><div class="awards">'+awards.map(([name,k])=>'<span class="'+((typeof k==='string'?state.completedUnits.includes(k):k)?'won':'')+'">'+name+'</span>').join('')+'</div><p>'+(locked?'Map preview · Finish one delivery to unlock all 16 units.':'Tap a unit to play. Choose a route to highlight its units.')+'</p><div class="routes">'+modes.map(x=>'<button>'+x+'</button>').join('')+'</div>';
  drawExtras46();
+ if(state.phase==='finale'&&!class50&&$('trace48')){
+   const trip=document.createElement('button');trip.textContent='See my route';
+   trip.id='trip53';trip.onclick=()=>$('trace48').click();$('panelBody').prepend(card54(products[state.product]||'Fuel',(mission||orders[0])[4]),trip);
+   if(mission?.[0]==='barge')trip.after(plateButton54(4));
+ }
+ const library=document.createElement('details');library.innerHTML='<summary>Illustrated book pages</summary>';
+ for(const n of [6,4,17])library.append(plateButton54(n));
+ $('panelBody').append(library);
  const awardsEl=$('panelBody').querySelector('.awards');
  $('game-map').querySelector('.awards')?.remove();$('extras46').after(awardsEl);
  $('game-map').querySelector('.medals50')?.remove();awardsEl.insertAdjacentHTML('beforebegin',level50());
@@ -1381,6 +1482,16 @@ function scoreUnit(id){
         
     function startOrResume() {
         track('run_start',{unit_id:'home'});
+        const missionButton=requestedUnit();
+        if(missionButton){
+          book.route=[];track('mission_start',{unit_id:missionButton.dataset.unit});
+          options50.delete('mission');delete document.querySelector('.btn-splash').dataset.missionName;
+          try{const url=new URL(location.href);url.searchParams.delete('mission');history.replaceState(null,'',url)}catch{}
+          if(missionButton.dataset.bonus!=null){
+            openPanel('map');$('extras46').querySelector('[data-do="go'+missionButton.dataset.bonus+'"]').click();return;
+          }
+          mapJump(missionButton.dataset.phase,missionButton.dataset.product||undefined);return;
+        }
         // If no saved game, start fresh
         if (!pendingResume || !pendingResume.phase) {
             showPhase('1');
@@ -1588,6 +1699,9 @@ function scoreUnit(id){
         if (labelEl) labelEl.textContent = options.label || 'Did You Know?';
         emojiEl.innerText = fact.emoji;
         factCopy(fact, options.mode);overlay.scrollTop=0;textEl.scrollTop=0;
+        const sample=$('sample53');
+        sample.hidden=state.phase!=='2'||options.mode==='browser';
+        sample.onclick=ev=>{ev.preventDefault();ev.stopPropagation();art54(6)};
         if (counterEl) counterEl.textContent = options.counter || '';
         if (tapHint) tapHint.textContent = fact===funFacts.coke?'Back to Coker products':'Continue';
         if (prevBtn) prevBtn.disabled = Boolean(options.disablePrev);
@@ -5188,7 +5302,8 @@ function setupMinigame() {
 
         // --- Tap-to-add on tank bodies ---
         container.querySelectorAll('.comp-tank-body[data-comp]').forEach(tank => {
-            tank.addEventListener('pointerdown', e => {
+            tank.closest('.comp-tank-unit').addEventListener('pointerdown', e => {
+                if(frozen||e.button>0||(e.pointerType!=='mouse'&&!tank.contains(e.target)))return;
                 e.preventDefault();
                 const comp = tank.dataset.comp;
                 const total = Object.values(state.gasVolumes).reduce((s, v) => s + v, 0);
@@ -5958,6 +6073,7 @@ function chooseLogistics(transport,confirmed=false) {
         'success': true
     });
     $('game-map').classList.remove('hidden');
+    if(!state.completedUnits.includes('logistics'))track('first_delivery',{unit_id:'logistics'});
     markUnitComplete('logistics');
     const info = logisticsMessages[transport];
     if (!info) return;
@@ -6194,16 +6310,14 @@ function setupPipeXray() {
         // Clamp tool logic: fix spots
         if (state.pipeGameState.activeTool === 'clamp') {
             // Check if they clicked near a revealed OR marked defect
-            defects.forEach(defect => {
-                if (defect.clamped) return;
-
-                const dx = clickX - defect.x;
-                const dy = clickY - defect.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-
-                // To clamp, it MUST be marked, or they happen to be clicking 
-                // exactly where they remembered it was. Marking makes it obvious.
-                if (distance < (easy()?40:30) && (defect.marked || defect.element.classList.contains('revealed'))) {
+            const candidates=defects.filter(d=>!d.clamped&&(d.marked||d.element.classList.contains('revealed')));
+            const distanceTo=d=>{
+                const box=d.element.getBoundingClientRect();
+                return Math.hypot(e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2);
+            };
+            candidates.sort((a,b)=>distanceTo(a)-distanceTo(b)).slice(0,1).forEach(defect=>{
+                const reach=(easy()?40:30)*scale;
+                if(distanceTo(defect)<(e.pointerType==='mouse'?Math.max(32,reach+12):reach)){
                     defect.clamped = true;
                     defect.element.dataset.clamped = 'true';
                     defect.element.classList.add('clamped');
@@ -8124,7 +8238,7 @@ function win45(summary){track('bonus_complete',{unit_id:['heat','water','','cont
 function paint45(){
  const [name,sub,tips,fact,more]=labs45[level45];
  if(b.won){
- frame45('<div class="hub45 won45"><section>'+(b.harbor||art45(level45))+'<h2>★ '+name+'</h2><p>'+b.won+'</p></section><div class="card45"><strong>'+fact+'</strong>'+(b.long?'<p>'+more+'</p>':'')+button45('more',b.long?'Show less':'Read more','soft45')+'<div class="row45">'+button45('reset','Replay','soft45')+button45('hub','Return to map','gold45')+'</div></div></div>');return;
+ frame45('<div class="hub45 won45"><section>'+(b.harbor||art45(level45))+'<h2>★ '+name+'</h2><p>'+b.won+'</p></section><div class="card45"><strong>'+fact+'</strong>'+(b.long?'<p>'+more+'</p>':'')+button45('more',b.long?'Show less':'Read more','soft45')+'<div class="row45">'+button45('reset','Replay','soft45')+button45('hub','Return to map','gold45')+'</div></div></div>');if([3,4].includes(level45)){bay.querySelector('.card45').append(plateButton54(level45===3?17:4));size45()}return;
  }
  const [board,goal,tools,hint]=[heat45,water45,null,control45,dock45][level45]();
  const apply518=action45;
@@ -8456,5 +8570,7 @@ function dock45(){
 }
 // Reveal controls only after the engine, event handlers and public API are ready.
 document.querySelector('.splash-actions').hidden=false;
+if(requestedUnit()){const play=document.querySelector('.btn-splash');play.dataset.missionName=requestedUnit().textContent.trim();play.textContent='Play · '+play.dataset.missionName;play.setAttribute('aria-label',play.textContent)}
 $('launchNote').hidden=true;
+
 });

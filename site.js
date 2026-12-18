@@ -11,7 +11,7 @@
 const $=s=>document.querySelector(s), menu=$('.toggle');
 function show(on){menu.setAttribute('aria-expanded',on);$('#nav').classList.toggle('open',on)}
 menu.onclick=()=>show(!$('#nav').classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('.toggle'))show(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.toggle,.topics')||e.target.closest('a'))show(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){show(false);menu.focus()}});
 const emit=k=>window.measure?.(k);
 const reader=$('.reader');
@@ -47,4 +47,12 @@ if($('#quote')){
  $('#quote').oninput=()=>$('#request').hidden=true;
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#draft').value);$('#status').textContent='Copied. Paste into your email to hello@fuelingcuriosity.com.'}catch{$('#draft').select();$('#status').textContent='Copy the selected text to your email.'}};
 }
+})();
+
+;(()=>{
+ const m=document.querySelector('.topics');
+ if(!m)return;
+ document.addEventListener('click',e=>{if(!m.contains(e.target)||e.target.closest('a'))m.open=false});
+ document.addEventListener('focusin',e=>{if(!m.contains(e.target))m.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){e.stopImmediatePropagation();m.open=false;m.querySelector('summary').focus()}},true)
 })();
