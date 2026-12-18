@@ -100,7 +100,7 @@
     <script src="matter-0.19.0.min.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="run.css?v=524">
-    <script src="script.js?v=550"></script>
+    <script src="units56.js?v=560"></script><script src="script.js?v=560"></script>
 <style id="paperStyle50">#print50{display:none}
 @page{size:letter portrait;margin:.4in}
 @media print{body.run:has(#print50)>:not(#print50){display:none!important}html:has(#print50),body:has(#print50){display:block!important;background:#fff!important;overflow:visible!important;height:auto!important;width:auto!important;margin:0!important;padding:0!important}#print50{display:block!important}}
@@ -141,7 +141,7 @@
 .plate54 img{max-height:54px;width:44px;object-fit:contain}
 .card54{margin:8px auto 12px;text-align:center;max-width:455px}.card54 img{width:100%;border-radius:13px;display:block;-webkit-touch-callout:default;user-select:auto}.card54>div{display:flex;justify-content:center;gap:10px;margin:8px}.card54 small{font:13px system-ui;color:#285269}
 .run #panel #trip53{background:#ddf3f3;color:#113652}
-</style></head>
+</style><link rel="stylesheet" href="units56.css?v=560"></head>
 <body class="run" data-level="0">
 <header id="deck" hidden>
  <button id="atlas" aria-label="Refinery map and badges">Map <b id="count"></b></button>
@@ -316,20 +316,20 @@
     <p>Tap 5 bubbles. Tap or drag dark drops to Acid Regen. Stay above 80%.</p>
     
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-        <span id="alky-purity" style="font-weight: bold; color: #2e7d32;">Acid Purity: 100%</span>
+        <span id="alky-purity" style="font-weight: bold; color: #2e7d32;">Acid Purity: 95%</span>
         <span id="alky-progress" style="font-weight: bold; color: var(--color-navy);">Alkylate: 0/5</span>
     </div>
 
         <div id="alky-system" class="interactive-element">
-        <div id="alky-settler">
+        <div class="bank56">Alkylate <i class="slot56"></i><i class="slot56"></i><i class="slot56"></i><i class="slot56"></i><i class="slot56"></i></div><div class="instrument56">Purity · 80–100%<i class="quality56"></i></div><div id="alky-settler">
             <div class="layer hc-layer">Hydrocarbon</div>
             <div class="layer emulsion-layer">Acid/HC Emulsion</div>
-            <div class="layer acid-layer">Settled HF Acid</div>
+            <div class="layer acid-layer">HF</div>
         </div>
         
         <div class="alky-pipe"></div>
         
-        <div id="alky-regen" class="regen-box">🔥 Acid Regen</div>
+        <div id="alky-regen" class="regen-box">Acid Regen</div>
     </div>
 
     
@@ -349,8 +349,8 @@
 <!-- Vacuum Tower -->
 <section id="phase-vac" class="screen">
     <h2>Vacuum Tower</h2>
-    <p>Tap each air bubble to lower the pressure.</p>
-    <div id="vac-container" class="fuel-box"></div>
+    <p>Clear the air to lower the pressure.</p>
+    <div class="vac56"><div id="vac-container" class="fuel-box"></div><div class="press56">Pressure <i></i><span></span></div></div>
 
     <div id="vac-choices" class="hidden tower-container" style="margin-top:20px;">
         <h3>Vacuum Fractionator</h3>
@@ -654,7 +654,7 @@
     </div>
 </noscript>
 
-<footer class="footer"><p>Educational simulation · Does not replace operating procedures or training.</p><p>© 2026 Taylor Bloomquist · Version 5.3.0</p><p class="outside50"><a href="index.html">Website home</a> · <a href="learn.html">How refineries work</a> · <a href="educators.html">Free teaching resources</a> · <a href="index.html#book">Explore the book</a> · <a href="privacy.html">Privacy</a> · <a href="report-bug.html">Report a problem</a> · <button class="settings" hidden>Adult play statistics</button></p></footer>
+<footer class="footer"><p>Educational simulation · Does not replace operating procedures or training.</p><p>© 2026 Taylor Bloomquist · Version 5.6.0</p><p class="outside50"><a href="index.html">Website home</a> · <a href="learn.html">How refineries work</a> · <a href="educators.html">Free teaching resources</a> · <a href="index.html#book">Explore the book</a> · <a href="privacy.html">Privacy</a> · <a href="report-bug.html">Report a problem</a> · <button class="settings" hidden>Adult play statistics</button></p></footer>
 </body>
 </html>
 

@@ -1038,7 +1038,7 @@ function hintMix(){
 }
 function wireKeys(el){
  for(const x of all('.comp-tank-body,.physics-body.interactive-element,.alky-mol,.alky-tar,.fcc-feed-mol,.fcc-cat--spent,.ulsd-tote-unit,.desalter-drop,.air-molecule,.vac-hole,#coker-drum',el)){
-   if(x.tabIndex!==0){x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-label',x.dataset.comp||x.innerText.trim()||x.classList[0].replaceAll('-',' '))}
+   if(x.tabIndex!==0){x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-label',x.dataset.comp||x.dataset.action56||x.innerText.trim()||x.classList[0].replaceAll('-',' '))}
  }
 }
 function addTowerArt515(body){
@@ -2028,6 +2028,7 @@ function cleanupPumpSwapPhase() {
 }
 
 function cleanupCokerPhase() {
+    cokerController.abort();
     clearTimerCollection(typeof cokerIntervals !== 'undefined' ? cokerIntervals : null);
     if (typeof isContinuousCoking !== 'undefined') {
         isContinuousCoking = false;
@@ -2784,6 +2785,9 @@ function setupAlky() {
     if (doneBtn) doneBtn.classList.add('hidden');
     if (restartBtn) restartBtn.classList.add('hidden');
 
+    const panel=settler.parentElement;
+    if(!panel.querySelector('.plant56'))panel.insertAdjacentHTML('afterbegin',UnitArt.scene('alky'));
+    UnitArt.meter(95,0);
     let purity = 95;
     let moleculesCombined = 0;
     const targetMolecules = 5;
@@ -2794,13 +2798,13 @@ function setupAlky() {
 
     // 1. 3-Second Startup Countdown
     let countdown = 3;
-    progressEl.innerText = ` Alky Upset! ${countdown}`;
+    progressEl.innerText = ` Ready in ${countdown}`;
     progressEl.style.color = '#c53030';
 
     const countInt = setInterval(() => {
         countdown--;
         if (countdown > 0) {
-            progressEl.innerText = `Alky Upset! ${countdown}`;
+            progressEl.innerText = `Ready in ${countdown}`;
         } else {
             clearInterval(countInt);
             if (isGameOver) return;
@@ -2819,8 +2823,8 @@ function setupAlky() {
         spawnTar(true);
 
         // Delay first molecule until player has had a moment to see the tar
-        setTimeout(() => spawnMolecule(), 1800);
-        setTimeout(() => spawnMolecule(), 2400);
+        alkyIntervals.push(setTimeout(spawnMolecule, 1800));
+        alkyIntervals.push(setTimeout(spawnMolecule, 2400));
 
         function spawnTar(preSettled = false) {
             if (isGameOver) return;
@@ -2828,7 +2832,7 @@ function setupAlky() {
             if (activeTar >= 3) return;
             const tar = document.createElement('div');
             tar.className = 'alky-tar interactive-element';
-            tar.innerText = '🟤';
+            tar.dataset.action56='Send dark drop to Acid Regen';
 
             let currentTop = preSettled ? 72 : 0;
             let isDragging = false;
@@ -2899,6 +2903,9 @@ function setupAlky() {
                         tarRect.left < regenRect.right &&
                         tarRect.top < regenRect.bottom)) {
                         pulse(regen);
+                        panel.querySelector('.alky-pipe').animate([{filter:'brightness(2)'},{filter:'brightness(1)'}],450);
+                        const x=tar.offsetLeft+settler.offsetLeft-settler.offsetWidth/2+20,y=tar.offsetTop+settler.offsetTop+20;
+                        UnitArt.flight(panel,x,y,regen.offsetLeft+35-x,regen.offsetTop+20-y,'chip56',330);
 
                         tar.remove();
                         purity = Math.min(100, purity + 2.5);
@@ -2942,22 +2949,26 @@ function setupAlky() {
             if (isGameOver) return;
             const mol = document.createElement('div');
             mol.className = 'alky-mol interactive-element';
-            mol.innerText = '🫧🫧';
+            mol.dataset.action56='Combine hydrocarbons';mol.innerHTML='<i></i><i></i>';
 
-            mol.style.top = (25 + Math.random() * 40) + '%';
-            mol.style.left = (5 + Math.random() * 60) + '%';
+            // Keep the paired targets apart and above the settling zone.
+            const other = settler.querySelector('.alky-mol:not(.made56)');
+            const right = other ? parseFloat(other.style.left) < 40 : Math.random() < .5;
+            mol.style.top = (25 + Math.random() * 18) + '%';
+            mol.style.left = ((right ? 51 : 8) + Math.random() * 19) + '%';
 
             settler.appendChild(mol);
 
             onTap(mol, function () {
                 if (isGameOver) return;
-                if(this.style.pointerEvents==='none')return;this.innerText = '🟡';
+                if(this.style.pointerEvents==='none')return;this.classList.add('made56');
+                this.innerHTML='<svg viewBox="0 0 52 38" aria-hidden="true"><path d="M7 26L25 18L45 26M25 18V6" stroke="#ffe696" stroke-width="6"/><g fill="#ffbc19" stroke="#fff4ad" stroke-width="2"><circle cx="7" cy="26" r="6"/><circle cx="25" cy="18" r="7"/><circle cx="45" cy="26" r="6"/><circle cx="25" cy="6" r="5"/></g></svg>';
                 this.style.pointerEvents = 'none';
 
                 this.style.transition = 'top 1s ease-in-out';
                 this.style.top = '5%';
 
-                moleculesCombined++;
+                moleculesCombined++;UnitArt.meter(purity,moleculesCombined);
                 progressEl.innerText = `Alkylate: ${moleculesCombined}/${targetMolecules}`;
 
                 setTimeout(() => this.remove(), 1000);
@@ -2965,7 +2976,7 @@ function setupAlky() {
                 if (moleculesCombined >= targetMolecules) {
                     triggerWin();
                 } else {
-                    setTimeout(spawnMolecule, 2000);
+                    alkyIntervals.push(setTimeout(spawnMolecule, 2000));
                 }
             });
         }
@@ -2974,6 +2985,7 @@ function setupAlky() {
             if (isGameOver) return;
             purityEl.innerText = `Acid Purity: ${purity}%`;
 
+            UnitArt.meter(purity,moleculesCombined);
             if (purity < 85) purityEl.style.color = '#c53030';
             else if (purity < 90) purityEl.style.color = '#dd6b20';
             else purityEl.style.color = '#2e7d32';
@@ -2993,7 +3005,7 @@ function setupAlky() {
         function triggerLoss() { coach();
             isGameOver = true;
             alkyIntervals.forEach(clearInterval);
-            purityEl.innerText = "🚨 PURITY TOO LOW! Acid runaway conditions detected, automatic shutodown activated!🚨";
+            purityEl.innerText = "Low purity · Unit shut down";
             purityEl.style.color = '#c53030';
             if (restartBtn) restartBtn.classList.remove('hidden');
         }
@@ -3498,10 +3510,19 @@ function setupVac() {getEl('vac-container').style.display='';
         status.id = 'vac-status';
         status.style.fontWeight = 'bold';
         status.style.minHeight = '24px';
-        container.parentNode.insertBefore(status, container);
+        container.parentNode.before(status);
     }
 
-    status.innerText = "Pump out the air to pull a vacuum!";
+    const frame=container.parentElement;
+    frame.classList.remove('flash56');
+    if(!frame.querySelector('.plant56'))frame.insertAdjacentHTML('afterbegin',UnitArt.scene('vac'));
+    function pressure(n,leak=false){
+        frame.style.setProperty('--pressure',n/30*100+'%');
+        frame.style.setProperty('--shade',leak?'#ff8144':'#65ebf3');
+        frame.querySelector('.press56 span').textContent=n+(n===1?' air pocket':' air pockets');
+    }
+    pressure(25);
+    status.innerText = "Tap bubbles to lower the pressure";
     status.style.color = "var(--color-navy)";
     if (choices) choices.classList.add('hidden');
 
@@ -3516,7 +3537,7 @@ function setupVac() {getEl('vac-container').style.display='';
     function spawnAir(startX, startY, velocityX, velocityY) {
         const airEl = document.createElement('div');
         airEl.className = 'physics-body air-molecule interactive-element';
-        airEl.innerText = '💨';
+        airEl.dataset.action56='Remove air';
         container.appendChild(airEl);
 
         const airBody = Bodies.circle(startX, startY, 15, {
@@ -3535,7 +3556,9 @@ function setupVac() {getEl('vac-container').style.display='';
             if (isGameOver || setupToken !== vacSetupToken || state.phase !== 'vac') return;
 
             World.remove(physicsEngine.world, airBody);
-            this.remove(); // Removes the HTML element instantly
+            const {x,y}=airBody.position;
+            UnitArt.flight(container,x-15,y-15,105-x,-y,'air56',260);
+            this.remove();
 
             // Check state immediately based on ACTUAL elements left
             checkGameState();
@@ -3579,7 +3602,8 @@ function setupVac() {getEl('vac-container').style.display='';
         const remainingAir = container.querySelectorAll('.air-molecule').length;
 
         // Trigger Phase 2: The Leak
-        status.innerText='Air remaining · '+remainingAir+(leakTriggered&&!leakSealed?' • Tap the leak!':''); if (remainingAir === 0 && !leakTriggered) {
+        pressure(remainingAir,leakTriggered&&!leakSealed);
+        status.innerText=leakTriggered&&!leakSealed?'Tap the orange leak!':leakSealed?'Sealed · Clear the air':'Tap bubbles to lower the pressure'; if (remainingAir === 0 && !leakTriggered) {
             leakTriggered = true;
 
             // Visual Flash so the user knows something happened instantly
@@ -3595,6 +3619,8 @@ function setupVac() {getEl('vac-container').style.display='';
         if (remainingAir === 0 && leakTriggered && leakSealed) {
             isGameOver = true;
             markUnitComplete('vac');
+            frame.classList.add('flash56');
+            for(let i=0;i<14;i++)UnitArt.flight(container,20+Math.random()*160,185,0,-155,'mist56',650+i*24);
             status.innerText = "Vacuum restored! Flashing heavy resid...";
             status.style.color = "var(--color-green)";
 
@@ -3610,7 +3636,7 @@ function setupVac() {getEl('vac-container').style.display='';
 
     function triggerLeak() {
         if (setupToken !== vacSetupToken || state.phase !== 'vac') return;
-        status.innerText = "🚨 AIR LEAK! Seal the hole before pressure builds! 🚨";
+        status.innerText = "Air leak · Tap the orange ring!";
         status.style.color = "var(--color-red)";
         container.style.borderColor = "var(--color-red)";
 
@@ -3626,7 +3652,7 @@ function setupVac() {getEl('vac-container').style.display='';
         const holeY = my + Math.random() * (h - my * 2);
 
         const hole = document.createElement('div');
-        hole.className = 'vac-hole interactive-element';
+        hole.className = 'vac-hole interactive-element';hole.dataset.action56='Seal the air leak';
 
         // Apply absolute positioning based on the randomized coordinates
         hole.style.position = 'absolute';
@@ -3640,6 +3666,8 @@ function setupVac() {getEl('vac-container').style.display='';
         onTap(hole, function () {
             if (isGameOver || setupToken !== vacSetupToken || state.phase !== 'vac') return;
             leakSealed = true;
+            const clamp=document.createElement('i');clamp.className='clamp56';clamp.textContent='✓';
+            clamp.style.left=hole.style.left;clamp.style.top=hole.style.top;container.append(clamp);
             this.remove();
             status.innerText = "Hole sealed! Clear the remaining air!";checkGameState();
             status.style.color = "var(--color-orange)";
@@ -3659,10 +3687,11 @@ function setupVac() {getEl('vac-container').style.display='';
 
             // Fail Condition using the new DOM count
             const currentAirCount = container.querySelectorAll('.air-molecule').length;
+            pressure(currentAirCount,true);
             if (currentAirCount >= 30) { coach();
                 isGameOver = true;
                 clearInterval(leakInt);
-                status.innerText = "💥 LOST VACUUM! Tower Pressurized! 💥";
+                status.innerText = "Vacuum lost · Try again";
 
                 Composite.allBodies(physicsEngine.world).forEach(b => {
                     if (b.containerId === 'vac-container') {
@@ -3676,7 +3705,7 @@ function setupVac() {getEl('vac-container').style.display='';
                 restartBtn.innerText = 'Restart Vacuum';
                 restartBtn.style.marginTop = '15px';
                 onTap(restartBtn, () => Game.mapJump('vac'));
-                container.parentNode.appendChild(restartBtn);
+                frame.after(restartBtn);
             }
         }, 400);
         vacIntervals.push(leakInt);
@@ -3770,18 +3799,14 @@ function setupCoker() {
     Matter.Events.off(physicsEngine, 'collisionStart');
 
     container.innerHTML = `
-        <h2>Phase 3: The Coker</h2>
-        <p id="coker-status" style="font-weight: bold; color: var(--color-orange); min-height: 24px;">Filling 0% · Wait for the cleaning signal.</p>
+        <h2>Delayed coker</h2>
+        <p id="coker-status">Filling · 0%</p>
         <div class="coker-system">
-            <div class="coker-heater" id="coker-heater"></div>
-            <div class="coker-pipe"></div>
-            <div class="coker-drum-new" id="coker-drum">
-                <div class="water-lance hidden" id="water-lance">
-                    <div class="lance-nozzle"></div>
-                </div>
+            ${UnitArt.scene('coke')}
+            <div class="coker-drum-new" id="coker-drum" data-action56="Tap or drag vertically to cut coke">
+                <div class="bed56"></div>
+                <div class="water-lance hidden" id="water-lance"><div class="lance-nozzle"></div></div>
             </div>
-            <div class="coker-pipe" style="margin-bottom: 170px;"></div>
-            <div class="coker-fractionator"></div>
         </div>
         <button id="coker-frac" class="btn hidden" onclick="Game.mapJump('coker-frac')">To Coker Fractionator!</button>
     `;
@@ -3826,7 +3851,7 @@ function setupCoker() {
     /* --- 3. THE CONTINUOUS FEED LOOP --- */
     function spawnCokerFeed() {
         if (!isContinuousCoking) return;
-        status.innerText = "Heating Resid to 900°F and continuously filling...";
+        drum.querySelector('.bed56').style.height=(20+totalCoke/5*26+activeOilBalls.length*1.3)+'px';
         status.style.color = "var(--color-navy)";
 
         // Only drop a new ball if we are under the visual/performance limit
@@ -3848,7 +3873,7 @@ function setupCoker() {
         if (Math.random() > 0.6) {
             const vapor = document.createElement('div');
             vapor.className = 'vapor-particle';
-            vapor.innerText = '💨';
+            vapor.setAttribute('aria-hidden','true');
             vapor.style.left = (50 + Math.random() * 40) + 'px';
             vapor.style.top = '10px';
             vapor.style.fontSize = '60px';
@@ -3879,7 +3904,8 @@ function setupCoker() {
         for (let c = 0; c < 5; c++) {
             const cokeEl = document.createElement('div');
             cokeEl.className = 'physics-body coke-chunk';
-            cokeEl.innerText = '◼️';
+            cokeEl.setAttribute('aria-hidden','true');
+            cokeEl.style.setProperty('--angle', (totalCoke*137%360)+'deg');
             drum.appendChild(cokeEl);
 
             // Adjusting width and positioning to match old drum constraints
@@ -3931,19 +3957,21 @@ function setupCoker() {
         });
         activeOilBalls = [];
 
-        setTimeout(triggerHydroblast, 800);
+        drum.parentElement.classList.add('cut56');
+        status.textContent='Feed switched · Isolating and cooling';
+        cokerIntervals.push(setTimeout(triggerHydroblast, 800));
     }
 
     startContinuousCoker();
 
     // Sequence 3: The Hydroblast Minigame (With Throttling and Health)
     function triggerHydroblast() {
-        status.innerText = "Tap or drag to wash away 30 coke blocks!";
+        status.innerText = "Tap or drag up and down · 30 blocks";
         status.style.color = "var(--color-red)";
         lance.classList.remove('hidden');
         isBlasting = true;
 
-        const nozzle = lance.querySelector('.lance-nozzle') || lance;
+        
 
         Matter.Events.on(physicsEngine, 'collisionStart', function (event) {
             event.pairs.forEach((pair) => {
@@ -3957,11 +3985,12 @@ function setupCoker() {
 
                     // Visual feedback: block fades as it takes damage
                     if (cokeBody.domElement) {
-                        cokeBody.domElement.style.opacity = (cokeBody.health / 12) + 0.2;
+                        cokeBody.domElement.style.setProperty('--split',1-cokeBody.health/12);
+                        cokeBody.domElement.style.opacity=.58+.42*cokeBody.health/12;
                     }
 
                     if (cokeBody.health <= 0) {
-                        cokeBody.label = 'destroyed';
+                        UnitArt.chip(cokeBody,drum);cokeBody.label = 'destroyed';
                         World.remove(physicsEngine.world, cokeBody);
                         if (cokeBody.domElement) cokeBody.domElement.remove();
 
@@ -3971,7 +4000,7 @@ function setupCoker() {
                             markUnitComplete('coker');
                             status.innerText = "Drum Cleared! Great Job!";
                             status.style.color = "var(--color-green)";
-                            lance.style.height = '0px';
+                            lance.classList.add('hidden');
                             setTimeout(() => {
                                 if(fracBtn){fracBtn.classList.remove('hidden');settle47(fracBtn,fracBtn)}
                             }, 500);
@@ -3985,7 +4014,8 @@ function setupCoker() {
         let lastFire = 0;
         drum.addEventListener('pointerdown',e=>{
             if(!isBlasting)return;
-            const y=Math.max(10,Math.min(drum.clientHeight,(e.clientY-drum.getBoundingClientRect().top)/scale));
+            if(e.isTrusted)drum.setPointerCapture(e.pointerId);
+            const y=Math.max(10,Math.min(drum.clientHeight,(e.clientY-drum.getBoundingClientRect().top)/scale-drum.clientTop));
             lance.style.height=y+'px';
             for(let i=0;i<7;i++) setTimeout(()=>{if(isBlasting)fireWater(drum.clientWidth/2,y+(i-3)*2)},i*45);
         },{signal:cokerController.signal});
@@ -3994,7 +4024,7 @@ function setupCoker() {
             if (e.pointerType === 'mouse' && e.buttons === 0) return;
 
             const drumRect = drum.getBoundingClientRect();
-            let yPos = (e.clientY - drumRect.top)/scale;
+            let yPos = (e.clientY - drumRect.top)/scale-drum.clientTop;
 
             const maxY = (drum.clientHeight || 200) + 15;
             if (yPos < 10) yPos = 10;
@@ -4006,10 +4036,10 @@ function setupCoker() {
             const now = Date.now();
             if (now - lastFire > 50) {
                 // Spawn water from the actual nozzle position (FIX for "water from middle")
-                const nozzleRect = nozzle.getBoundingClientRect();
+                
 
-                let spawnX = ((nozzleRect.left + (nozzleRect.width / 2)) - drumRect.left)/scale;
-                let spawnY = ((nozzleRect.top + (nozzleRect.height / 2)) - drumRect.top)/scale;
+                let spawnX = drum.clientWidth/2;
+                let spawnY = yPos;
 
                 // Clamp spawn point inside drum to avoid edge-case clipping
                 const w = (drum.clientWidth || 140);
@@ -4025,7 +4055,11 @@ function setupCoker() {
         }, { signal: cokerController.signal });
     }
 
+    let sprayEnd;
     function fireWater(x, y) {
+        if(!drum.isConnected || state.phase!=='coker'||!isBlasting)return;
+        lance.classList.add('spray56');clearTimeout(sprayEnd);
+        sprayEnd=setTimeout(()=>lance.classList.remove('spray56'),105);
         // 3 jets: left, right, down
         // To avoid clearing too fast (since 3 > 2 particles per shot),
         // we slightly reduce radius, speed, and lifetime versus the old values.

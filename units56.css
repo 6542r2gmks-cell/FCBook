@@ -1,0 +1,91 @@
+/* Cutaways • the SVG is behind the actual controls */
+.run :is(#alky-system,.vac56,.coker-system){
+ --steel:linear-gradient(90deg,#44617a,#d6e6ed 18%,#fff 34%,#8aa7b8 72%,#374e63);
+ --orb:radial-gradient(ellipse at 27% 19%,white 4%,#fff9 9%,transparent 18%),radial-gradient(circle at 55% 60%,#029fc066,#36e4ffba 58%,#e9feff 70%);
+ position:relative;isolation:isolate;overflow:hidden;border-radius:19px;
+ width:360px;height:300px;max-width:none;margin:7px auto;transform:none;
+ background:linear-gradient(#53b8e4,#d7f6fb 41%,#fff1bc 76%,#83adbd);
+ box-shadow:0 3px 0 #153854,0 6px 12px #193c5229,inset 0 0 0 1px #225e7b44;
+}
+.plant56{position:absolute;top:0;left:50%;transform:translateX(-50%);height:300px;width:360px;max-width:none;pointer-events:none;z-index:-1}
+.run :is(#alky-system,.vac56,.coker-system) *{box-sizing:border-box}
+.run :is(#alky-purity,#alky-progress,#vac-status,#coker-status){font:800 15px/1.3 system-ui;letter-spacing:-.25px}
+.run :is(#coker-status,#vac-status){margin:3px auto;color:#173551!important}
+.run .coker-system,.run .vac56{display:block}
+.run .vac56:has(#vac-container[style*="display: none"]){display:none}
+.run #coker-container{text-align:center;margin:auto}
+.run #coker-drum,.run #vac-container,.run #alky-settler{
+ position:absolute;left:50%;transform:translateX(-50%);padding:0;margin:0;overflow:hidden;
+ border:4px solid #263f57;box-shadow:inset 0 0 14px #001d37aa,0 2px 0 white,0 -2px 0 #45657a;
+ background:linear-gradient(115deg,#ffffff20 20%,transparent 20% 43%,#ffffff12 43% 49%,transparent 49%),linear-gradient(90deg,#10334c,#275975 42%,#193b4e);
+}
+.run #coker-drum{top:42px;width:148px;height:208px;border-radius:24px;cursor:ns-resize}
+.plant56 :is(.feed56,.vapor56,.swap56,.extract56,.resid56){stroke-dasharray:7 10;animation:flow56 .5s linear infinite}
+.coker-system:not(.cut56) .swap56,.cut56 :is(.feed56,.vapor56),.vac56:not(.flash56) .resid56{opacity:0}
+@keyframes flow56{to{stroke-dashoffset:-34}}
+#coker-drum .oil-particle{display:none}
+#coker-drum .vapor-particle{width:13px;height:26px;position:absolute;top:62px!important;background:radial-gradient(ellipse,#fff9,transparent 70%);animation:rise56 1.6s linear infinite}
+#coker-drum .bed56{position:absolute;bottom:0;width:100%;background:linear-gradient(#ffcc66,#e3671f 10px,#803111);transition:height .22s linear;box-shadow:0 -2px 14px #ff9d1c}
+.cut56 .bed56{display:none}
+#coker-drum .coke-chunk{width:27px;height:28px;border:1px solid #101923;border-radius:29% 14% 23% 14%;
+ background:radial-gradient(circle at 32% 30%,#0c1420 8%,#71787a 10%,transparent 16%),radial-gradient(circle at 72% 62%,#090f17 12%,#596575 14%,transparent 23%),radial-gradient(#3d4a55,#0e1620);
+ box-shadow:inset 2px 2px 2px #99a4ad66,inset -2px -3px 3px #0009}
+#coker-drum .coke-chunk:nth-child(3n){border-radius:9% 36% 12% 17%;background-position:7px -4px}
+.coke-chunk:after{content:"";position:absolute;inset:0;background:#a7efff;clip-path:polygon(0 14%,48% 40%,79% 11%,54% 45%,100% 69%,51% 54%,40% 100%,42% 50%);opacity:var(--split,0)}
+#water-lance{background:var(--steel);box-shadow:0 0 0 1px #19324d;transition:none}
+#water-lance .lance-nozzle{background:linear-gradient(#fff,#f99021 40%,#cf5009);border:1px solid #612d00;width:20px;left:-6px;height:14px;bottom:-7px;box-shadow:0 0 0 2px #fff}
+#water-lance.spray56 .lance-nozzle:before,#water-lance.spray56 .lance-nozzle:after{content:"";position:absolute;left:50%;top:50%;width:92px;height:3px;background:linear-gradient(90deg,transparent,#bcffff 37%,transparent 40% 60%,#bcffff 63%,transparent);transform:translate(-50%,-50%);filter:drop-shadow(0 0 3px cyan)}
+#water-lance.spray56 .lance-nozzle:after{width:36px;background:linear-gradient(90deg,white,transparent);transform-origin:left;transform:translateY(8px) rotate(90deg)}
+#coker-drum .lance-water{width:6px;height:6px;background:#d7ffff;border:1px solid #34beff;box-shadow:0 0 4px cyan;z-index:8}
+.fx56{display:block;position:absolute;pointer-events:none;z-index:15}
+.chip56{width:9px;height:8px;background:#101e2e;border:1px solid #597186;border-radius:1px 5px}
+.run #vac-container{width:218px;height:212px;top:49px;border-radius:32px;touch-action:none}
+.run #vac-container .air-molecule,.air56,.run #alky-settler .alky-mol i{background:var(--orb);border:1.5px solid #edffff;border-radius:50%;box-shadow:inset -2px -3px 5px #1884c270,0 2px 5px #00294a87;width:32px;height:32px}
+#vac-container .air-molecule:after{content:"";width:14px;height:4px;border-top:2px solid #fff;border-bottom:2px solid #fffb;transform:skewX(-35deg)}
+.run #vac-container .vac-hole{width:45px;height:45px;outline:none;border:4px dashed #fff6bb;background:radial-gradient(circle,#0a1d2b 32%,#ff4812 35%,#ffb000);animation:ring56 .55s alternate infinite;z-index:30}
+@keyframes ring56{to{box-shadow:0 0 0 7px #ff601ccc,0 0 0 10px #fffffaaa}}
+#vac-container .clamp56{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);background:var(--steel);border:4px dashed #2a596b;border-radius:50%;color:#124b47;font:bold 20px/26px system-ui;pointer-events:none}
+.press56{position:absolute;bottom:5px;left:18px;display:flex;align-items:center;gap:9px;padding:5px 11px;background:#102e47;color:white;border-radius:10px;font:700 12px system-ui}
+.press56 i,.quality56{display:block;width:125px;height:9px;background:#051b2e;border-radius:6px;overflow:hidden}
+.press56 i:after,.quality56:after{content:"";display:block;height:100%;width:var(--pressure,83%);background:var(--shade,#66e8ed)}
+.flash56 #vac-container:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at bottom,#ffdd71,#ee8627 22%,transparent 65%);animation:flash56 .9s both}
+@keyframes flash56{from{transform:translateY(70%)}to{transform:translateY(0)}}
+.mist56{width:14px;height:22px;background:radial-gradient(ellipse,#fff6c7,transparent 70%);bottom:12px;animation:rise56 .85s both}
+@keyframes rise56{to{transform:translateY(-152px) scale(2);opacity:0}}
+.run #alky-system{height:300px}
+.run #alky-settler{top:43px;width:89%;height:182px;bottom:auto;right:auto;display:flex;border-radius:52px;overflow:visible;box-shadow:0 0 0 5px #c2d9e6,0 0 0 8px #37556f}
+#alky-settler .layer{color:white;font:bold 12px system-ui;pointer-events:none;letter-spacing:.4px;text-shadow:0 1px 3px #0a3551}
+#alky-settler .hc-layer{height:25%;border-radius:46px 46px 0 0;background:linear-gradient(#784310,#db881c);border-bottom:2px solid #ffe587}
+#alky-settler .emulsion-layer{height:45%;background:radial-gradient(#ffc36838 1px,transparent 2px) 0 0/13px 13px,linear-gradient(#446977,#174967);font-size:0}
+#alky-settler .acid-layer{height:30%;background:linear-gradient(#84cdc6,#4795a2);border-radius:0 0 46px 46px;border-top:2px solid #caffee;justify-content:flex-end;padding-right:15px;color:#10344d;text-shadow:none}
+#alky-settler .alky-mol{width:52px;height:42px;cursor:pointer}
+#alky-settler .alky-mol i{position:absolute;left:0;top:0;pointer-events:none}
+#alky-settler .alky-mol i+i{left:20px;top:10px}
+#alky-settler .made56{filter:drop-shadow(0 0 5px orange)}
+#alky-settler .made56 svg{width:52px;height:39px}
+#alky-settler .alky-tar{width:38px;height:38px}
+#alky-settler .alky-tar:after{content:"";position:absolute;inset:3px;transform:rotate(-45deg);border-radius:50% 4% 50% 50%;background:radial-gradient(circle at 45% 20%,#fff 4%,#874b89 12%,#471d4d 40%,#190c27);border:2px solid #ffddab;box-shadow:0 3px 3px #10192766}
+.run #alky-system .alky-pipe{bottom:26px;right:85px;width:38%;height:55px;background:none;border:10px solid #ec731b;border-right:0;border-top:0;border-radius:0 0 0 19px;z-index:-1}
+.run #alky-regen{right:11px;bottom:7px;width:101px;height:49px;background:linear-gradient(#ffb854,#ea611a);border:3px solid #273e52;box-shadow:inset 0 0 0 2px #ffe0a7;color:#102438;border-radius:14px}
+#alky-system .bank56{display:flex;position:absolute;left:50%;transform:translateX(-50%);top:4px;align-items:center;gap:6px;background:#13364d;color:#fff;border-radius:12px;padding:5px 12px;font:bold 12px system-ui}
+.slot56{width:14px;height:14px;border:1px solid #7bb2c5;border-radius:50%;background:#062039}
+.slot56.made56{background:radial-gradient(at 30% 20%,#fff,#ffdb4b,#ec851f);border-color:#fff191}
+#alky-system .instrument56{position:absolute;left:9px;bottom:9px;padding:5px 10px 8px;background:#14364c;border-radius:10px;color:white;font:bold 12px system-ui}
+.quality56{margin-top:3px;width:100px}
+.quality56:after{width:var(--quality)}
+@media(max-height:510px) and (orientation:landscape){.run .vac56{grid-column:1;grid-row:1/8;align-self:center}}
+/* Porous coke and a guide for the vertical lance */
+#coker-drum .coke-chunk{background:linear-gradient(134deg,#48525c,#121a23 60%,#202c39);overflow:hidden}
+#coker-drum .coke-chunk:before{content:"";position:absolute;inset:-3px;transform:rotate(var(--angle));background:radial-gradient(ellipse at 28% 40%,#070d18 5%,#627080 7%,transparent 10%),radial-gradient(ellipse at 62% 25%,#080e14 6%,#4d5968 8%,transparent 13%),radial-gradient(circle at 49% 70%,#070e16 11%,#455564 13%,transparent 16%),radial-gradient(#091522 1px,transparent 1.5px) 1px 1px/7px 6px}
+#coker-drum .coke-chunk:nth-child(5n+1){border-radius:32% 4% 12% 18%}
+#coker-drum .coke-chunk:nth-child(4n+1){border-radius:7% 17% 25% 7%}
+#coker-drum:has(#water-lance:not(.hidden)):after{content:"";position:absolute;inset:0 50% 0 auto;border-left:2px dashed #d8fcff80;pointer-events:none}
+#vac-container .vac-hole:after{content:"";position:absolute;inset:0;border:3px solid white;border-radius:50%;animation:in56 .8s ease-in infinite}
+@keyframes in56{from{transform:scale(1.4);opacity:0}to{transform:scale(.32);opacity:1}}
+#alky-settler .emulsion-layer{font-size:0!important}
+.run #alky-settler .alky-mol svg{pointer-events:none}
+.run #alky-settler .alky-tar:active{z-index:22}
+.run #phase-vac>p:not(#vac-status){display:none}
+.run #phase-vac #vac-status{color:#193754!important}
+.run #phase-vac:has(.vac-hole) #vac-status{color:#ab3411!important}
+.run #phase-vac:has(#vac-restart-btn) .vac-hole{animation:none;opacity:.5}
