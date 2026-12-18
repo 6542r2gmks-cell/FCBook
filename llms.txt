@@ -31,18 +31,18 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 
 - [Why does the US import oil if it also exports oil?](https://fuelingcuriosity.com/crude-trade.html)
 
-- [Explore all 18 questions](https://fuelingcuriosity.com/learn.html)
+- [Explore all 24 questions](https://fuelingcuriosity.com/learn.html)
 - [How much gasoline comes from a barrel of oil?](https://fuelingcuriosity.com/barrel-of-oil.html)
 - [Why do some oil tanks have floating roofs?](https://fuelingcuriosity.com/control-room.html)
 - [Can a refinery make more gasoline from heavy oil?](https://fuelingcuriosity.com/cracking.html)
 - [How does fractional distillation separate crude oil?](https://fuelingcuriosity.com/distillation.html)
 - [Why does diesel fuel have so little sulfur?](https://fuelingcuriosity.com/fuel-blending.html)
 - [Why can gas prices rise when crude oil gets cheaper?](https://fuelingcuriosity.com/gas-prices.html)
-- [How does gas get to a gas station?](https://fuelingcuriosity.com/how-fuel-travels.html)
+- [Do all gas stations get their gas from the same refinery?](https://fuelingcuriosity.com/how-fuel-travels.html)
 - [How is gasoline made?](https://fuelingcuriosity.com/how-gasoline-is-made.html)
 - [What does an oil refinery do?](https://fuelingcuriosity.com/how-refineries-work.html)
 - [Can jet fuel freeze in flight?](https://fuelingcuriosity.com/jet-fuel.html)
-- [Is premium gas worth it if my car takes regular?](https://fuelingcuriosity.com/octane.html)
+- [What do 87, 89 and 93 on the gas pump mean?](https://fuelingcuriosity.com/octane.html)
 - [How much does a gallon of gasoline weigh?](https://fuelingcuriosity.com/oil-products.html)
 - [How do gasoline and diesel share a pipeline without mixing?](https://fuelingcuriosity.com/pipelines.html)
 - [Why can two instruments disagree about the same oil?](https://fuelingcuriosity.com/process-control.html)
@@ -52,7 +52,16 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 
 - [Educator resources](https://fuelingcuriosity.com/educators.html): Free printable refinery STEM activities, a teacher game guide, vocabulary and a browser simulation for classroom and homeschool learning.
 
+- [Why do refineries look like glowing cities at night?](https://fuelingcuriosity.com/refineries-at-night.html)
+- [What happens if you put diesel in a gas car or gas in a diesel truck?](https://fuelingcuriosity.com/wrong-fuel.html)
+- [Why are so many refineries near rivers and oceans?](https://fuelingcuriosity.com/refinery-locations.html)
+- [Can used cooking oil or plants become jet fuel?](https://fuelingcuriosity.com/cooking-oil-jet-fuel.html)
+- [What happens during a refinery turnaround?](https://fuelingcuriosity.com/refinery-turnaround.html)
+- [Why is winter gasoline different from summer gasoline?](https://fuelingcuriosity.com/summer-winter-gasoline.html)
+
 ## Schools and industry
+
+- [Sponsorship sheet](https://fuelingcuriosity.com/classroom-sponsorship.pdf)
 
 - [Classroom sets and bulk orders](https://fuelingcuriosity.com/schools.html): Classroom visits, sponsored donations, employee family days, museum shops and wholesale orders.
 - [Author biography](https://fuelingcuriosity.com/#author): About Taylor Bloomquist.

@@ -1,0 +1,24 @@
+.learn6{padding:20px;border:1px solid #c2d9dd;background:#edf6f4;color:#12334c;border-radius:16px;margin:20px auto;max-width:940px;font:400 16px/1.5 DM,system-ui}
+.learn6 h2,.learn6 h3{font:700 22px/1.24 Fraunces,Georgia,serif;margin:4px 0 8px;letter-spacing:0}
+.learn6 a{color:#075c62;font-weight:700;text-underline-offset:3px}
+.learn6 p{margin:8px 0}
+.proof6{display:block;margin:12px 0;font-size:16px;line-height:1.5}
+.bridge6{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;text-align:left}
+.bridge6 b,.learn6 label{display:block;font-weight:700;color:#12334c;margin:0 0 5px}
+#find6 input{min-width:0;flex:1;padding:13px 12px;color:#10364d;background:white;border-radius:9px;border:1px solid #6d8f9f;font:inherit}
+#find6 div{display:flex;gap:6px}
+#find6 button{background:#103851;color:white;border:0;border-radius:8px;cursor:pointer;padding:8px 14px;min-height:44px}
+#find6 output{font:700 15px/1.4 DM,system-ui;display:block;margin-top:6px}
+#find6 ul{list-style:none;padding:0;margin:0;max-height:55vh;overflow:auto}
+#find6 li{border-top:1px solid #b2cecc;margin:0}
+#find6 a{display:block;padding:12px 2px;text-decoration:none}
+#find6 a:hover{text-decoration:underline}
+#find6 small{display:block;color:#214056;font:400 15px/1.4 DM,system-ui;margin-top:3px}
+.scene6 svg{display:block;width:100%;max-width:450px;margin:auto}
+.guide .plate .switch57[hidden],#find6 [hidden],#find6[hidden]{display:none}
+.guide .plate [data-step6]{font:500 16px/1.48 DM,system-ui}
+.guide .interpret h2{font-size:24px;letter-spacing:0}
+.guide .plate .switch57 button{min-height:46px}
+.learn6 :focus-visible{outline:3px solid #aa470c;outline-offset:2px}
+@media(max-width:630px){.bridge6{grid-template-columns:1fr;gap:14px}.learn6{padding:15px}.bridge6{width:94%}}
+@media print{#find6,.bridge6{display:none}.plate [data-step6][hidden]{display:block}}
