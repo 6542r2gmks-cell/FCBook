@@ -44,8 +44,8 @@ dialog{border:none;border-radius:20px;color:inherit;max-width:min(92vw,500px);pa
 /* Field guide navigation */
 .topics summary{font-size:15px;font-weight:700;color:var(--blue);list-style:none;padding:12px 0}
 .topics summary::-webkit-details-marker{display:none}
-.topics summary:after{content:" ⌄"}
-.topics[open] summary:after{content:" ⌃"}
+.topics summary:after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.55em;vertical-align:.17em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.topics[open] summary:after{vertical-align:-.05em;transform:rotate(-135deg)}
 .tree{background:#fffefa;padding:20px;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(94vw,980px);box-shadow:0 18px 36px #19375129;border:1px solid var(--line);max-height:78vh;overflow:auto;z-index:5}
 .branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .branches strong,.further strong,.guide .interpret strong{display:block;color:#9d4018;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
@@ -75,3 +75,8 @@ dialog{border:none;border-radius:20px;color:inherit;max-width:min(92vw,500px);pa
 #trays{width:100%;height:38px;margin:0;accent-color:#067969;cursor:pointer}
 #tour h2{font:700 30px Fraunces,serif}
 @media(max-width:760px){.discover{grid-template-columns:1fr;gap:10px}.discover a{padding:18px;gap:8px}.guide .quickAnswer{margin-top:-12px}}
+
+/* Keep the final arrow with the card copy on narrow screens. */
+.discover a span{max-width:100%;text-wrap:balance}
+footer .wrap>div>a{display:inline-flex;align-items:center;min-height:32px}
+@media (pointer:coarse){footer .wrap>div>a{min-height:44px}}
