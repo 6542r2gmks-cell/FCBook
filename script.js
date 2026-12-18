@@ -285,7 +285,7 @@ function lesson(review=false){if(review)track('help_open');
  openPanel('lesson',copy[0],'<div class="lesson"><div class="eyebrow">'+(review?'How to play':timed?'Timer paused':'Your mission')+' · '+$('levelMode').textContent+'</div><h3>'+copy[1]+'</h3>'+block+'<ol>'+copy.slice(2,-2).map(t=>'<li>'+t+'</li>').join('')+'</ol><div id="sample"></div><div class="lessonActions"><button id="narrate"><span aria-hidden="true">🔊</span> Read to me</button><button id="ready">'+(review?'Back to game':first?'I’m ready':'Play now')+'</button></div></div>');
  $('resume').hidden=true;
  const ready=$('ready'),sample=$('sample');
- if(key==='2'||key==='5')sample.before(plateButton54(key==='2'?6:4));
+
  ready.disabled=jet||sulfur;
  let extra='';
  $('narrate').onclick=()=>say(copy.slice(0,-2).join('. ')+' '+extra);
@@ -403,23 +403,6 @@ function savePostcard(cargo,method,preview=false){
 
  return c.toDataURL('image/png');
 }
-const plates54={
-  6:['D is for Distillation','Find the hottest part of the tower. Where do the lightest products leave?'],
-  4:['B is for Barge','Find the tug. What moves the cargo when the barge has no engine of its own?'],
-  17:['O is for Operator','Compare the people in the field and in the control room. What can each see?']
-};
-function art54(n){
- const [title,prompt]=plates54[n];
- const d=document.createElement('dialog');d.className='art54';
- d.innerHTML='<button autofocus>‹ Back</button><h2>'+title+'</h2><img src="media/page'+n+'.webp" alt="'+title+'"><p>'+prompt+'</p>';
- document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();
- if(!class50)track('book_interest',{unit_id:n===6?'distillation':n===4?'logistics':'control'});
-}
-function plateButton54(n){
- const b=document.createElement('button');b.type='button';b.className='plate54';
- b.innerHTML='<img alt="" src="media/page'+n+'.webp"><span>From the book<br><strong>'+plates54[n][0]+' ›</strong></span>';
- b.onclick=e=>{e.stopPropagation();art54(n)};return b;
-}
 function card54(cargo,method,demo=false){
  const box=document.createElement('div');box.className='card54';
  const url=savePostcard(cargo,method,demo);
@@ -433,6 +416,12 @@ function card54(cargo,method,demo=false){
  if(!navigator.canShare?.({files:[file]}))share.remove();
  else share.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')box.querySelector('small').textContent='Use Save card to keep the image.'}};
  return box;
+}
+function samples54(){
+ openPanel('samples','QR card preview','<p>Example only · No progress earned</p>');
+ const out=$('panelBody');if(!class50)out.append(card54('Jet fuel','Tanker truck',true));
+
+ $('resume').textContent='Close';
 }
 function updateHome50(){
  document.body.classList.toggle('school50',class50);
@@ -574,7 +563,7 @@ function narration519(text){
  .replace(/\+\s*(?=\d)/g,' plus ').replace(/[ \t]+/g,' ').trim();
 }
 // Match whole words, ignoring punctuation inserted by the visual layout.
-const clips520={"welcome": "Choose Explorer for more time and hints, or Engineer for a faster challenge. Both earn the same certificate. Tap five times to pump oil, then follow a product through the refinery. Drag or tap to move materials. Tap the question mark for instructions or use Pause to change difficulty. Deliver fuel to unlock the map. Complete all 16 units across different runs to earn your V-804 certificate.", "fact-01-basic": "Oil collects in tiny spaces in rock. A pumpjack helps lift it up the well.", "fact-01-more": "Crude can look almost clear, greenish or black. A pumpjack rocks a long rod connected to a downhole pump. Once the oil reaches the surface, buyers care about two different traits. Light or heavy describes density. Sweet or sour describes sulfur. A heavy crude can be sweet!", "fact-02-basic": "Salt leaves with the wash water. Oil that goes with it needs to be separated again.", "fact-02-more": "Salt dissolves in wash water. An electric field helps the droplets merge. In still oil, a drop twice as wide can settle about four times as fast. Refineries can skim free oil from wastewater, but tiny suspended droplets need more treatment.", "fact-03-basic": "Light gases leave near the top of the tower.", "fact-03-more": "Propane and butane can leave as gases, yet a grill cylinder holds mostly liquid propane when filled. Pressure packs the fuel into much less space. As you use vapor, more liquid boils and absorbs heat. That is why a busy grill can leave a cold patch on the cylinder.", "fact-04-basic": "Naphtha can become gasoline or part of a plastic toy.", "fact-04-more": "Two identical barrels of naphtha can end up in completely different places. A reformer can turn one into high-octane gasoline blendstock. A steam cracker can split the other into building blocks such as ethylene, which can become plastic packaging.", "fact-05-basic": "Jet fuel must stay liquid high above the clouds.", "fact-05-more": "Jet A has a freezing point limit of −40 °F, the one temperature where Fahrenheit and Celsius agree. Jet A-1 has a colder limit of −47 °C. The fuel in a wing cools gradually, so the outside air temperature alone cannot tell you how close the fuel is to freezing.", "fact-06-basic": "A gallon of diesel holds more energy than a gallon of gasoline.", "fact-06-more": "A gallon of diesel carries roughly 10% more energy than a gallon of gasoline. Much of the difference comes from density. A gallon of diesel weighs more. Engine efficiency also matters, so the difference in miles per gallon can be larger than the energy difference alone.", "fact-07-basic": "The heaviest oil stays near the bottom of the tower.", "fact-07-more": "Some residue is so thick at room temperature that it barely flows. A vacuum tower can recover more gas oil without breaking molecules apart. A coker goes a step further and deliberately breaks molecules, making smaller products and solid petroleum coke.", "fact-08-basic": "Hydrogen carries sulfur away as a gas called H₂S.", "fact-08-more": "A hydrotreater turns sulfur compounds into hydrogen sulfide. A sulfur recovery unit then converts much of that gas into elemental sulfur. The sulfur can become sulfuric acid used to make phosphate fertilizer. Some of the sulfur removed from a truck’s fuel may help grow its next load of food.", "fact-09-basic": "A pipe can look fine outside and be thinner inside.", "fact-09-more": "Industrial radiography can reveal hidden damage through steel. Ultrasound uses a different trick. It times an echo from the far wall. If the echo returns sooner at the same sound speed, the wall is thinner. Comparing measurements over years helps inspectors estimate how fast metal is being lost.", "fact-10-basic": "A spare pump can keep fuel moving.", "fact-10-more": "A refinery may install two pumps that can each carry the full flow. The spare buys time for repairs. A spinning motor alone does not prove that liquid is moving. Operators also watch flow, pressure and vibration. A rising vibration trend can flag trouble before a pump stops.", "fact-11-basic": "Small molecules can join to make a gasoline ingredient.", "fact-11-more": "An FCC makes small olefins that an alkylation unit can join with isobutane. The resulting branched molecules resist engine knock. Alkylate adds octane with very little sulfur and almost no aromatics or olefins, leaving room for other blend components.", "fact-12-basic": "Changing a molecule’s shape can raise its octane.", "fact-12-more": "A reformer can close a chain of six carbon atoms into a ring and release hydrogen. That gives the refinery two valuable products at once. The liquid raises gasoline octane, and the hydrogen can go to a hydrotreater to help remove sulfur from diesel.", "fact-13-basic": "Heavy oil boils at a lower temperature under less pressure.", "fact-13-more": "Water boils at a lower temperature on a mountain. The same pressure effect lets heavy oil boil in a vacuum tower before extreme heat cracks it. At low pressure, vapor takes up more space. That helps explain why a vacuum tower can look surprisingly wide.", "fact-14-basic": "A coker makes lighter oils and a solid called coke.", "fact-14-more": "A delayed coker heats heavy feed to around 900 °F or more. The furnace supplies heat, but much of the cracking happens later in the drum. Paired drums let one collect coke while the other is cleared. The vapors flow to a fractionator.", "fact-15-basic": "Solid petroleum coke stays in the drum while vapors travel to the tower.", "fact-15-more": "Some petroleum coke is burned as fuel. Selected low-impurity grades can be heated again to make calcined coke for carbon anodes in aluminum smelters. Those anodes are consumed as aluminum is made. A soda can has a surprising connection to the refinery.", "fact-16-basic": "Gasoline from the FCC is one part of a finished blend.", "fact-16-more": "FCC gasoline can be a major share of the gasoline pool. Its olefins contribute octane, but hydrogen used to remove sulfur can also saturate those olefins and lower octane. Selective treatment helps refiners meet a sulfur limit while keeping more octane.", "fact-17-basic": "A catalyst helps split big oil molecules into smaller ones.", "fact-17-more": "The FCC circulates hot, powdery catalyst between two vessels. Coke left on the particles blocks active sites. Burning it off in the regenerator heats the catalyst above 1,000 °F. Those hot particles carry energy back to the riser for the next round of cracking.", "fact-18-basic": "Extra octane in regular gasoline can cost a refinery money.", "fact-18-more": "Extra octane sold at the regular price is called giveaway. Saving just one cent per gallon on a million gallons a day is worth $3.65 million a year. Ethanol adds octane and can also raise vapor pressure at low blends, so refiners plan for it before the terminal adds it.", "fact-19-basic": "A single failed check can stop a jet fuel shipment.", "fact-19-more": "A passing sample only represents the batch it came from. Mixing certified jet fuel with another product in a shared line can change its properties. Terminals separate the mixed portion and check fuel quality again as custody changes hands.", "fact-20-basic": "Some diesel additives work at just a few parts per million.", "fact-20-more": "Ten parts per million by mass means 10 grams of additive in a metric ton of treated fuel. Scale that up to 1,000 metric tons and those tiny doses add up to 10 kilograms. That is why refineries measure even a small stream so carefully.", "fact-21-basic": "Cold flow improver helps chilly diesel pass through a filter.", "fact-21-more": "Cold flow improvers change how wax crystals grow so they can pass through a filter more readily. The fuel can still look cloudy. A filter test and a cloud point test answer different questions.", "fact-22-basic": "Corrosion inhibitor helps protect metal tanks from rust.", "fact-22-more": "Water can settle beneath diesel and touch the bottom of a steel tank. Some corrosion inhibitors form a thin protective film on the metal. The most vulnerable spot may be below thousands of gallons of clean-looking fuel.", "fact-23-basic": "Lubricity additive helps moving parts slide past each other.", "fact-23-more": "Deep hydrotreating removes some naturally lubricating compounds along with sulfur. A lubricity test rubs a small steel ball against a plate in the fuel. The smaller the wear scar, the better the fuel protected those surfaces.", "fact-24-basic": "Static dissipator helps electric charge drain away.", "fact-24-more": "Fuel can pick up electric charge as it passes through a filter. A static dissipator raises conductivity so charge can relax faster. Its effect is measured electrically, even though the treated fuel can look identical.", "fact-25-basic": "Fuel stabilizer helps stored diesel last longer.", "fact-25-more": "Oxygen can slowly turn some fuel molecules into gums and deposits during storage. Stabilizers slow those reactions. A backup generator may sit idle for months, so storage life can matter as much as day-one fuel quality.", "fact-26-basic": "Jet fuel helps cool aircraft parts before it burns.", "fact-26-more": "On its way to the engine, jet fuel can pick up heat from hot engine oil through a metal wall. Heat can also leave deposits inside fuel lines. To check thermal stability, a lab passes fuel over a heated tube and looks for deposits.", "fact-27-basic": "Flash point tells us when fuel vapor can briefly ignite.", "fact-27-more": "The lab looks for a momentary flash in the vapor above a sample when an ignition source is introduced. A small amount of lighter fuel can lower the result even if the batch looks unchanged.", "fact-28-basic": "Cold fuel can grow wax crystals.", "fact-28-more": "In the lab, the sample is cooled until crystals form. The reported freezing point is measured as the last crystals disappear during warming. A more negative result gives more margin on a cold flight.", "fact-29-basic": "Jet fuel can carry sulfur in many different molecules.", "fact-29-more": "A total sulfur result counts sulfur across many different molecules. A separate test can check a particular family called mercaptans. Two samples with the same total sulfur can have very different odors.", "fact-30-basic": "Equal volumes of fuel can weigh different amounts.", "fact-30-more": "Aircraft fuel planning uses mass, while a meter may measure volume. At 0.800 kg per liter, 10,000 liters weigh 8,000 kg. Warmer fuel expands, so the same mass can take up more tank space.", "fact-31-basic": "A smoke point test checks how easily a flame makes soot.", "fact-31-more": "A technician burns a sample in a standard wick lamp and measures the tallest flame that burns without smoking. A higher number means less tendency to form soot. This is why a longer flame can earn a better result.", "fact-32-basic": "87 Summer gasoline gives off less vapor to help keep the air clean.", "fact-32-more": "Sunlight can turn a mix of gasoline vapors and nitrogen oxides into ground-level ozone, a part of smog. Limiting how easily summer gasoline evaporates helps cut the amount of vapor that escapes into the air.", "fact-33-basic": "The 93 in summer premium tells you how well the fuel resists engine knock.", "fact-33-more": "As an engine compresses the fuel and air, part of the fuel mixture can ignite ahead of the advancing flame. The pressure waves that follow cause knock. Higher octane gives engines designed for high compression more resistance to knock.", "fact-34-basic": "87 Winter gasoline helps a cold engine start by making vapor more easily.", "fact-34-more": "On a cold morning, less gasoline turns to vapor. A winter blend helps the engine start by evaporating more easily. When spring arrives, terminals have to plan for the winter fuel still in their tanks as summer shipments arrive.", "fact-35-basic": "The 93 on a U.S. pump is the average of two test scores, even in winter.", "fact-35-more": "Look for (R+M)/2 on a U.S. gasoline pump. R and M stand for two octane tests run under different engine conditions. A research octane of 98 and a motor octane of 88 average to 93. That arithmetic stays the same in every season.", "fact-36-basic": "A refinery can split naphtha into two streams and send them to different machines.", "fact-36-more": "A splitter sorts naphtha by boiling range. Light naphtha can go to an isomerization unit that turns straight chains into branches. Heavier naphtha can go to a reformer that builds rings. Both routes can raise octane.", "fact-37-basic": "Four carbon atoms can form two different kinds of butane.", "fact-37-more": "Normal butane has four carbon atoms in a row. Isobutane has the same atoms arranged like a Y. Refineries can rearrange normal butane into isobutane, then use it to build a high-octane gasoline ingredient called alkylate.", "fact-38-basic": "Reformate can supply an ingredient for a fleece jacket.", "fact-38-more": "Refineries can separate a ring-shaped molecule called paraxylene from reformate. Chemical plants turn it into one of the building blocks of polyester. Manufacturers can spin that polyester into thread or mold it into drink bottles.", "fact-39-basic": "Alkylate raises octane while keeping gasoline from evaporating too easily.", "fact-39-more": "A blender has two jobs on a hot day. Raise octane enough to resist knock and keep vapor pressure low enough to limit evaporation. Alkylate helps with both, leaving room for more volatile ingredients in the same tank.", "fact-40-basic": "Gasoline and a heavier oil can come from the same cracker at the same time.", "fact-40-more": "A catalytic cracker makes a mixture of products in one pass. A tower sorts them as they cool. Gasoline leaves above a heavier fraction called light cycle oil. Even the small gases at the top can become ingredients for another batch of gasoline.", "fact-41-basic": "Trucks bring fuel right to the station.", "fact-41-more": "A 9,000-gallon load represents 600 fill-ups of 15 gallons each. A tanker can carry several grades in separate compartments, so one stop can refill more than one underground tank.", "fact-42-basic": "A pipeline can move fuel day and night.", "fact-42-more": "At 4 miles per hour a batch takes about five days to travel 480 miles. Yet a full pipeline can deliver fuel continuously at the far end. Different products can share the line in sequence, with a small mixed portion between them.", "fact-43-basic": "A river can be a highway for fuel.", "fact-43-more": "A million-gallon barge load would take more than 110 truckloads at 9,000 gallons each. A towboat can push several barges together, but low river levels can limit how much each one carries.", "fact-44-basic": "A train can deliver fuel far inland.", "fact-44-more": "A 30,000-gallon tank car carries more than three 9,000-gallon truckloads. A string of 100 such cars would hold three million gallons. Rail can connect inland terminals that have no direct pipeline between them.", "fact-45-basic": "Tankers can take fuel across oceans.", "fact-45-more": "A cargo of 10 million gallons could supply a million 10-gallon fill-ups. Ships trade in barrels too. At 42 U.S. gallons per barrel that shipment is about 238,000 barrels.", "fact-46-basic": "Fuel travels through a network of storage tanks and routes.", "fact-46-more": "A refinery making 100,000 barrels of product a day has 4.2 million gallons to move. That works out to roughly one 9,000-gallon truck every three minutes, day and night. Large pipelines and ships take much of that load.", "fact-47-basic": "One gallon can travel by several kinds of transport.", "fact-47-more": "Gasoline may travel by pipeline to a terminal, meet ethanol and a brand-specific additive there, then ride a truck to a station. Two trucks loading at the same terminal can leave with different finished recipes.", "unit-extraction": "Extraction. Fill the crude tank. Tap the pump, tank or orange button five times.", "unit-hydrotreating": "Hydrotreating. Remove all 7 sulfur particles. Tap each yellow S to send in two hydrogen atoms. Watch H₂S gas rise, then send the fuel to processing.", "unit-desalter": "Desalter. Keep the oil clean for 8 seconds. Tap salt and water. Let black oil pass. Tap oil and it goes to wastewater. Two oil taps or three missed salt or water drops end your round.", "unit-pump-swap-explorer": "Pump swap. Keep the flow green as you switch from A to B. Follow each gold outline. Tap Procedure to add step numbers. The motor tells you the pump is spinning. The flow meter tells you how much liquid is moving.", "unit-pump-swap-engineer": "Pump swap. Keep the flow green as you switch from A to B. Tap Procedure to put step numbers on the controls. Watch the flow and vibration indicators. The motor tells you the pump is spinning. The flow meter tells you how much liquid is moving.", "unit-pipe-xray": "Pipe X-ray. Find and repair 3 weak spots in 45 seconds. Drag or tap the scanner along each pipe. Tap a weak spot to mark it. Choose Pipe Clamp. Tap each mark again to repair it.", "unit-alky": "Alkylation. Make 5 alkylate molecules. Tap bubbles to combine them. Tap dark drops or drag them to Acid Regen. Keep purity above 80%. Clear dark drops before they build up.", "unit-reformer": "Catalytic reformer. Complete 3 reactions. Tap Fire Furnace to heat the molecules. The temperature falls between taps. Reach the green band to start each 7-second reaction. Finish inside it for the best result.", "unit-vac": "Vacuum tower. Lower the pressure. Tap the air bubbles until the tower is clear.", "unit-coker": "Coker. Clear all the solid coke. Watch the drum fill first. Cleaning unlocks at 100%. Tap at different heights for bursts of water or drag up and down to sweep the drum.", "unit-coker-frac": "Coker fractionator. Follow a product from the coker. Tap LPG, naphtha or diesel to clean it. Send heavy gas oil to the FCC, or explore solid coke and return to the tower.", "unit-fcc-explorer": "Catalytic cracking. Split 5 large orange molecules. Tap each orange molecule twice. Tap black catalyst or drag it to the regenerator. Air burns coke off the catalyst. The hot catalyst flows back to the reactor. Keep activity above zero.", "unit-fcc-engineer": "Catalytic cracking. Split 5 large orange molecules. Tap each orange molecule three times. Tap black catalyst or drag it to the regenerator. Air burns coke off the catalyst. The hot catalyst flows back to the reactor. Keep activity above zero.", "unit-gasoline-explorer": "Gasoline blending. Pass two different grades to unlock shipping. Pick a grade. Tap ingredient tanks to add 10 parts. Keep octane at or above the minimum and vapor pressure (RVP) at or below the limit. Follow the gold outline for a recipe. Send the mix to the lab, then switch grades.", "unit-gasoline-engineer": "Gasoline blending. Pass two different grades to unlock shipping. Pick a grade. Tap ingredient tanks to add 10 parts. Keep octane at or above the minimum and vapor pressure (RVP) at or below the limit. Build your own mix or tap Recipe for help. Send it to the lab, then change grades.", "unit-jetfuel-explorer": "Jet fuel inspection. Approve 4 good batches in 120 seconds. Compare each of the five readings with its limit. Approve only if all five pass. Reject a batch if even one fails. A bad approval restarts the tank. A correct rejection costs 2 seconds of handling time. Rejecting good fuel costs 5 seconds.", "unit-jetfuel-engineer": "Jet fuel inspection. Approve 4 good batches in 90 seconds. Compare each of the five readings with its limit. Approve only if all five pass. Reject a batch if even one fails. A bad approval restarts the tank. A correct rejection costs 2 seconds of handling time. Rejecting good fuel costs 5 seconds.", "unit-diesel-explorer": "Diesel treatment. Reach all 3 additive targets in 90 seconds. Hold to pour. Release near the mark, then tap for small doses. You can go over on all three. Over by more than 20% costs extra. Above twice the target fails. Release and tap Lab Check.", "unit-diesel-engineer": "Diesel treatment. Reach all 3 additive targets in 60 seconds. Hold to pour. Release near the mark, then tap for small doses. You can go over on all three. Over by more than 20% costs extra. Above twice the target fails. Release and tap Lab Check.", "unit-sru": "Sulfur recovery. Recover yellow sulfur for 30 seconds. Begin with Low feed. Slide Air to the red mark. Use the plus and minus buttons for small changes. Keep the yellow level near 50%. High? Tap Drain +. Low? Tap Drain −.", "unit-transport": "In transit. Watch your shipment arrive. Your delivery summary opens automatically.", "unit-finale": "Run complete. Choose another unit or open the map. Complete all 16 units to print your V-804 Explorer certificate.", "delivery-choices": "Tap one choice. Tanker truck. Drives on roads. Rail car. Rolls on train tracks. River barge. Floats on rivers. Ocean tanker. Sails across oceans. Pipeline. Flows day and night.", "order-truck": "A gas station needs fuel. Which one can drive there on a road?", "answer-truck": "A tanker truck drives on roads and can pull right up to the station.", "hint-truck": "Look for wheels that drive on roads.", "order-railcar": "The fuel depot is beside train tracks. What can roll along those tracks?", "answer-railcar": "A rail car rolls on train tracks. One can carry about three truckloads.", "hint-railcar": "Which one is part of a train?", "order-barge": "A town needs fuel up a shallow river. What can float there?", "answer-barge": "A flat barge floats in shallow river water and carries many truckloads.", "hint-barge": "Look for the flat boat that travels on rivers.", "order-ship": "The customer is across the ocean. What can sail all the way there?", "answer-ship": "An ocean tanker sails across deep water with a large cargo of fuel.", "hint-ship": "Which big ship crosses the ocean?", "order-pipeline": "A terminal needs fuel flowing day and night. What can carry it without stopping for trips?", "answer-pipeline": "A pipeline keeps fuel moving through a pipe day and night.", "hint-pipeline": "Look for the pipe that can carry fuel nonstop.", "order-airport": "A small airport needs jet fuel. Which vehicle can bring it by road?", "answer-airport": "A tanker truck can drive to the airport and unload fuel into a storage tank.", "delivery-intro": "Fuel delivery. Which ride fits the customer’s clue?", "delivery-next": "Tap one choice. If it fits, tap Send delivery. If it does not, use the hint and try again.", "delivery-correct": "Tap Send delivery.", "bonus-heat-recovery": "Heat recovery. Tap a hot stream, then a blue one. A connected pair can swap partners. Try Hint for one move.", "bonus-heat-recovery-fact": "Heat can cross a metal wall while hot oil and cold oil stay apart.", "bonus-heat-recovery-more": "In a counterflow exchanger, the streams travel in opposite directions. The coldest feed meets the coolest part of the hot stream. That keeps heat moving along the exchanger. Recovering 5 MMBtu/h for 8 hours saves 40 million Btu of heating duty.", "bonus-wastewater": "Wastewater. Move one square at a time. Eat every drop without crossing your trail. Reach O₂ to refill. Undo backs up.", "bonus-wastewater-fact": "Bacteria break down some oil left in the water. Filters catch tiny particles.", "bonus-wastewater-more": "Bacteria that use oxygen gather into tiny clumps called flocs. The clumps settle in a quiet tank. Some go back to the aeration tank, carrying a ready supply of microbes to the next batch of wastewater.", "bonus-control-room": "Control room. Select the lowest P number. Acknowledge it. Tap + or − to change the setpoint by 10. Tap Check at 40–60.", "bonus-control-room-fact": "Acknowledging an alarm tells your team you saw it. The reading still needs attention.", "bonus-control-room-more": "One sensor can trigger dozens of alarms if its reading keeps crossing the same limit. Operators call that chatter. A trend graph can reveal that all those messages came from one reading moving back and forth.", "bonus-dock-scheduling": "Dock scheduling. Tap a ship and its first half day, or drag it there. Each box is a morning or afternoon. Fit the entire stay inside the ship’s window. Tap a booked ship to move it.", "bonus-dock-scheduling-fact": "The first ship to arrive can be the second one to load.", "bonus-dock-scheduling-more": "A loaded ship sits deeper in the water. At a shallow port it may need high tide to leave. Giving that ship the berth first can save hours of waiting. The fee for exceeding the time allowed under a charter is called demurrage.", "practice-151": "Practice. The flash point must be at least 100 degrees Fahrenheit. The batch reads 95. Approve or reject?", "practice-152": "95 is below 100. Reject this batch.", "practice-153": "Correct. One failed check means reject.", "practice-154": "Where do light gases leave the tower? The cool top or the hot bottom?", "practice-155": "Yes! Lighter gases rise to the cooler top.", "practice-156": "Heavy residue collects at the bottom. Try the cooler end.", "practice-157": "Practice step one. Select Low feed.", "practice-158": "Try Low first for a steadier start.", "practice-159": "Step two. Adjust air from 40 to 60 percent.", "practice-160": "Add air.", "practice-161": "Step three. The seal is at 65 percent and rising. Increase or decrease the drain to bring it back to 50?", "practice-162": "A smaller drain lets the level rise. Try increasing it.", "practice-163": "Balanced! Increase drain when high. Decrease it when low.", "unit-distillation-explorer": "Distillation. Compare three feeds in the tower. Tap light crude, heavy crude or a half-and-half blend. Watch how many barrels reach each tray. Light crude gives more naphtha. Heavy crude leaves more residue. Tap any tray to follow its product.", "unit-distillation-engineer": "Distillation. Fill all five draws with one thousand barrels. Drag the slider or tap plus or minus to change the share of light crude. Heavy crude fills the rest. Match the target on each tray. If a draw is short, another has too much. When all five match, tap a tray to continue.", "closer-look": "A closer look", "practice-reduce": "Reduce air.", "filters": "Turn each pipe until the blue water reaches the next tile. Follow the zigzag to OUT.", "fcc-tower": "FCC fractionator. Tap a tray with an arrow to continue. Slurry oil is the heavy oil drawn from the bottom. It can carry tiny bits of catalyst. Follow LPG, gasoline or diesel to continue.", "vac-tower": "Choose a product. Tap a tray to follow its path. Lighter products leave higher in the tower. Follow the arrows to choose your next unit."},embedded520=/*DATA520*/null;
+const clips520={"welcome": "Choose Explorer for more time and hints, or Engineer for a faster challenge. Both earn the same certificate. Tap five times to pump oil, then follow a product through the refinery. Drag or tap to move materials. Tap the question mark for instructions or use Pause to change difficulty. Deliver fuel to unlock the map. Complete all 16 units across different runs to earn your V-804 certificate.", "fact-01-basic": "Oil collects in tiny spaces in rock. A pumpjack helps lift it up the well.", "fact-01-more": "Crude can look almost clear, greenish or black. A pumpjack rocks a long rod connected to a downhole pump. Once the oil reaches the surface, buyers care about two different traits. Light or heavy describes density. Sweet or sour describes sulfur. A heavy crude can be sweet!", "fact-02-basic": "Salt leaves with the wash water. Oil that goes with it needs to be separated again.", "fact-02-more": "Salt dissolves in wash water. An electric field helps the droplets merge. In still oil, a drop twice as wide can settle about four times as fast. Refineries can skim free oil from wastewater, but tiny suspended droplets need more treatment.", "fact-03-basic": "Light gases leave near the top of the tower.", "fact-03-more": "Propane and butane can leave as gases, yet a grill cylinder holds mostly liquid propane when filled. Pressure packs the fuel into much less space. As you use vapor, more liquid boils and absorbs heat. That is why a busy grill can leave a cold patch on the cylinder.", "fact-04-basic": "Naphtha can become gasoline or part of a plastic toy.", "fact-04-more": "Two identical barrels of naphtha can end up in completely different places. A reformer can turn one into high-octane gasoline blendstock. A steam cracker can split the other into building blocks such as ethylene, which can become plastic packaging.", "fact-05-basic": "Jet fuel must stay liquid high above the clouds.", "fact-05-more": "Jet A has a freezing point limit of −40 °F, the one temperature where Fahrenheit and Celsius agree. Jet A-1 has a colder limit of −47 °C. The fuel in a wing cools gradually, so the outside air temperature alone cannot tell you how close the fuel is to freezing.", "fact-06-basic": "A gallon of diesel holds more energy than a gallon of gasoline.", "fact-06-more": "A gallon of diesel carries roughly 10% more energy than a gallon of gasoline. Much of the difference comes from density. A gallon of diesel weighs more. Engine efficiency also matters, so the difference in miles per gallon can be larger than the energy difference alone.", "fact-07-basic": "The heaviest oil stays near the bottom of the tower.", "fact-07-more": "Some residue is so thick at room temperature that it barely flows. A vacuum tower can recover more gas oil without breaking molecules apart. A coker goes a step further and deliberately breaks molecules, making smaller products and solid petroleum coke.", "fact-08-basic": "Hydrogen carries sulfur away as a gas called H₂S.", "fact-08-more": "A hydrotreater turns sulfur compounds into hydrogen sulfide. A sulfur recovery unit then converts much of that gas into elemental sulfur. The sulfur can become sulfuric acid used to make phosphate fertilizer. Some of the sulfur removed from a truck’s fuel may help grow its next load of food.", "fact-09-basic": "A pipe can look fine outside and be thinner inside.", "fact-09-more": "Industrial radiography can reveal hidden damage through steel. Ultrasound uses a different trick. It times an echo from the far wall. If the echo returns sooner at the same sound speed, the wall is thinner. Comparing measurements over years helps inspectors estimate how fast metal is being lost.", "fact-10-basic": "A spare pump can keep fuel moving.", "fact-10-more": "A refinery may install two pumps that can each carry the full flow. The spare buys time for repairs. A spinning motor alone does not prove that liquid is moving. Operators also watch flow, pressure and vibration. A rising vibration trend can flag trouble before a pump stops.", "fact-11-basic": "Small molecules can join to make a gasoline ingredient.", "fact-11-more": "An FCC makes small olefins that an alkylation unit can join with isobutane. The resulting branched molecules resist engine knock. Alkylate adds octane with very little sulfur and almost no aromatics or olefins, leaving room for other blend components.", "fact-12-basic": "Changing a molecule’s shape can raise its octane.", "fact-12-more": "A reformer can close a chain of six carbon atoms into a ring and release hydrogen. That gives the refinery two valuable products at once. The liquid raises gasoline octane, and the hydrogen can go to a hydrotreater to help remove sulfur from diesel.", "fact-13-basic": "Heavy oil boils at a lower temperature under less pressure.", "fact-13-more": "Water boils at a lower temperature on a mountain. The same pressure effect lets heavy oil boil in a vacuum tower before extreme heat cracks it. At low pressure, vapor takes up more space. That helps explain why a vacuum tower can look surprisingly wide.", "fact-14-basic": "A coker makes lighter oils and a solid called coke.", "fact-14-more": "A delayed coker heats heavy feed to around 900 °F or more. The furnace supplies heat, but much of the cracking happens later in the drum. Paired drums let one collect coke while the other is cleared. The vapors flow to a fractionator.", "fact-15-basic": "Solid petroleum coke stays in the drum while vapors travel to the tower.", "fact-15-more": "Some petroleum coke is burned as fuel. Selected low-impurity grades can be heated again to make calcined coke for carbon anodes in aluminum smelters. Those anodes are consumed as aluminum is made. A soda can has a surprising connection to the refinery.", "fact-16-basic": "Gasoline from the FCC is one part of a finished blend.", "fact-16-more": "FCC gasoline can be a major share of the gasoline pool. Its olefins contribute octane, but hydrogen used to remove sulfur can also saturate those olefins and lower octane. Selective treatment helps refiners meet a sulfur limit while keeping more octane.", "fact-17-basic": "A catalyst helps split big oil molecules into smaller ones.", "fact-17-more": "The FCC circulates hot, powdery catalyst between two vessels. Coke left on the particles blocks active sites. Burning it off in the regenerator heats the catalyst above 1,000 °F. Those hot particles carry energy back to the riser for the next round of cracking.", "fact-18-basic": "Extra octane in regular gasoline can cost a refinery money.", "fact-18-more": "Extra octane sold at the regular price is called giveaway. Saving just one cent per gallon on a million gallons a day is worth $3.65 million a year. Ethanol adds octane and can also raise vapor pressure at low blends, so refiners plan for it before the terminal adds it.", "fact-19-basic": "A single failed check can stop a jet fuel shipment.", "fact-19-more": "A passing sample only represents the batch it came from. Mixing certified jet fuel with another product in a shared line can change its properties. Terminals separate the mixed portion and check fuel quality again as custody changes hands.", "fact-20-basic": "Some diesel additives work at just a few parts per million.", "fact-20-more": "Ten parts per million by mass means 10 grams of additive in a metric ton of treated fuel. Scale that up to 1,000 metric tons and those tiny doses add up to 10 kilograms. That is why refineries measure even a small stream so carefully.", "fact-21-basic": "Cold flow improver helps chilly diesel pass through a filter.", "fact-21-more": "Cold flow improvers change how wax crystals grow so they can pass through a filter more readily. The fuel can still look cloudy. A filter test and a cloud point test answer different questions.", "fact-22-basic": "Corrosion inhibitor helps protect metal tanks from rust.", "fact-22-more": "Water can settle beneath diesel and touch the bottom of a steel tank. Some corrosion inhibitors form a thin protective film on the metal. The most vulnerable spot may be below thousands of gallons of clean-looking fuel.", "fact-23-basic": "Lubricity additive helps moving parts slide past each other.", "fact-23-more": "Deep hydrotreating removes some naturally lubricating compounds along with sulfur. A lubricity test rubs a small steel ball against a plate in the fuel. The smaller the wear scar, the better the fuel protected those surfaces.", "fact-24-basic": "Static dissipator helps electric charge drain away.", "fact-24-more": "Fuel can pick up electric charge as it passes through a filter. A static dissipator raises conductivity so charge can relax faster. Its effect is measured electrically, even though the treated fuel can look identical.", "fact-25-basic": "Fuel stabilizer helps stored diesel last longer.", "fact-25-more": "Oxygen can slowly turn some fuel molecules into gums and deposits during storage. Stabilizers slow those reactions. A backup generator may sit idle for months, so storage life can matter as much as day-one fuel quality.", "fact-26-basic": "Jet fuel helps cool aircraft parts before it burns.", "fact-26-more": "On its way to the engine, jet fuel can pick up heat from hot engine oil through a metal wall. Heat can also leave deposits inside fuel lines. To check thermal stability, a lab passes fuel over a heated tube and looks for deposits.", "fact-27-basic": "Flash point tells us when fuel vapor can briefly ignite.", "fact-27-more": "The lab looks for a momentary flash in the vapor above a sample when an ignition source is introduced. A small amount of lighter fuel can lower the result even if the batch looks unchanged.", "fact-28-basic": "Cold fuel can grow wax crystals.", "fact-28-more": "In the lab, the sample is cooled until crystals form. The reported freezing point is measured as the last crystals disappear during warming. A more negative result gives more margin on a cold flight.", "fact-29-basic": "Jet fuel can carry sulfur in many different molecules.", "fact-29-more": "A total sulfur result counts sulfur across many different molecules. A separate test can check a particular family called mercaptans. Two samples with the same total sulfur can have very different odors.", "fact-30-basic": "Equal volumes of fuel can weigh different amounts.", "fact-30-more": "Aircraft fuel planning uses mass, while a meter may measure volume. At 0.800 kg per liter, 10,000 liters weigh 8,000 kg. Warmer fuel expands, so the same mass can take up more tank space.", "fact-31-basic": "A smoke point test checks how easily a flame makes soot.", "fact-31-more": "A technician burns a sample in a standard wick lamp and measures the tallest flame that burns without smoking. A higher number means less tendency to form soot. This is why a longer flame can earn a better result.", "fact-32-basic": "87 Summer gasoline gives off less vapor to help keep the air clean.", "fact-32-more": "Sunlight can turn a mix of gasoline vapors and nitrogen oxides into ground-level ozone, a part of smog. Limiting how easily summer gasoline evaporates helps cut the amount of vapor that escapes into the air.", "fact-33-basic": "The 93 in summer premium tells you how well the fuel resists engine knock.", "fact-33-more": "As an engine compresses the fuel and air, part of the fuel mixture can ignite ahead of the advancing flame. The pressure waves that follow cause knock. Higher octane gives engines designed for high compression more resistance to knock.", "fact-34-basic": "87 Winter gasoline helps a cold engine start by making vapor more easily.", "fact-34-more": "On a cold morning, less gasoline turns to vapor. A winter blend helps the engine start by evaporating more easily. When spring arrives, terminals have to plan for the winter fuel still in their tanks as summer shipments arrive.", "fact-35-basic": "The 93 on a U.S. pump is the average of two test scores, even in winter.", "fact-35-more": "Look for (R+M)/2 on a U.S. gasoline pump. R and M stand for two octane tests run under different engine conditions. A research octane of 98 and a motor octane of 88 average to 93. That arithmetic stays the same in every season.", "fact-36-basic": "A refinery can split naphtha into two streams and send them to different machines.", "fact-36-more": "A splitter sorts naphtha by boiling range. Light naphtha can go to an isomerization unit that turns straight chains into branches. Heavier naphtha can go to a reformer that builds rings. Both routes can raise octane.", "fact-37-basic": "Four carbon atoms can form two different kinds of butane.", "fact-37-more": "Normal butane has four carbon atoms in a row. Isobutane has the same atoms arranged like a Y. Refineries can rearrange normal butane into isobutane, then use it to build a high-octane gasoline ingredient called alkylate.", "fact-38-basic": "Reformate can supply an ingredient for a fleece jacket.", "fact-38-more": "Refineries can separate a ring-shaped molecule called paraxylene from reformate. Chemical plants turn it into one of the building blocks of polyester. Manufacturers can spin that polyester into thread or mold it into drink bottles.", "fact-39-basic": "Alkylate raises octane while keeping gasoline from evaporating too easily.", "fact-39-more": "A blender has two jobs on a hot day. Raise octane enough to resist knock and keep vapor pressure low enough to limit evaporation. Alkylate helps with both, leaving room for more volatile ingredients in the same tank.", "fact-40-basic": "Gasoline and a heavier oil can come from the same cracker at the same time.", "fact-40-more": "A catalytic cracker makes a mixture of products in one pass. A tower sorts them as they cool. Gasoline leaves above a heavier fraction called light cycle oil. Even the small gases at the top can become ingredients for another batch of gasoline.", "fact-41-basic": "Trucks bring fuel right to the station.", "fact-41-more": "A 9,000-gallon load represents 600 fill-ups of 15 gallons each. A tanker can carry several grades in separate compartments, so one stop can refill more than one underground tank.", "fact-42-basic": "A pipeline can move fuel day and night.", "fact-42-more": "At 4 miles per hour a batch takes about five days to travel 480 miles. Yet a full pipeline can deliver fuel continuously at the far end. Different products can share the line in sequence, with a small mixed portion between them.", "fact-43-basic": "A river can be a highway for fuel.", "fact-43-more": "A million-gallon barge load would take more than 110 truckloads at 9,000 gallons each. A towboat can push several barges together, but low river levels can limit how much each one carries.", "fact-44-basic": "A train can deliver fuel far inland.", "fact-44-more": "A 30,000-gallon tank car carries more than three 9,000-gallon truckloads. A string of 100 such cars would hold three million gallons. Rail can connect inland terminals that have no direct pipeline between them.", "fact-45-basic": "Tankers can take fuel across oceans.", "fact-45-more": "A cargo of 10 million gallons could supply a million 10-gallon fill-ups. Ships trade in barrels too. At 42 U.S. gallons per barrel that shipment is about 238,000 barrels.", "fact-46-basic": "Fuel travels through a network of storage tanks and routes.", "fact-46-more": "A refinery making 100,000 barrels of product a day has 4.2 million gallons to move. That works out to roughly one 9,000-gallon truck every three minutes, day and night. Large pipelines and ships take much of that load.", "fact-47-basic": "One gallon can travel by several kinds of transport.", "fact-47-more": "Gasoline may travel by pipeline to a terminal, meet ethanol and a brand-specific additive there, then ride a truck to a station. Two trucks loading at the same terminal can leave with different finished recipes.", "unit-extraction": "Extraction. Fill the crude tank. Tap the pump, tank or orange button five times.", "unit-hydrotreating": "Hydrotreating. Remove all 7 sulfur particles. Tap each yellow S to send in two hydrogen atoms. Watch H₂S gas rise, then send the fuel to processing.", "unit-desalter": "Desalter. Keep the oil clean for 8 seconds. Tap salt and water. Let black oil pass. Tap oil and it goes to wastewater. Two oil taps or three missed salt or water drops end your round.", "unit-pump-swap-explorer": "Pump swap. Keep the flow green as you switch from A to B. Follow each gold outline. Tap Procedure to add step numbers. The motor tells you the pump is spinning. The flow meter tells you how much liquid is moving.", "unit-pump-swap-engineer": "Pump swap. Keep the flow green as you switch from A to B. Tap Procedure to put step numbers on the controls. Watch the flow and vibration indicators. The motor tells you the pump is spinning. The flow meter tells you how much liquid is moving.", "unit-pipe-xray": "Pipe X-ray. Find and repair 3 weak spots in 45 seconds. Drag or tap the scanner along each pipe. Tap a weak spot to mark it. Choose Pipe Clamp. Tap each mark again to repair it.", "unit-alky": "Alkylation. Make 5 alkylate molecules. Tap bubbles to combine them. Tap dark drops or drag them to Acid Regen. Keep purity above 80%. Clear dark drops before they build up.", "unit-reformer": "Catalytic reformer. Complete 3 reactions. Tap Fire Furnace to heat the molecules. The temperature falls between taps. Reach the green band to start each 7-second reaction. Finish inside it for the best result.", "unit-vac": "Vacuum tower. Lower the pressure. Tap the air bubbles until the tower is clear.", "unit-coker": "Coker. Clear all the solid coke. Watch the drum fill first. Cleaning unlocks at 100%. Tap at different heights for bursts of water or drag up and down to sweep the drum.", "unit-coker-frac": "Coker fractionator. Follow a product from the coker. Tap LPG, naphtha or diesel to clean it. Send heavy gas oil to the FCC, or explore solid coke and return to the tower.", "unit-fcc-explorer": "Catalytic cracking. Split 5 large orange molecules. Tap each orange molecule twice. Tap black catalyst or drag it to the regenerator. Air burns coke off the catalyst. The hot catalyst flows back to the reactor. Keep activity above zero.", "unit-fcc-engineer": "Catalytic cracking. Split 5 large orange molecules. Tap each orange molecule three times. Tap black catalyst or drag it to the regenerator. Air burns coke off the catalyst. The hot catalyst flows back to the reactor. Keep activity above zero.", "unit-gasoline-explorer": "Gasoline blending. Pass two different grades to unlock shipping. Pick a grade. Tap ingredient tanks to add 10 parts. Keep octane at or above the minimum and vapor pressure (RVP) at or below the limit. Follow the gold outline for a recipe. Send the mix to the lab, then switch grades.", "unit-gasoline-engineer": "Gasoline blending. Pass two different grades to unlock shipping. Pick a grade. Tap ingredient tanks to add 10 parts. Keep octane at or above the minimum and vapor pressure (RVP) at or below the limit. Build your own mix or tap Recipe for help. Send it to the lab, then change grades.", "unit-jetfuel-explorer": "Jet fuel inspection. Approve 4 good batches in 120 seconds. Compare each of the five readings with its limit. Approve only if all five pass. Reject a batch if even one fails. A bad approval restarts the tank. A correct rejection costs 2 seconds of handling time. Rejecting good fuel costs 5 seconds.", "unit-jetfuel-engineer": "Jet fuel inspection. Approve 4 good batches in 90 seconds. Compare each of the five readings with its limit. Approve only if all five pass. Reject a batch if even one fails. A bad approval restarts the tank. A correct rejection costs 2 seconds of handling time. Rejecting good fuel costs 5 seconds.", "unit-diesel-explorer": "Diesel treatment. Reach all 3 additive targets in 90 seconds. Hold to pour. Release near the mark, then tap for small doses. You can go over on all three. Over by more than 20% costs extra. Above twice the target fails. Release and tap Lab Check.", "unit-diesel-engineer": "Diesel treatment. Reach all 3 additive targets in 60 seconds. Hold to pour. Release near the mark, then tap for small doses. You can go over on all three. Over by more than 20% costs extra. Above twice the target fails. Release and tap Lab Check.", "unit-sru": "Sulfur recovery. Recover yellow sulfur for 30 seconds. Begin with Low feed. Slide Air to the red mark. Use the plus and minus buttons for small changes. Keep the yellow level near 50%. High? Tap Drain +. Low? Tap Drain −.", "unit-transport": "In transit. Watch your shipment arrive. Your delivery summary opens automatically.", "unit-finale": "Run complete. Choose another unit or open the map. Complete all 16 units to print your V-804 Explorer certificate.", "delivery-choices": "Tap one choice. Tanker truck. Drives on roads. Rail car. Rolls on train tracks. River barge. Floats on rivers. Ocean tanker. Sails across oceans. Pipeline. Flows day and night.", "order-truck": "A gas station needs fuel. Which one can drive there on a road?", "answer-truck": "A tanker truck drives on roads and can pull right up to the station.", "hint-truck": "Look for wheels that drive on roads.", "order-railcar": "The fuel depot is beside train tracks. What can roll along those tracks?", "answer-railcar": "A rail car rolls on train tracks. One can carry about three truckloads.", "hint-railcar": "Which one is part of a train?", "order-barge": "A town needs fuel up a shallow river. What can float there?", "answer-barge": "A flat barge floats in shallow river water and carries many truckloads.", "hint-barge": "Look for the flat boat that travels on rivers.", "order-ship": "The customer is across the ocean. What can sail all the way there?", "answer-ship": "An ocean tanker sails across deep water with a large cargo of fuel.", "hint-ship": "Which big ship crosses the ocean?", "order-pipeline": "A terminal needs fuel flowing day and night. What can carry it without stopping for trips?", "answer-pipeline": "A pipeline keeps fuel moving through a pipe day and night.", "hint-pipeline": "Look for the pipe that can carry fuel nonstop.", "order-airport": "A small airport needs jet fuel. Which vehicle can bring it by road?", "answer-airport": "A tanker truck can drive to the airport and unload fuel into a storage tank.", "delivery-intro": "Fuel delivery. Which ride fits the customer’s clue?", "delivery-next": "Tap one choice. If it fits, tap Send delivery. If it does not, use the hint and try again.", "delivery-correct": "Tap Send delivery.", "bonus-heat-recovery": "Heat recovery. Tap a hot stream, then a blue one. A connected pair can swap partners. Try Hint for one move.", "bonus-heat-recovery-fact": "Heat can cross a metal wall while hot oil and cold oil stay apart.", "bonus-heat-recovery-more": "In a counterflow exchanger, the streams travel in opposite directions. The coldest feed meets the coolest part of the hot stream. That keeps heat moving along the exchanger. Recovering 5 MMBtu/h for 8 hours saves 40 million Btu of heating duty.", "bonus-wastewater": "Wastewater. Move one square at a time. Eat every drop without crossing your trail. Reach O₂ to refill. Undo backs up.", "bonus-wastewater-fact": "Bacteria break down some oil left in the water. Filters catch tiny particles.", "bonus-wastewater-more": "Bacteria that use oxygen gather into tiny clumps called flocs. The clumps settle in a quiet tank. Some go back to the aeration tank, carrying a ready supply of microbes to the next batch of wastewater.", "bonus-control-room": "Control room. Tap P1 first. Acknowledge it and move the gold setpoint into the green band. Wait for the blue reading to settle, then tap Check.", "bonus-control-room-fact": "Acknowledging an alarm tells your team you saw it. The reading still needs attention.", "bonus-control-room-more": "One sensor can trigger dozens of alarms if its reading keeps crossing the same limit. Operators call that chatter. A trend graph can reveal that all those messages came from one reading moving back and forth.", "bonus-dock-scheduling": "Dock scheduling. Tap a ship and its first half day, or drag it there. Each box is a morning or afternoon. Fit the entire stay inside the ship’s window. Tap a booked ship to move it.", "bonus-dock-scheduling-fact": "The first ship to arrive can be the second one to load.", "bonus-dock-scheduling-more": "A loaded ship sits deeper in the water. At a shallow port it may need high tide to leave. Giving that ship the berth first can save hours of waiting. The fee for exceeding the time allowed under a charter is called demurrage.", "practice-151": "Practice. The flash point must be at least 100 degrees Fahrenheit. The batch reads 95. Approve or reject?", "practice-152": "95 is below 100. Reject this batch.", "practice-153": "Correct. One failed check means reject.", "practice-154": "Where do light gases leave the tower? The cool top or the hot bottom?", "practice-155": "Yes! Lighter gases rise to the cooler top.", "practice-156": "Heavy residue collects at the bottom. Try the cooler end.", "practice-157": "Practice step one. Select Low feed.", "practice-158": "Try Low first for a steadier start.", "practice-159": "Step two. Adjust air from 40 to 60 percent.", "practice-160": "Add air.", "practice-161": "Step three. The seal is at 65 percent and rising. Increase or decrease the drain to bring it back to 50?", "practice-162": "A smaller drain lets the level rise. Try increasing it.", "practice-163": "Balanced! Increase drain when high. Decrease it when low.", "unit-distillation-explorer": "Distillation. Compare three feeds in the tower. Tap light crude, heavy crude or a half-and-half blend. Watch how many barrels reach each tray. Light crude gives more naphtha. Heavy crude leaves more residue. Tap any tray to follow its product.", "unit-distillation-engineer": "Distillation. Fill all five draws with one thousand barrels. Drag the slider or tap plus or minus to change the share of light crude. Heavy crude fills the rest. Match the target on each tray. If a draw is short, another has too much. When all five match, tap a tray to continue.", "closer-look": "A closer look", "practice-reduce": "Reduce air.", "filters": "Turn each pipe until the blue water reaches the next tile. Follow the zigzag to OUT.", "fcc-tower": "FCC fractionator. Tap a tray with an arrow to continue. Slurry oil is the heavy oil drawn from the bottom. It can carry tiny bits of catalyst. Follow LPG, gasoline or diesel to continue.", "vac-tower": "Choose a product. Tap a tray to follow its path. Lighter products leave higher in the tower. Follow the arrows to choose your next unit."},embedded520=/*DATA520*/null;
 const words520=t=>String(t).toLowerCase().replace(/[^a-z0-9₂]+/g,' ').trim();
 const keys520=Object.entries(clips520).map(([id,t])=>[words520(t),id]).sort((a,b)=>b[0].length-a[0].length);
 let speaker520=null;
@@ -742,25 +731,32 @@ function prepareStage(id,el){
     barge:'A flat bottom helps a barge carry heavy cargo through shallow rivers.',
     pipeline:'Gasoline and diesel can travel through the same pipeline, one batch after another.'
    };
-   $('finale-message').textContent=facts[mode];
-   const icon=scene51(mode,'badge');
-   $('summary').innerHTML='<div class="ticket48"><span aria-hidden="true">'+icon+'</span><div><strong>'+cargo+'</strong><small>'+shipment[4]+'</small></div><button id="trace48">'+(class50?'View route':'Route & card')+'</button></div><div class="stamps48"><b>'+state.completedUnits.length+' / 16 units</b><b>'+book.trips.length+' / 5 delivery methods</b></div>';
-   $('trace48').onclick=()=>{
-    const route=book.route.filter(k=>Object.hasOwn(units,k)&&!['transport','finale','5'].includes(k)).map(k=>units[k][1]);
-    route.push(shipment[4]+' delivery');
-    const extra=class50?'':'<div class="tripLinks"><button id="card53">View QR card</button><a id="preview53" href="index.html?from=delivery#book">Look inside the book</a><a href="how-fuel-travels.html">Follow the fuel</a><a href="activities.html">Print an activity</a></div>';
-    openPanel('receipt','Delivery complete · '+state.completedUnits.length+'/16','<ol id="receipt48">'+route.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+extra);
-    if(!class50){
-     $('card53').onclick=()=>{$('card53').replaceWith(card54(cargo,shipment[4]))};
-     $('preview53').onclick=()=>track('book_interest',{unit_id:'logistics'});
-    }
-    $('resume').textContent='Close';
+   $('finale-title').textContent='Congratulations!';
+   const summary=$('summary');
+   summary.replaceChildren();
+   if(!class50){
+     const card=card54(cargo,shipment[4]);
+     card.querySelector('img').alt='Delivery complete! '+cargo+' by '+shipment[4]+'. '+state.completedUnits.length+' of 16 units complete. QR code opens the public game.';
+     card.querySelector('small').remove();
+     summary.append(card);
+   }else{
+     summary.innerHTML='<div class="ticket48"><span>'+scene51(mode,'badge')+'</span><strong>'+cargo+' delivered by '+shipment[4]+'!</strong></div><div class="stamps48">'+state.completedUnits.length+' of 16 units complete</div>';
+   }
+   const trace=document.createElement('button');trace.id='trace48';trace.textContent='My route';
+   (summary.querySelector('.card54>div')||summary).append(trace);
+   trace.onclick=()=>{
+     const route=book.route.filter(k=>Object.hasOwn(units,k)&&!['transport','finale','5'].includes(k)).map(k=>units[k][1]);
+     route.push(shipment[4]+' delivery');
+     openPanel('receipt','Your route','<div class="ticket48"><span>'+scene51(mode,'badge')+'</span><strong>'+cargo+' · '+shipment[4]+'</strong></div><p>'+facts[mode]+'</p><ol id="receipt48">'+route.map(x=>'<li>'+x+'</li>').join('')+'</ol><p>'+book.trips.length+' of 5 delivery methods used</p>');
+     $('resume').textContent='Close';
    };
-   const next=V804_UNITS.find(u=>!state.completedUnits.includes(u.id));
-   const short={extraction:'Extraction',distillation:'Distillation',hydrotreating:'Hydrotreating','pump-swap':'Pump swap','pipe-xray':'Pipe inspection',gasoline:'Gasoline lab',jetfuel:'Jet fuel lab',ulsd:'Diesel lab',logistics:'Delivery',sru:'Sulfur recovery',fcc:'FCC'};
-   $('nextRoute').textContent=next?'Next · '+(short[next.id]||units[next.id]?.[1]||next.label):'View certificate';
+   const mapButton=$('finale').querySelector('.finale-actions button');
+   mapButton.removeAttribute('onclick');mapButton.textContent='Refinery map';mapButton.onclick=()=>openPanel('map');
+   const next=missed62(),name=next&&name62(next);
+   $('finale-message').innerHTML=next?'<strong>Next unfinished stop · '+name+'</strong>You keep your progress. We’ll reroute you to a unit you missed, or you can pick another on the map.':'<strong>All 16 units complete!</strong> Claim your certificate or use the map to replay a unit.';
+   $('nextRoute').textContent=next?'Take me to '+name:'View certificate';
    $('nextRoute').onclick=()=>{
-    if(next){const btn=document.querySelector('[data-unit="'+next.id+'"]');if(!btn.disabled)return btn.click();return openPanel('map')}
+    if(next){const btn=document.querySelector('[data-unit="'+next.id+'"]');if(btn&&!btn.disabled&&!mapJumpLocked)return btn.click();return openPanel('map')}
     openPanel('map');$('v804-form').scrollIntoView({block:'center'});
    };
 
@@ -769,16 +765,7 @@ function prepareStage(id,el){
 }
 function enhanceStage(id,el){
  if(id==='finale'){
-   fit();
-   openPanel('map');
-   const receipt=document.createElement('div');
-   receipt.className='arrival524';
-   const heading=document.createElement('strong');
-   heading.textContent='✓ '+(products[state.product]||'Fuel')+' delivered by '+(mission||orders[0])[4].toLowerCase()+'!';
-   receipt.append(heading,document.createTextNode($('finale-message').textContent));
-   $('panelBody').prepend(receipt);
-   $('resume').textContent='Summary';
-   $('panel').scrollTop=0;
+   fit();scheduleFit();
    return;
  }
  if(id==='sru'){$('sru-stage').append($('sru-overlay'));addTrim();fit();lesson();return}
@@ -957,23 +944,18 @@ function closePanel(){
  requiredLesson=false;stop520();$('resume').hidden=false;
  $('panel').close();if(!$('pump-procedure-overlay').classList.contains('is-open'))freeze(false);scheduleFit();
 }
+function missed62(){return V804_UNITS.find(u=>!state.completedUnits.includes(u.id))}
+function name62(u){return document.querySelector('.map-grid [data-unit="'+u.id+'"]')?.textContent.trim().replace(/^[^a-zA-Z]+/,'')||u.label}
 function drawMap(){
+ const suggested=missed62();
  const locked=$('game-map').classList.contains('hidden');
  paintAtlas(); const modes=['All','Gasoline','Jet fuel','Diesel','Heavy oil'];
  const awards=[['Oil Explorer','extraction'],['Clean Crude','desalter'],['Tower Expert',book.cuts.length>=5],['Molecule Master',['alky','reformer','fcc','coker'].every(k=>state.completedUnits.includes(k))],['Lab Technician',['gasoline','jetfuel','ulsd'].some(k=>state.completedUnits.includes(k))],['Blend Master',book.grades.length>=4],['Logistics Leader',book.trips.length>=5],['Reliability Hero',['pipe-xray','pump-swap'].every(k=>state.completedUnits.includes(k))],['Sulfur Specialist','sru'],['Refinery Explorer',state.completedUnits.length===16]];
- $('panelBody').innerHTML='<p>'+state.completedUnits.length+' / 16 units • '+book.cuts.length+' / 5 tower paths • '+book.trips.length+' / 5 deliveries</p><div class="awards">'+awards.map(([name,k])=>'<span class="'+((typeof k==='string'?state.completedUnits.includes(k):k)?'won':'')+'">'+name+'</span>').join('')+'</div><p>'+(locked?'Map preview · Finish one delivery to unlock all 16 units.':'Tap a unit to play. Choose a route to highlight its units.')+'</p><div class="routes">'+modes.map(x=>'<button>'+x+'</button>').join('')+'</div>';
+ $('panelBody').innerHTML='<p>'+state.completedUnits.length+' / 16 units • '+book.cuts.length+' / 5 tower paths • '+book.trips.length+' / 5 deliveries</p><div class="awards">'+awards.map(([name,k])=>'<span class="'+((typeof k==='string'?state.completedUnits.includes(k):k)?'won':'')+'">'+name+'</span>').join('')+'</div><p>'+(locked?'Map preview · Finish one delivery to unlock all 16 units.':'<strong>'+(suggested?'Next unfinished stop · '+name62(suggested):'All 16 units complete!')+'</strong><br>Green checks mark finished units. '+(suggested?'Tap the gold tile to continue or choose any unit. ':'Tap any unit to replay. ')+'Choose a fuel to highlight its route.')+'</p><div class="routes">'+modes.map(x=>'<button>'+x+'</button>').join('')+'</div>';
  drawExtras46();
- if(state.phase==='finale'&&!class50&&$('trace48')){
-   const trip=document.createElement('button');trip.textContent='See my route';
-   trip.id='trip53';trip.onclick=()=>$('trace48').click();$('panelBody').prepend(card54(products[state.product]||'Fuel',(mission||orders[0])[4]),trip);
-   if(mission?.[0]==='barge')trip.after(plateButton54(4));
- }
- const library=document.createElement('details');library.innerHTML='<summary>Illustrated book pages</summary>';
- for(const n of [6,4,17])library.append(plateButton54(n));
- $('panelBody').append(library);
  const awardsEl=$('panelBody').querySelector('.awards');
- $('game-map').querySelector('.awards')?.remove();$('extras46').after(awardsEl);
- $('game-map').querySelector('.medals50')?.remove();awardsEl.insertAdjacentHTML('beforebegin',level50());
+ $('game-map').querySelector('.badges61')?.remove();const group=document.createElement('details');group.className='badges61';group.innerHTML='<summary>Unit badges · '+awardsEl.querySelectorAll('.won').length+' / '+awards.length+'</summary>';group.append(awardsEl);$('extras46').after(group);
+ $('game-map').querySelector('.medals50')?.remove();group.insertAdjacentHTML('beforebegin',level50());
  const paths=['','alky reformer hydrotreating gasoline logistics','pump-swap hydrotreating jetfuel logistics','pipe-xray hydrotreating ulsd logistics','vac fcc coker hydrotreating gasoline logistics'];
  all('.routes button').forEach((b,i)=>{b.classList.toggle('lit',i===0);b.setAttribute('aria-pressed',String(i===0))});
  all('.routes button').forEach((b,i)=>b.onclick=()=>{
@@ -983,7 +965,11 @@ function drawMap(){
  });
  $('game-map').classList.toggle('preview',locked);
  all('[data-unit]').forEach((b,i)=>{
+   b.classList.toggle('suggest62',!locked&&suggested?.id===b.dataset.unit);
+   b.classList.toggle('unit-completed',state.completedUnits.includes(b.dataset.unit));
    b.disabled=locked||mapJumpLocked;b.classList.remove('dim');b.classList.toggle('earned',state.completedUnits.includes(b.dataset.unit));
+   if(!locked)b.setAttribute('aria-label',b.textContent.trim()+(b.classList.contains('suggest62')?', next unfinished stop':b.classList.contains('earned')?', complete':', unfinished'));
+   else b.removeAttribute('aria-label');
    b.dataset.icon=['🛢️','💧','🏭','⚙️','⚗️','🫧','🔥','🌡️','♨️','⚛️','🔍','⛽','✈️','🚚','🚢','🟡'][i];
  });
  updateV804Tracker();
@@ -1034,7 +1020,7 @@ function guidePump(){
 function hintMix(){
  const recipe=GAS_RECIPES[state.gasProduct]?.mix;if(!recipe)return;
  const next=Object.keys(recipe).find(k=>state.gasVolumes[k]<recipe[k]);
- all('.comp-tank-body').forEach(el=>el.classList.toggle('guide',easy()&&el.dataset.comp===next));
+ all('.comp-tank-body,.hg-source').forEach(el=>el.classList.toggle('guide',easy()&&el.dataset.comp===next));
 }
 function wireKeys(el){
  for(const x of all('.comp-tank-body,.physics-body.interactive-element,.alky-mol,.alky-tar,.fcc-feed-mol,.fcc-cat--spent,.ulsd-tote-unit,.desalter-drop,.air-molecule,.vac-hole,#coker-drum',el)){
@@ -1700,8 +1686,7 @@ function scoreUnit(id){
         emojiEl.innerText = fact.emoji;
         factCopy(fact, options.mode);overlay.scrollTop=0;textEl.scrollTop=0;
         const sample=$('sample53');
-        sample.hidden=state.phase!=='2'||options.mode==='browser';
-        sample.onclick=ev=>{ev.preventDefault();ev.stopPropagation();art54(6)};
+        sample.hidden=true;
         if (counterEl) counterEl.textContent = options.counter || '';
         if (tapHint) tapHint.textContent = fact===funFacts.coke?'Back to Coker products':'Continue';
         if (prevBtn) prevBtn.disabled = Boolean(options.disablePrev);
@@ -2176,14 +2161,12 @@ function showPhase(phaseId, options = {}) {
         runPhaseExit(previousPhaseId);
     }
 
-    screens.forEach(screen => {
-        screen.classList.remove('active');
-    });
+
 
     phaseTransitionTimeout = setTimeout(() => {
         if (activationToken !== phaseActivationToken) return;
 
-        nextScreen.classList.add('active');
+        screens.forEach(screen=>screen.classList.toggle('active',screen===nextScreen));
         prepareStage(phaseId,nextScreen);
         activePhaseId = phaseId;
         phaseTransitionTimeout = null;
@@ -2199,7 +2182,7 @@ function showPhase(phaseId, options = {}) {
                 });
             });
         });
-    }, 380);
+    }, 0);
 }
 
 /* =========================================
@@ -5187,209 +5170,107 @@ function setupMinigame() {
         state.product = 'gasoline';
         state.gasProduct = state.gasProduct || '87summer';
         state.gasVolumes = { naphtha: 0, butane: 0, reformate: 0, alkylate: 0, fccgasoline: 0 };
-        const MAX_PER_COMPONENT = 5;
-        const COMPONENT_CAPS = { naphtha: 2, butane: 2, reformate: 5, alkylate: 5, fccgasoline: 5 };
+        const keys=Object.keys(GAS_COMPONENTS),stocks=Object.values(GAS_COMPONENTS),caps=[2,2,5,5,5],colors=['#f9ce48','#57cbff','#ff8459','#64e7bc','#c8abff'];
+        let v,n,b,spec,last,locked=false;
+        const history6=[];
+        const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),g=(x,y,s,attr='')=>'<g transform="translate('+x+' '+y+')" '+attr+'>'+s+'</g>',r=(x,y,w,h,c,a=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+a+'" fill="'+c+'"/>',e=(x,y,w,h,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'"/>',p=(d,c,w=2,fill='none',cl='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round" class="'+cl+'"/>',t=(x,y,s,z=14,c='#fff')=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" color="'+c+'">'+s+'</text>',metal='url(#gasSteel)',navy='#19394a',mint='#71efc2',white='#f6fcff';
+const defs='<defs><linearGradient id="gasSteel"><stop stop-color="#718fa0"/><stop offset=".22" stop-color="#d8e7e9"/><stop offset=".4" stop-color="#fff"/><stop offset=".86" stop-color="#a4bcc5"/><stop offset="1" stop-color="#557284"/></linearGradient><pattern id="gasGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#8ecadd" opacity=".13"/></pattern><radialGradient id="dark"><stop stop-color="#234572"/><stop offset="1" stop-color="#0a1732"/></radialGradient></defs>';
+function pipe(d,i){return p(d,navy,10)+p(d,'#9cbac5',6)+p(d,'#def5f8',1)+(last===i?p(d,colors[i],5,'none','pipe'):'')}
+function pump(x,y,i){return g(x,y,e(0,0,13,13,navy)+e(0,0,10,10,colors[i])+'<g class="'+(i===last?'turn':'')+'">'+rep(4,j=>'<path transform="rotate('+90*j+')" d="M0 0Q-6 -6 0 -8L2 -2Z" fill="#123445"/>')+'</g>'+e(0,0,2,2,white))}
+function tank(x,y,i,compact=false){
+let product=i===5,col=product?'#28af97':colors[i],left=product?n:caps[i]-v[i],level=left/(product?10:caps[i]),but=i===1;
+return g(x,y,e(7,46,58,19,'#406a6844')+e(0,42,51,17,'#647d84')+
+(but?r(-33,21,11,24,navy)+r(23,21,11,24,navy)+r(-54,-19,108,57,metal,28)+p('M-34 -15V33M34 -15V33','#859eac',2)+r(-10,-26,20,8,navy)+r(-5,-33,10,8,col):
+e(0,36,46,14,metal)+r(-46,-24,92,61,metal,0)+rep(3,j=>p('M-46 '+(-18+j*18)+'q46 24 92 0','#7596a7',.85))+e(0,-24,46,14,'#f5faf8')+e(0,-25,39,10,'#acc5ce')+e(0,-26,34,8,'#e0eaea')+p('M-45 -23V-34Q-4 -61 45 -34V-23',navy,1.6)+rep(7,j=>p('M'+(-42+j*14)+' '+(-34-11*Math.sin(j*Math.PI/6))+'v10',navy,1))+p('M-40 -16v56m8 -51v55M-40 -16v-8h8v13',navy,1.7)+rep(8,j=>p('M-40 '+(-12+j*7)+'l8 4',navy,1.4)))+
+r(-23,-8,47,42,navy,5)+r(-20,31-level*36,41,level*36,col,2)+rep(4,j=>p('M-20 '+(j*9+1)+'h5',white,1.5))+r(-12,0,26,24,navy,5)+t(1,18,left,17)+
+(product&&!compact?r(-54,61,108,44,navy,9)+t(0,79,'Blend tank',15)+t(0,97,n+' / 10',14,mint):''))}
+function hybrid(){
+ const active=last==null?'#83a3b0':colors[last];
+ let s=r(0,0,400,406,'#b3d8c7')+r(0,0,400,406,'url(#gasGrid)')+
+ r(137,-2,126,411,'#294958',0)+r(141,-2,118,411,'#193649',0)+r(142,0,116,406,'url(#gasGrid)')+
+ rep(6,j=>g(j%2?334:66,47+Math.floor(j/2)*134,r(-61,-42,122,125,'#739d95',12)+r(-59,-40,118,121,j===5?'#8fdac3':'#dbe3d9',10)))+
+ r(148,9,104,27,'#0b2534',7)+t(200,27,'Blend header',14)+pipe('M200 43V320H292',-1);
+ const branch=i=>'M'+(i%2?304:96)+' '+(52+Math.floor(i/2)*134)+'H200';
+ s+=rep(5,i=>pipe(branch(i),-1));
+ if(n)s+=p(branch(last)+(last===4?'':'V320')+'H292',active,5,'none','pipe');
+ for(let i=0;i<5;i++){
+ const x=i%2?245:155,y=52+Math.floor(i/2)*134;
+ s+=g(x,y,p('M0 -4V-17',white,3)+r(-10,-21,20,6,i===last?active:'#b0c4cf')+p('M-11 -9L11 9V-9L-11 9Z','#102839',2,v[i]===caps[i]?'#788c98':colors[i]))+
+ pump(i%2?278:122,y,i);
+ }
+ s+=rep(3,i=>g(200,52+134*i,e(0,0,8,8,navy)+e(0,0,5,5,n&&last<2*i+2?active:'#96b0bf')))+
+ rep(2,i=>g(200,119+i*134,r(-10,-28,20,5,metal)+r(-10,24,20,5,metal)+p('M-10 -6L0 4L10 -6M-10 5L0 15L10 5',n&&last<2*i+2?active:'#8ba8b6',3)))+
+ g(237,320,r(-25,-14,50,28,metal,4)+r(-22,-10,44,20,navy)+rep(4,j=>p('M'+(j*10-20)+' -7l10 14m-10 0l10 -14',j%2?mint:active,2)))+
+ t(200,353,'Static mixer',14)+r(150,365,100,30,'#102634',8)+t(200,385,n===10?'Ready for lab':(10-n)+' to go',14,white);
+ for(let i=0;i<6;i++)s+=g(i%2?334:66,47+Math.floor(i/2)*134,'<g transform="scale(.82)">'+tank(0,0,i,true)+'</g>');
+ return s+r(272,355,124,45,'#06594f',8)+t(334,374,'Blend tank',16)+t(334,392,n+' / 10',14,white);
+}
+function quality(){
+ const low=n&&b.octane<spec.minOctane,high=n&&b.rvp>spec.maxRVP,
+ oc=!n?'#99b8c7':low?'#ffad62':mint,vc=!n?'#99b8c7':high?'#ffad62':mint;
+ const engine=r(6,12,48,47,'#102333')+p('M6 57V12H54V57','#aec6d6',4)+r(10,41,40,12,metal)+r(24,53,12,12,metal)+r(26,4,8,16,white)+
+ (n?p('M31 21L25 30L34 29L28 38',oc,3):'')+(low?p('M13 22l7 7m-7 0l7 -7M40 26l7 7m-7 0l7 -7',oc,2):'');
+ const vapor=e(30,35,27,27,'#0b1d31')+rep(n?Math.min(24,Math.ceil(b.rvp*1.6)):0,j=>e(30+Math.cos(j*2.4)*Math.sqrt(j+1)*4.3,35+Math.sin(j*2.4)*Math.sqrt(j+1)*4.3,2.7,2.7,'#80d6ff'))+p('M3 35A27 27 0 0 1 57 35',vc,4);
+ const meter=(icon,title,value,message,color)=>'<div class="dial"><svg aria-hidden="true" viewBox="0 0 60 70">'+icon+'</svg><div>'+title+'<b style="color:'+color+'">'+value+'</b><i>'+message+'</i></div></div>';
+ return meter(engine,'Octane',n?b.octane.toFixed(1):'—',(n?(low?'Knock risk':'On spec')+' · ':'')+'Min '+spec.minOctane,oc)+meter(vapor,'RVP · psi',n?b.rvp.toFixed(1):'—',(n?(high?'High':'On spec')+' · ':'')+'Max '+spec.maxRVP,vc);
+}
 
 
-        // Build grade buttons with completion badges
-        const gradeButtons = Object.entries(GAS_PRODUCTS).map(([key, p]) => {
-            const done = state.gasGradesCompleted.includes(key);
-            return `<button class="grade-btn ${key === state.gasProduct ? 'active' : ''} ${done ? 'grade-done' : ''}"
-                data-grade="${key}">${done ? '✅ ' : ''}${p.label}</button>`;
-        }).join('');
-
-        const spec = GAS_PRODUCTS[state.gasProduct];
-
-        container.innerHTML = `
-                        <div class="blend-top">
-                <h3 style="margin:0 0 8px">⛽ Gasoline Blender</h3>
-                
-                <div style="background: var(--color-action-bg); border: 1px solid var(--color-action-border); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; display: inline-block; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                    <span style="font-weight: bold; color: var(--color-navy); font-size: 0.95rem;">🎯 Goal: Blend at least TWO different grades to unlock shipping!</span>
-                </div>
-                
-                <p class="blend-hint" style="margin-top: 0; font-size: 0.85rem; line-height: 1.5; color: #444;">
-                    Pass two grades. Pick a grade and tap tanks to add ten parts.<br>
-                    <span style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; font-weight: bold; color: #2b6cb0;">
-                        Need a recipe? Tap <button class="recipe-help-btn" id="recipe-help-btn" style="margin:0;width:auto;padding:5px 12px">Recipe</button> for hints!
-                    </span>
-                </p>
-            </div>
-
-
-            <div class="grade-selector">${gradeButtons}</div>
-
-            <div class="blend-spec-bar">
-                🎯 Octane ≥<strong id="spec-octane">${spec.minOctane}</strong>
-                &nbsp;|&nbsp; RVP ≤<strong id="spec-rvp">${spec.maxRVP}</strong>
-                &nbsp;&nbsp;<span id="vol-total-display" style="color:#888">0/10</span>
-            </div>
-
-            <div class="comp-tanks-row" id="comp-tanks-row">
-                ${Object.entries(GAS_COMPONENTS).map(([key, c]) => `
-                    <div class="comp-tank-unit" data-comp="${key}">
-                        <div class="comp-tank-body${key === 'butane' ? ' comp-tank-body--sphere' : ''}" style="border-color:${c.color}" data-comp="${key}">
-                            <div class="comp-tank-fill" id="cfill-${key}" style="background:${c.color};height:100%"></div>
-                            <span class="comp-count" id="vol-${key}">0</span>
-                        </div>
-                        <div class="comp-tank-label">
-                                <strong>${c.label}</strong>
-                                <span class="comp-cost-tag">${c.costLabel}</span>
-                                <div class="comp-impact" id="impact-${key}"></div>
-                            </div>
-                    </div>
-                                `).join('')}
-            </div>
-
-            <div class="blend-header-manifold">
-                <div class="manifold-pipe"></div>
-                <div class="manifold-drop">
-                    <div class="manifold-drop-arrow">↓</div>
-                </div>
-            </div>
-
-            <div class="blend-tank-wrapper">
-                <div class="blend-tank-body">
-                    <div class="blend-tank-fill" id="blend-tank-fill" style="height:0%"></div>
-                    <div class="blend-live-readout" id="blend-live-readout">
-                        <span style="color:#999">Octane: --</span>
-                        <span style="color:#999">RVP: --</span>
-                        <span style="color:#999">Cost: --</span>
-                    </div>
-                </div>
-                <div class="blend-tank-label">Blend Tank</div>
-            </div>
-
-        `;
-
-        // --- Impact arrow updater ---
-        function updateImpactArrows() {
-            const spec = GAS_PRODUCTS[state.gasProduct];
-            const blend = calculateBlend(state.gasVolumes);
-            const total = blend.total;
-
-            Object.entries(GAS_COMPONENTS).forEach(([key, c]) => {
-                const impactEl = getEl(`impact-${key}`);
-                if (!impactEl) return;
-
-                let octArrow, octClass;
-                if (total === 0) {
-                    octArrow = c.octane >= spec.minOctane ? '↑' : '↓';
-                    octClass = c.octane >= spec.minOctane ? 'arrow-good' : 'arrow-bad';
-                } else {
-                    octArrow = c.octane > blend.octane ? '↑' : '↓';
-                    const needMore = blend.octane < spec.minOctane;
-                    const raises = c.octane > blend.octane;
-                    octClass = (needMore && raises) || (!needMore && !raises) ? 'arrow-good'
-                        : (needMore && !raises) ? 'arrow-bad' : 'arrow-neutral';
-                }
-
-                let rvpArrow, rvpClass;
-                if (total === 0) {
-                    rvpArrow = c.rvp <= spec.maxRVP ? '↓' : '↑';
-                    rvpClass = c.rvp <= spec.maxRVP ? 'arrow-good' : 'arrow-bad';
-                } else {
-                    rvpArrow = c.rvp < blend.rvp ? '↓' : '↑';
-                    const tooHigh = blend.rvp > spec.maxRVP * 0.9;
-                    const lowers = c.rvp < blend.rvp;
-                    rvpClass = (tooHigh && lowers) || (!tooHigh && lowers) ? 'arrow-good'
-                        : (tooHigh && !lowers) ? 'arrow-bad' : 'arrow-neutral';
-                }
-
-                impactEl.innerHTML = `
-                    <div class="comp-spec-line"><b class="comp-spec-tag">Oct:</b> ${c.octane} <span class="${octClass}">${octArrow}</span></div>
-                    <div class="comp-spec-line"><b class="comp-spec-tag">RVP:</b> ${c.rvp} <span class="${rvpClass}">${rvpArrow}</span></div>
-                `;
-            });
-        }
-
-        // --- Help button ---
-        const helpBtn = getEl('recipe-help-btn');
-        if (helpBtn) helpBtn.addEventListener('click', showGasRecipePopup);
-
-
-        // --- Grade selector buttons ---
-        container.querySelectorAll('.grade-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.gasProduct = btn.dataset.grade;
-                state.gasVolumes = { naphtha: 0, butane: 0, reformate: 0, alkylate: 0, fccgasoline: 0 };
-
-                container.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const s = GAS_PRODUCTS[state.gasProduct];
-                const so = getEl('spec-octane'); if (so) so.textContent = s.minOctane;
-                const sr = getEl('spec-rvp'); if (sr) sr.textContent = s.maxRVP;
-
-                Object.keys(GAS_COMPONENTS).forEach(k => {
-                    const vEl = getEl(`vol-${k}`); if (vEl) vEl.textContent = '0';
-                    const fEl = getEl(`cfill-${k}`); if (fEl) fEl.style.height = '100%';
-                });
-                const vt = getEl('vol-total-display'); if (vt) vt.textContent = '0/10';
-                const readout = getEl('blend-live-readout');
-                if (readout) readout.innerHTML = '<span>Octane: <strong>--</strong></span><span>RVP: <strong>--</strong></span><span>Cost: <strong>--</strong></span>';
-                if (labCheck) labCheck.classList.add('hidden');
-                if (testBtn) testBtn.disabled = true;
-                updateImpactArrows();
-            });
+        container.innerHTML=`<div id="hg">
+          <div class="hg-board"><svg viewBox="0 0 400 406" aria-hidden="true"></svg></div>
+          <div class="hg-panel">
+           <div class="hg-head"><select aria-label="Grade and season">${Object.entries(GAS_PRODUCTS).map(([k,a])=>'<option value="'+k+'">'+a.label+(state.gasGradesCompleted.includes(k)?' ✓':'')+'</option>').join('')}</select>
+           <strong>${state.gasGradesCompleted.length>=2?'Shipping ready':state.gasGradesCompleted.length+' of 2 passed'}</strong>
+           <button id="recipe-help-btn">Recipe</button></div>
+           <div class="hg-message"></div><div class="hg-strip"></div>
+           <div class="hg-quality"></div>
+           <div class="hg-actions"><button id="hgUndo">Undo</button><button id="hgReset">Reset</button><button id="hgSubmit">Send to Lab</button></div>
+          </div>
+        </div>`;
+        const find=q=>container.querySelector(q),stage=find('.hg-board'),order=find('select');
+        order.value=state.gasProduct;
+        const controls=stocks.map((a,i)=>{
+          const el=document.createElement('button');
+          el.className='hg-source';el.dataset.comp=keys[i];
+          el.style.cssText='left:'+(i%2?58.25:1)+'%;top:'+(Math.floor(i/2)*134+3)/4.06+'%;--c:'+colors[i];
+          el.innerHTML='<span>'+a.label+'<small>'+a.octane+' / '+a.rvp+' · '+a.costLabel+'</small></span>';
+          el.onclick=()=>{if(frozen||locked||n>=10||v[i]>=caps[i])return;history6.push(i);draw()};
+          stage.append(el);return el;
         });
-
-        // --- Tap-to-add on tank bodies ---
-        container.querySelectorAll('.comp-tank-body[data-comp]').forEach(tank => {
-            tank.closest('.comp-tank-unit').addEventListener('pointerdown', e => {
-                if(frozen||e.button>0||(e.pointerType!=='mouse'&&!tank.contains(e.target)))return;
-                e.preventDefault();
-                const comp = tank.dataset.comp;
-                const total = Object.values(state.gasVolumes).reduce((s, v) => s + v, 0);
-
-                const cap = COMPONENT_CAPS[comp] || MAX_PER_COMPONENT;
-                if (state.gasVolumes[comp] >= cap) return;
-
-                if (total >= 10) return;
-                state.gasVolumes[comp]++;
-
-                tank.classList.add('just-used');
-                setTimeout(() => tank.classList.remove('just-used'), 200);
-
-                const vEl = getEl(`vol-${comp}`);
-                if (vEl) vEl.textContent = state.gasVolumes[comp];
-
-                const cap2 = COMPONENT_CAPS[comp] || MAX_PER_COMPONENT;
-                const remaining = cap2 - state.gasVolumes[comp];
-                const fEl = getEl(`cfill-${comp}`);
-                if (fEl) fEl.style.height = (remaining / cap2 * 100) + '%';
-
-                const newTotal = Object.values(state.gasVolumes).reduce((s, v) => s + v, 0);
-                const vt = getEl('vol-total-display'); if (vt) vt.textContent = `${newTotal}/10`;
-
-                updateBlendDisplay(state.gasVolumes, state.gasProduct);
-                updateImpactArrows();
-
-                if (newTotal === 10) {
-                    if (labCheck) labCheck.classList.remove('hidden');
-                    if (testBtn) testBtn.disabled = false;
-                } else {
-                    if (labCheck) labCheck.classList.add('hidden');
-                    if (testBtn) testBtn.disabled = true;
-                }
-            });
-        });
-
-        updateImpactArrows();
-        if (!state.gasolineIntroShown) {
-            /* Covered by the product lesson. */
-            state.gasolineIntroShown = true;
+        function draw(){
+          spec=GAS_PRODUCTS[state.gasProduct];last=history6[history6.length-1];
+          v=keys.map((k,i)=>history6.filter(a=>a===i).length);
+          state.gasVolumes=Object.fromEntries(keys.map((k,i)=>[k,v[i]]));
+          b=calculateBlend(state.gasVolumes);n=b.total;
+          const cost=calculateBlendCost(state.gasVolumes);
+          find('.hg-board svg').innerHTML=defs+hybrid();
+          controls.forEach((el,i)=>{
+            const a=stocks[i],left=caps[i]-v[i];
+            el.disabled=!left||n===10;el.classList.toggle('empty',!left);
+            el.setAttribute('aria-label',a.label+', '+left+' left, '+a.octane+' octane, '+a.rvp+' psi, cost '+a.costIndex);
+          });
+          find('.hg-message').innerHTML='<strong id="vol-total-display">'+n+'/10</strong> · '+(n?cost.label+' cost '+cost.dollars:'Tap a tank · Octane / psi · cost');
+          find('.hg-strip').innerHTML=rep(10,i=>'<div style="background:'+(colors[history6[i]]||'#48647a')+'"></div>');
+          find('.hg-quality').innerHTML=quality().replace('Min '+spec.minOctane,'Min <span id="spec-octane">'+spec.minOctane+'</span>').replace('Max '+spec.maxRVP,'Max <span id="spec-rvp">'+spec.maxRVP+'</span>');
+          find('#hgUndo').disabled=find('#hgReset').disabled=!n;
+          find('#hgSubmit').disabled=testBtn.disabled=n!==10;
+          hintMix();scheduleFit();
         }
-
-        if (testBtn) {
-            testBtn.innerText = '🧪 Send to Lab';
-            testBtn.onclick = () => {
-                container.querySelectorAll('.grade-btn').forEach(b=>b.disabled=true);
-                const result = evaluateGasBlend(state.gasVolumes, state.gasProduct);
-                runLabTest('', () => result, result.grade);
-            };
-        }
-
+        order.onchange=()=>{if(frozen||locked){order.value=state.gasProduct;return}state.gasProduct=order.value;history6.length=0;draw()};
+        find('#recipe-help-btn').onclick=()=>{if(!frozen&&!locked)showGasRecipePopup()};
+        find('#hgUndo').onclick=()=>{if(!frozen&&!locked){history6.pop();draw()}};
+        find('#hgReset').onclick=()=>{if(!frozen&&!locked){history6.length=0;draw()}};
+        testBtn.innerText='Send to Lab';
+        testBtn.onclick=()=>{
+          if(frozen||locked||n!==10)return;
+          locked=true;container.querySelectorAll('button,select').forEach(el=>el.disabled=true);
+          find('#hgSubmit').textContent='Testing…';labCheck.classList.remove('hidden');
+          const result=evaluateGasBlend(state.gasVolumes,state.gasProduct);
+          runLabTest('',()=>result,result.grade);
+        };
+        find('#hgSubmit').onclick=()=>testBtn.click();
+        state.gasolineIntroShown=true;
+        draw();
         // ── JET FUEL COA INSPECTOR ───────────────────────────────────────────────
     } else if (state.product === 'jetfuel') {
         state.jetBatches = buildJetBatchQueue();
@@ -5947,18 +5828,13 @@ function runLabTest(defaultMsg, validateFn, gradeHint) {
                     if (state.product === 'gasoline') {
                         const done = state.gasGradesCompleted.length;
                         const canProceed = done >= 2;
-                        resultEl.innerHTML = `✅ PASS! ${labIntro}${finalMsg}
-                            <div style="margin-top:8px;font-size:0.8rem;color:#555">${done}/4 grades certified${canProceed ? ' — ready to ship!' : ' — need 2 to ship'}</div>
-                            <div style="margin-top:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-                                <button class="btn interactive-element" id="lab-retry-btn"
-                                    style="background:#2b6cb0;color:#fff;padding:6px 14px;font-size:0.85rem">
-                                    🔄 Blend Another Grade
-                                </button>
-                                ${canProceed ? `<button class="btn interactive-element" id="lab-proceed-btn"
-                                    style="background:#2e7d32;color:#fff;padding:6px 14px;font-size:0.85rem">
-                                    🚛 Ship to Logistics
-                                </button>` : ''}
-                            </div>`;
+                        const gradeName=GAS_PRODUCTS[state.gasProduct].label;
+                        resultEl.innerHTML=`<span class="cert61">✓ Grade certified</span><strong class="grade61">${gradeName}</strong>
+                         <span class="stats61"><span>Octane<b>${resultDetails.blend.octane.toFixed(1)}</b></span><span>RVP<b>${resultDetails.blend.rvp.toFixed(1)} psi</b></span><span>Cost<b>${resultDetails.cost.dollars}</b></span></span>
+                         <span class="goal61">${canProceed?'Ready for shipping':'Pass one more grade to unlock shipping.'}</span>
+                         ${canProceed?'<button class="btn interactive-element" id="lab-proceed-btn">Ship to Logistics</button>':''}
+                         <button class="btn interactive-element" id="lab-retry-btn">Blend another grade</button>`;
+                        scheduleFit();
                         setTimeout(() => {
                             const retryBtn = getEl('lab-retry-btn');
                             const proceedBtn = getEl('lab-proceed-btn');
@@ -8213,7 +8089,7 @@ const labs45=[
  ['Heat recovery','Link hot and cold streams','Tap a hot stream, then a blue one. A connected pair can swap partners. Try Hint for one move.','Heat can cross a metal wall while hot oil and cold oil stay apart.','In a counterflow exchanger, the streams travel in opposite directions. The coldest feed meets the coolest part of the hot stream. That keeps heat moving along the exchanger. Recovering 5 MMBtu/h for 8 hours saves 40 million Btu of heating duty.'],
  ['Wastewater','Clean the water','Move one square at a time. Eat every drop without crossing your trail. Reach O₂ to refill. Undo backs up.','Bacteria break down some oil left in the water. Filters catch tiny particles.','Bacteria that use oxygen gather into tiny clumps called flocs. The clumps settle in a quiet tank. Some go back to the aeration tank, carrying a ready supply of microbes to the next batch of wastewater.'],
  null,
- ['Control room','Respond to alarms','Select the lowest P number. Acknowledge it. Tap + or − to change the setpoint by 10. Tap Check at 40–60.','Acknowledging an alarm tells your team you saw it. The reading still needs attention.','One sensor can trigger dozens of alarms if its reading keeps crossing the same limit. Operators call that chatter. A trend graph can reveal that all those messages came from one reading moving back and forth.'],
+ ['Control room','Respond to alarms','Tap P1 first. Acknowledge it and move the gold setpoint into the green band. Wait for the blue reading to settle, then tap Check.','Acknowledging an alarm tells your team you saw it. The reading still needs attention.','One sensor can trigger dozens of alarms if its reading keeps crossing the same limit. Operators call that chatter. A trend graph can reveal that all those messages came from one reading moving back and forth.'],
  ['Dock scheduling','Plan four days at the port','Tap a ship and its first half day, or drag it there. Each box is a morning or afternoon. Fit the entire stay inside the ship’s window. Tap a booked ship to move it.','The first ship to arrive can be the second one to load.','A loaded ship sits deeper in the water. At a shallow port it may need high tide to leave. Giving that ship the berth first can save hours of waiting. The fee for exceeding the time allowed under a charter is called demurrage.']
 ];
 let level45=-1, hard45=false, b={}, drag45=null, suppress45=0, action45=()=>{}, layout45=0;
@@ -8272,7 +8148,7 @@ function win45(summary){track('bonus_complete',{unit_id:['heat','water','','cont
 function paint45(){
  const [name,sub,tips,fact,more]=labs45[level45];
  if(b.won){
- frame45('<div class="hub45 won45"><section>'+(b.harbor||art45(level45))+'<h2>★ '+name+'</h2><p>'+b.won+'</p></section><div class="card45"><strong>'+fact+'</strong>'+(b.long?'<p>'+more+'</p>':'')+button45('more',b.long?'Show less':'Read more','soft45')+'<div class="row45">'+button45('reset','Replay','soft45')+button45('hub','Return to map','gold45')+'</div></div></div>');if([3,4].includes(level45)){bay.querySelector('.card45').append(plateButton54(level45===3?17:4));size45()}return;
+ frame45('<div class="hub45 won45"><section>'+(b.harbor||art45(level45))+'<h2>★ '+name+'</h2><p>'+b.won+'</p></section><div class="card45"><strong>'+fact+'</strong>'+(b.long?'<p>'+more+'</p>':'')+button45('more',b.long?'Show less':'Read more','soft45')+'<div class="row45">'+button45('reset','Replay','soft45')+button45('hub','Return to map','gold45')+'</div></div></div>');return;
  }
  const [board,goal,tools,hint]=[heat45,water45,null,control45,dock45][level45]();
  const apply518=action45;
@@ -8491,62 +8367,85 @@ function water45(){
  return ['<div class="pipegrid45 '+(hard45?'three45':'')+'">'+board+'</div><div class="summary45">'+stop+' of '+seq.length+' connected · Gold filters</div>','Step 2 · Tap pipes to turn them. Join IN to OUT through both gold filters.',button45('test','Test water path','gold45'),stop===seq.length?'Connected! Test your path.':'Follow the bright water. Each row flows in the opposite direction.'];
 }
 function control45(){
- const alarms=[['TK-01','Tank level',2,'%'],['HX-02','Oil temperature',1,'°F'],['FT-03','Flow',3,' gpm']].slice(0,b.values.length);
- const fixed=b.fixed??=[], active=[1,0,2].filter(i=>alarms[i]&&!fixed.includes(i)),next=active[0];
- const [tag,name,priority,unit]=alarms[next],v=b.values[next]*10,ok=v>=40&&v<=60;
- const target='40–60'+unit, adjust=v>60?'Lower':'Raise';
- const icon=(i,x)=>svg45([
- '<rect x="9" y="5" width="32" height="40" rx="8" fill="#c4eaff"/><path fill="#16bcd8" d="M11 '+(42-x*.34)+'h28V39q0 4-6 4H17q-6 0-6-4Z"/><path stroke="#14415d" stroke-width="2" d="M11 14h8m-8 9h8m-8 9h8"/><ellipse cx="25" cy="8" rx="14" ry="4" fill="#f2fdff"/>',
- '<path d="M19 31V10a6 6 0 0 1 12 0v21a10 10 0 1 1-12 0" fill="#fff4d9"/><circle cx="25" cy="38" r="7" fill="#ff6940"/><path d="M25 38V'+(34-x*.26)+'" stroke="#ff6940" stroke-width="6" stroke-linecap="round"/><path d="M34 10h8m-8 7h5m-5 7h8" stroke="white" stroke-width="2"/>',
- '<rect x="1" y="13" width="48" height="24" fill="#77c8ed"/><path d="M7 10v30m36-30v30" stroke="#e5f8ff" stroke-width="5"/><path d="M14 18l7 7-7 7m12-14 7 7-7 7" fill="none" stroke="#10416c" stroke-width="4"/>'
- ][i],'0 0 50 50');
- const rows=alarms.map(([id,title,p,u],i)=>{
-  const x=b.values[i]*10,clear=fixed.includes(i),selected=b.pick===i;
-  const status=clear?'Stable':x>60?'High ↑':x<40?'Low ↓':'In range';
-  return button45('a'+i,`<span class="lamp518">${clear?'✓':'P'+p}</span>${icon(i,x)}<span>${title}<small>${id}${selected&&b.ack?' · ACK':''}</small></span><span class="val518">${x+u}<small>${status}</small></span>`,'channel518 p518'+p+(clear?' good518':selected&&ok?' ready518':'')+(selected?' chosen518':''),clear?'disabled':'aria-pressed="'+selected+'"');
- }).join('');
- const samples=b.history518??=[v],y=x=>85-x*.8;
- let d='M0 '+y(samples[0]),sp=d;
- samples.slice(1).forEach((x,i)=>{
-  const a=248-(samples.length-1-i)*34;
-  sp+='H'+a+'V'+y(x);
-  d+='H'+a+'C'+(a+10)+' '+y(samples[i])+' '+(a+10)+' '+y(x)+' '+(a+30)+' '+y(x);
- });
- const chart=`<div class="trend518"><div><b>${tag} · ${name}</b><strong>${v+unit}</strong></div>
- <svg viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Reading history ${samples.join(', ')}. Target ${target}.">
- <path d="M0 5H254M0 25H254M0 45H254M0 65H254M0 85H254M44 0V90M96 0V90M148 0V90M200 0V90" stroke="#204765"/>
- <path fill="#106c5a" d="M0 37H254V53H0Z"/><path d="M0 37H254M0 53H254" stroke="#67e2b1" stroke-dasharray="4 3"/>
- <g fill="#aefbdf" font-size="12" font-weight="bold"><text x="264" y="39">60</text><text x="264" y="59">40</text></g>
- <path d="${sp}H248" stroke="#ffc459" stroke-width="4" stroke-dasharray="5 3" fill="none"/>
- <path d="${d}H248" stroke="#81ecff" stroke-width="2.6" fill="none"/><circle cx="248" cy="${y(v)}" r="5" fill="white" stroke="#38abc9" stroke-width="2"/></svg>
- <div><span>● Reading</span><span>Setpoint ${v+unit}</span></div></div>`;
- const board='<div class="desk518"><div class="head518"><b>Alarm panel</b><strong>'+active.length+' active</strong></div>'+rows+chart+'</div>';
- action45=k=>{
-  if(/^a[0-2]$/.test(k)){
-   if(+k[1]!==next){b.warning='Priority mismatch';b.msg='Select P'+priority+' first. Lower numbers come first.'}
-   else b.pick=next
-  }else if(k==='ack'&&b.pick===next)b.ack=true;
-  else if(b.ack&&(k==='up'||k==='down')){
-   const step=k==='up'?1:-1;
-   b.values[next]+=step;
-   samples.push(b.values[next]*10);if(samples.length>8)samples.shift();
-   if(Math.abs(v+10*step-50)>Math.max(10,Math.abs(v-50))){
-    b.warning=ok?'Outside target':'Moving away';
-    b.msg=(step===1?'Lower':'Raise')+' the setpoint to reach '+target+'.';
+ const loops=[['LIC-101','Tank level',2,'%'],['TIC-102','Cooler outlet',1,'°F'],['FIC-103','Flow',3,' gpm']].slice(0,b.values.length);
+ const fixed=b.fixed??=[], pending=[1,0,2].filter(i=>loops[i]&&!fixed.includes(i)),next=pending[0];
+ const channels=b.channels??=b.values.map(v=>({pv:v*10,sp:v*10,ack:false,lag:0,samples:Array.from({length:5},()=>[v*10,v*10])}));
+ const inside=v=>v>=40&&v<=60, selected=b.pick>=0, index=selected?b.pick:next;
+ const [tag,name,priority,unit]=loops[index],ch=channels[index];
+ const ready=x=>inside(x.sp)&&!x.lag&&x.pv===x.sp;
+ const val=x=>Number(x.toFixed(1));
+ const label=i=>fixed.includes(i)?'Stable':inside(channels[i].pv)?'In band':channels[i].pv>60?'HIGH':'LOW';
+ const point=i=>{
+  const [id,title,pr,u]=loops[i],a=channels[i],done=fixed.includes(i);
+  return button45('a'+i,'<b>'+id+' · P'+pr+'</b><strong>'+val(a.pv)+u+'</strong><small>'+title+' · '+label(i)+'</small>','tag61 t'+i+(done?' done61':i===next?' first61':''),done?'disabled':'')
+ };
+ const graphic=svg45(`<defs><linearGradient id="v61"><stop stop-color="#7896a9"/><stop offset=".45" stop-color="#e2eff3"/><stop offset="1" stop-color="#88a7b9"/></linearGradient></defs>
+ <g fill="none" stroke="#aac4cd" stroke-width="5" stroke-linejoin="round"><path d="M0 110H57V175H155V132H350"/><path d="M245 93V174H316" stroke="#599bbe" stroke-width="4"/></g>
+ <g stroke="#d7eaf1" stroke-width="1.5" stroke-dasharray="4 4" fill="none"><path d="M63 70V96M284 70V132M173 175V212"/></g>
+ <rect x="20" y="91" width="81" height="100" fill="url(#v61)" rx="14"/><ellipse cx="60" cy="99" rx="37" ry="8" fill="#cadde4"/>
+ <rect x="31" y="111" width="58" height="69" rx="4" fill="#172f40"/><rect class="fill61" x="32" y="${179-channels[0].pv*.66}" width="56" height="${channels[0].pv*.66}" fill="#3fccd2"/>
+ <path d="M32 139H46M32 152H46" stroke="white" stroke-width="2"/>
+ <circle cx="155" cy="175" r="19" fill="#81b7bd" stroke="#e6fcff" stroke-width="2"/><path d="M146 164L168 175L146 186Z" fill="#19354c"/>
+ <circle cx="245" cy="132" r="29" fill="#203c51" stroke="#d2e2e8" stroke-width="4"/><path d="M217 132H226L235 117L252 147L262 132H273" stroke="#7fe2dc" stroke-width="4" fill="none"/>
+ <path d="M111 170l9 5-9 5M328 125l13 7-13 7" fill="#fff"/><path d="M171 121L197 143V121L171 143Z" fill="#a7bcca" stroke="#132a38" stroke-width="2"/>
+ <g text-anchor="middle" fill="#cfdfeb" font-size="13" font-weight="700"><text x="60" y="210">TK-101</text><text x="172" y="109">Flow valve</text><text x="260" y="195">E-102 cooler</text><text x="61" y="259">Feed</text><text x="298" y="259">Product</text></g>`,'0 0 350 286');
+ const overview='<div class="unit61">'+graphic+point(0)+point(1)+(loops.length>2?point(2):'<span class="auto61">P-101 · RUN</span>')+'</div>';
+ const x=i=>8+i*17,y=v=>104-.96*v;
+ const trend=()=>{
+ let pv='',sp='';ch.samples.forEach(([a,z],j)=>{pv+=(j?' L':'M')+x(j)+' '+y(a);sp+=j?' H'+x(j)+' V'+y(z):'M8 '+y(z)});
+ return svg45(`<rect x="8" y="46.4" width="272" height="19.2" fill="#19665e"/><path d="M8 8H280M8 104H280M8 46.4H280M8 65.6H280" stroke="#7094a8" stroke-dasharray="3 4"/>
+ <path d="${pv}" fill="none" stroke="#70e8ff" stroke-width="3"/><path d="${sp}" fill="none" stroke="#ffd472" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${x(ch.samples.length-1)}" cy="${y(ch.pv)}" r="4" fill="#89f4ff"/>
+ <g fill="#d7ecff" font-size="12"><text x="286" y="13">100</text><text x="286" y="49">60</text><text x="286" y="70">40</text><text x="286" y="108">0</text></g>`,'0 0 319 114')};
+ const live=()=>'<div class="read61"><span>Reading <b>'+val(ch.pv)+unit+'</b></span><span>Setpoint <b>'+ch.sp+unit+'</b></span></div>'+trend();
+ const card='<div class="face61"><div class="tagline61"><b>'+tag+' · P'+priority+'</b>'+button45('overview','Overview','back61')+'</div><strong>'+name+'</strong><div class="live61">'+live()+'</div><small>Target 40–60'+unit+' · 4 s trend · AUTO</small></div>';
+ const actions=!ch.ack?button45('ack','Acknowledge','gold45'):'<div class="row45 steps518">'+button45('down','− 10','',ch.sp<=0?'disabled':'')+button45('up','+ 10','',ch.sp>=100?'disabled':'')+button45('check','Check','gold45')+'</div>';
+ const hint=()=>!selected?'Tap P'+loops[next][2]+' on the equipment graphic.':!ch.ack?'Acknowledge the alarm before adjusting the setpoint.':!inside(ch.sp)?(ch.sp>60?'Lower':'Raise')+' the setpoint into the target band.':ready(ch)?'Stable in the green band. Tap Check.':'Watch the blue reading catch up to the gold setpoint.';
+ b.refresh61=()=>{
+  const target=bay.querySelector('.live61');
+  if(target){
+   target.innerHTML=live();
+   if(b.warning==='Still settling'&&ready(ch)){b.warning='';b.msg='';bay.querySelector('.play45').classList.remove('warn518');bay.querySelector('.hint45').setAttribute('role','status')}
+   if(!b.warning&&!b.msg&&bay.querySelector('.hint45').textContent!==hint())bay.querySelector('.hint45').textContent=hint()
+  }else{
+   channels.forEach((a,i)=>{const z=bay.querySelector('.t'+i+' strong');if(z){z.textContent=val(a.pv)+loops[i][3];z.nextElementSibling.textContent=loops[i][1]+' · '+label(i)}});
+   const tank=bay.querySelector('.fill61');if(tank){tank.setAttribute('y',179-channels[0].pv*.66);tank.setAttribute('height',channels[0].pv*.66)}
+  }
+ };
+ if(!b.ticking){
+  b.ticking=true;const session=b;
+  const tick=()=>{
+   if(session!==b||!bay.open||b.won){session.ticking=false;return}
+   if(!document.hidden){
+    channels.forEach((a,i)=>{
+      if(fixed.includes(i))return;
+      if(a.lag)a.lag--;
+      else if(Math.abs(a.pv-a.sp)<.5)a.pv=a.sp;
+      else a.pv+=(a.sp-a.pv)*.47;
+      a.samples.push([a.pv,a.sp]);if(a.samples.length>17)a.samples.shift();
+    });b.refresh61();
    }
-  }else if(b.ack&&k==='check'){
-   if(!ok){b.warning='Alarm still active';b.msg=adjust+' the setpoint to reach '+target+'.'}
+   window.setTimeout(tick,250)
+  };window.setTimeout(tick,250)
+ }
+ action45=k=>{
+  if(/^a[012]$/.test(k)){
+   if(+k[1]!==next){b.warning='P'+loops[next][2]+' first';b.msg='Handle the highest priority alarm first.'}
+   else b.pick=next
+  }else if(k==='overview')b.pick=-1;
+  else if(selected&&k==='ack')ch.ack=true;
+  else if(selected&&ch.ack&&(k==='up'||k==='down')){
+   ch.sp=Math.max(0,Math.min(100,ch.sp+(k==='up'?10:-10)));ch.lag=2;
+  }else if(selected&&ch.ack&&k==='check'){
+   if(!ready(ch)){b.warning=inside(ch.sp)?'Still settling':'Outside target';b.msg=hint()}
    else{
-    if(active.length===1)return win45('All '+alarms.length+' readings are in range. You cleared the alarms in priority order.');
-    fixed.push(next);b.pick=-1;b.ack=false;b.history518=null;b.msg=tag+' stable. Select P'+alarms[active[1]][2]+'.';tone(660)
+    fixed.push(next);
+    if(pending.length===1)return win45('All '+loops.length+' loops are stable. You cleared the alarms in priority order.');
+    b.pick=-1;b.msg=tag+' stable. Select P'+loops[pending[1]][2]+'.';tone(660)
    }
   }
-  paint45();
+  paint45()
  };
- if(!b.ack)return [board,'Select the lowest P number, then acknowledge it.',button45('ack','Acknowledge','gold45',b.pick<0?'disabled':''),b.pick<0?'P'+priority+' comes first. Tap its row above the graph.':tag+' selected. Tap Acknowledge to adjust it.'];
- return [board,'Step the setpoint into the green band · '+target,
- '<div class="row45 steps518">'+button45('down','− 10'+unit,'',v===0?'disabled':'')+button45('up','+ 10'+unit,'',v===100?'disabled':'')+button45('check','Check','gold45')+'</div>',
- ok?'In range! Tap Check to clear '+tag+'.':(v>60?'High reading. Tap − to lower':'Low reading. Tap + to raise')+' the setpoint.'];
+ return [selected?card:overview,pending.length+' open · '+fixed.length+' of '+loops.length+' cleared',selected?actions:'',hint()]
 }
 function dock45(){
  const late=b.phase===1;
@@ -8606,5 +8505,5 @@ function dock45(){
 document.querySelector('.splash-actions').hidden=false;
 if(requestedUnit()){const play=document.querySelector('.btn-splash');play.dataset.missionName=requestedUnit().textContent.trim();play.textContent='Play · '+play.dataset.missionName;play.setAttribute('aria-label',play.textContent)}
 $('launchNote').hidden=true;
-
+ if(options50.get('preview')==='cards')samples54();
 });
