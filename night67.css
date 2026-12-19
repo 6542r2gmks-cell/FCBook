@@ -1,0 +1,24 @@
+.coast67{border-radius:22px;overflow:hidden;background:#0b223a;color:#f0f8ff;display:grid;grid-template-columns:1.75fr 1fr;align-items:center;margin:24px 0 34px}
+.coast67 .view{position:relative}
+.coast67 canvas{display:block;width:100%;height:auto}
+.coast67 button{border:1px solid #66839c;background:#123352;color:white;font:700 15px/1.2 system-ui;cursor:pointer;min-height:44px;padding:8px 12px;border-radius:13px}
+.coast67 .view button{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);border-radius:50%;width:44px;border:2px solid white;box-shadow:0 2px 12px #04183166}
+.coast67 button[aria-pressed=true]{background:#ffcd77;color:#0b223a;border-color:#ffe2ac}
+.coast67 :focus-visible{outline:3px solid #55e8df;outline-offset:2px}
+.coast67 label{display:flex;align-items:center;gap:14px;padding:16px 20px;font-size:15px;font-weight:700;background:#123352}
+.coast67 input{min-width:0;flex:1;height:30px;accent-color:#ffce79;margin:0;cursor:pointer}
+.coast67 .notes{padding:24px}
+.coast67 .notes h2{font:700 25px/1.15 Fraunces,serif;margin:0 0 14px;color:white}
+.coast67 .notes p{margin:14px 0 0;font-size:17px;line-height:1.45;color:#ecf6ff}
+.coast67 .notes b{color:#a0ebdf}
+.coast67 nav{display:flex;gap:6px;flex-wrap:wrap;position:static;background:none;padding:0}
+.coast67 output{font-weight:800;color:#91e5d9}
+.coast67:not(.running) :is(.visual,nav){display:none}
+.coast67:not(.running){display:block}
+.story67{max-width:760px;margin:0 auto 32px;font-size:18px;line-height:1.55}
+.story67 h2{font:700 clamp(23px,3vw,31px)/1.15 Fraunces,serif;margin:28px 0 8px}
+.story67 p{margin:8px 0 15px}
+.story67 aside{border-left:4px solid #147973;padding:3px 16px;background:#eef8f5;margin-top:26px}
+.story67 aside h2{margin-top:13px}
+.story67 .sources{font-size:14px;display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:920px){.coast67{display:block}.coast67 .notes{padding:16px}.coast67 .notes h2{font-size:22px}.coast67 .notes p{font-size:16px}.coast67 label{padding:6px 14px}.coast67 nav button{flex:1;font-size:14px;padding:6px}.coast67 .view button{background-clip:padding-box;transform:translate(-50%,-50%) scale(.84)}}
