@@ -598,13 +598,7 @@ if(typeof document!=='undefined'&&document.querySelector('#checks60')){
  q('.first60').onclick=()=>{i=0;paint()};
  unitRenders592.push(paint);
  paint();
- const scale=document.querySelector('#scale60');
- function showScale(){
-  const n=+scale.value;
-  document.querySelector('#many60').textContent=n+'% of 2,000 loops = '+n*20+' swinging loops';
-  document.querySelector('#dots60').innerHTML=wrap57(repeat(100,j=>B(2+j%20*18,2+Math.floor(j/20)*18,14,14,j<n?rust:'#c6dce4',j<n?1:7)),92,'plant');
- }
- scale.oninput=showScale;showScale();
+
 }
 
 function changeUnits592(f){

@@ -1,0 +1,22 @@
+#plant60{margin:42px auto;border-block:1px solid #bbd3df;padding:24px 0;color:#18364c}
+#plant60 h2,#plant60 h3{font-family:Fraunces,Georgia,serif;line-height:1.13;letter-spacing:-.02em;margin:12px 0}
+#plant60 h2{font-size:clamp(26px,3vw,36px)}#plant60 h3{font-size:23px}
+#plant60 p{font-size:17px;line-height:1.55;max-width:78ch;margin:10px 0 15px}
+#panel70{background:#10293d;border-radius:18px;padding:clamp(10px,2vw,24px);color:#f4fbff;font:15px/1.35 DM,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#panel70 button{font:700 14px/1.15 DM,Arial,sans-serif;color:white;background:#24475d;min-height:44px;cursor:pointer;border:1px solid #527387;border-radius:10px;padding:6px 10px}
+#panel70 button[aria-pressed=true],#panel70 #play70{color:#092c35;background:#8be5d6;border-color:#8be5d6}
+#panel70 :focus-visible{outline:3px solid #f5b664;outline-offset:2px}
+.modes70,.time70{display:flex;align-items:stretch;gap:6px}
+.modes70 button{flex:1}.time70{align-items:center;justify-content:space-between}
+.split70,.story70{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
+.split70>div{min-width:0}
+#panel70 svg{width:100%;display:block;fill:#fff;font:600 13px DM,Arial,sans-serif}
+#panel70 input{margin:0;width:100%;height:36px;accent-color:#81dfd1}
+#rows70>div{display:grid;grid-template-columns:76px 1fr;align-items:center;border-bottom:1px solid #304b60}
+#rows70 span,.axis70{font-size:13px;color:#c9dbe6}
+#rows70 b{display:block;color:white;font-size:14px}
+#rows70 svg{height:40px}.axis70{display:flex;justify-content:space-between;margin-left:76px}
+.read70,#plant60 #step70{padding:12px;border-radius:10px;background:#1d3b51;margin:6px 0 0;font-size:15px;line-height:1.45}
+#plant60 #step70{border-left:4px solid #ffbf71;max-width:none}
+#plant60 summary{cursor:pointer;font-weight:700;padding:12px 0}
+@media(max-width:760px){.split70,.story70{grid-template-columns:1fr;gap:12px}#panel70 button{font-size:13px;padding:5px}.split70>div:first-child svg{max-width:420px;margin:auto}#rows70 svg{height:38px}}
