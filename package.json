@@ -10,14 +10,15 @@
   "scripts": {},
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/6542r2gmks-cell/FuelingCuriosity.git"
+    "url": "git+https://github.com/6542r2gmks-cell/FCBook.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Taylor Bloomquist",
+  "license": "UNLICENSED",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/6542r2gmks-cell/FuelingCuriosity/issues"
+    "url": "https://github.com/6542r2gmks-cell/FCBook/issues"
   },
-  "homepage": "https://github.com/6542r2gmks-cell/FuelingCuriosity#readme"
+  "homepage": "https://fuelingcuriosity.com/",
+  "private": true
 }

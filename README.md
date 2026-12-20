@@ -1,5 +1,7 @@
 # Fueling Curiosity
 
+© 2026 Taylor Bloomquist. See [project permissions](LICENSE) for classroom printing, sharing and commercial reuse. [Matter.js](third-party/matter-license.txt) has its own MIT license.
+
 Local workflow and release guide for the Fueling Curiosity homepage and game.
 
 ## Branch Model
