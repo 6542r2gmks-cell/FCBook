@@ -1,0 +1,16 @@
+# Keep development files out of the GitHub Pages output.
+exclude:
+  - tests
+  - playwright.config.js
+  - package.json
+  - package-lock.json
+  - README.md
+  - node_modules
+  - vendor/bundle
+  - vendor/cache
+  - vendor/gems
+  - vendor/ruby
+  - Gemfile
+  - Gemfile.lock
+  - "*.map"
+  - "**/*.map"
