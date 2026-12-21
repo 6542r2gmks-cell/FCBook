@@ -5,6 +5,7 @@ import re
 import subprocess
 import time
 import urllib.request
+import urllib.error
 from xml.etree import ElementTree
 
 HOST = "fuelingcuriosity.com"
@@ -68,11 +69,19 @@ def submit(batch):
     if not batch:
         print("No changed search URLs.")
         return
+    if run("git", "show", "HEAD:" + KEY + ".txt") != KEY:
+        raise RuntimeError("Published revision has a mismatched key")
     for attempt in range(6):
         try:
-            with urllib.request.urlopen(KEY_URL, timeout=12) as r:
+            probe = urllib.request.Request(KEY_URL, headers={"User-Agent": "FuelingCuriosity-IndexNow/1.0 (+https://fuelingcuriosity.com/)"})
+            with urllib.request.urlopen(probe, timeout=12) as r:
                 if r.geturl() == KEY_URL and r.read(128).decode().strip() == KEY:
                     break
+        except urllib.error.HTTPError as error:
+            if error.code == 403:
+                print("::warning::Runner denied by web host. IndexNow will verify the deployed key directly.")
+                break
+            print("Verification file unavailable", error)
         except OSError as error:
             print("Verification file unavailable", error)
         if attempt == 5:
