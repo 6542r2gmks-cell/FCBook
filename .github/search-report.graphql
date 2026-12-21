@@ -1,0 +1,23 @@
+# Run in Cloudflare GraphQL Analytics with read access. Use a UTC window of
+# up to 7 days. Replace both IDs with the matching Cloudflare identifiers.
+# Browser counts are page loads with a referrer, not unique people.
+# User agents are self-reported. Group by agent and status, counting
+# /robots.txt separately from content. A full 3000 rows needs a shorter window.
+query SearchReport($account: string!, $zone: string!, $start: Time!, $end: Time!) {
+  viewer {
+    accounts(filter: {accountTag: $account}) {
+      referrals: rumPageloadEventsAdaptiveGroups(
+        limit: 1000, orderBy: [count_DESC],
+        filter: {requestHost: "fuelingcuriosity.com", datetime_geq: $start, datetime_lt: $end,
+          refererHost_in: ["chatgpt.com","chat.openai.com","perplexity.ai","www.perplexity.ai","claude.ai","gemini.google.com","copilot.microsoft.com","www.google.com","www.bing.com","duckduckgo.com","search.yahoo.com"]}
+      ) { dimensions { refererHost requestPath } count }
+    }
+    zones(filter: {zoneTag: $zone}) {
+      crawlers: httpRequestsAdaptiveGroups(
+        limit: 3000, orderBy: [count_DESC],
+        filter: {datetime_geq: $start, datetime_lt: $end, requestSource: "eyeball",
+          OR: [{userAgent_like:"%OAI-SearchBot%"},{userAgent_like:"%ChatGPT-User%"},{userAgent_like:"%PerplexityBot%"},{userAgent_like:"%Claude-SearchBot%"},{userAgent_like:"%Googlebot%"},{userAgent_like:"%bingbot%"}]}
+      ) { dimensions { userAgent clientRequestPath edgeResponseStatus } count }
+    }
+  }
+}
