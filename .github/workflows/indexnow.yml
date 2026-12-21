@@ -1,0 +1,35 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Submit the entire sitemap once
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Wait for this Pages release and submit canonical changes
+        id: notify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FULL: ${{ inputs.full || false }}
+        run: python3 .github/indexnow.py
+      - name: Record successful notification
+        if: steps.notify.outputs.sent == 'true'
+        run: echo "IndexNow is up to date for $GITHUB_SHA"
