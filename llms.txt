@@ -27,44 +27,44 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 - [Printable activities](https://fuelingcuriosity.com/activities.html)
 - [Host a STEM night](https://fuelingcuriosity.com/outreach.html)
 
+- [Classroom lesson guide](https://fuelingcuriosity.com/teacher-guide.html)
+- [Activity pack overview](https://fuelingcuriosity.com/activity-pack.html)
+- [Coloring pages](https://fuelingcuriosity.com/coloring.html)
+
 ## Refinery questions
 
-- [Why does the US import oil if it also exports oil?](https://fuelingcuriosity.com/crude-trade.html)
-
-- [Explore all 24 questions](https://fuelingcuriosity.com/learn.html)
-- [How much gasoline comes from a barrel of oil?](https://fuelingcuriosity.com/barrel-of-oil.html)
-- [Why do some oil tanks have floating roofs?](https://fuelingcuriosity.com/control-room.html)
-- [Can a refinery make more gasoline from heavy oil?](https://fuelingcuriosity.com/cracking.html)
-- [How does fractional distillation separate crude oil?](https://fuelingcuriosity.com/distillation.html)
-- [Why does diesel fuel have so little sulfur?](https://fuelingcuriosity.com/fuel-blending.html)
-- [Why can gas prices rise when crude oil gets cheaper?](https://fuelingcuriosity.com/gas-prices.html)
-- [Do all gas stations get their gas from the same refinery?](https://fuelingcuriosity.com/how-fuel-travels.html)
-- [How is gasoline made?](https://fuelingcuriosity.com/how-gasoline-is-made.html)
-- [What does an oil refinery do?](https://fuelingcuriosity.com/how-refineries-work.html)
-- [Can jet fuel freeze in flight?](https://fuelingcuriosity.com/jet-fuel.html)
-- [What do 87, 89 and 93 on the gas pump mean?](https://fuelingcuriosity.com/octane.html)
-- [How much does a gallon of gasoline weigh?](https://fuelingcuriosity.com/oil-products.html)
-- [How do gasoline and diesel share a pipeline without mixing?](https://fuelingcuriosity.com/pipelines.html)
-- [Why can two instruments disagree about the same oil?](https://fuelingcuriosity.com/process-control.html)
-- [Why do refineries burn gas instead of using it?](https://fuelingcuriosity.com/refinery-flares.html)
-- [Why are refinery towers so tall?](https://fuelingcuriosity.com/refinery-towers.html)
-- [Why does oil float on water?](https://fuelingcuriosity.com/water-treatment.html)
-
-- [Educator resources](https://fuelingcuriosity.com/educators.html): Free printable refinery STEM activities, a teacher game guide, vocabulary and a browser simulation for classroom and homeschool learning.
-
-- [Why do refineries look like glowing cities at night?](https://fuelingcuriosity.com/refineries-at-night.html)
-- [What happens if you put diesel in a gas car or gas in a diesel truck?](https://fuelingcuriosity.com/wrong-fuel.html)
-- [Why are so many refineries near rivers and oceans?](https://fuelingcuriosity.com/refinery-locations.html)
-- [Can used cooking oil or plants become jet fuel?](https://fuelingcuriosity.com/cooking-oil-jet-fuel.html)
-- [What happens during a refinery turnaround?](https://fuelingcuriosity.com/refinery-turnaround.html)
-- [Why is winter gasoline different from summer gasoline?](https://fuelingcuriosity.com/summer-winter-gasoline.html)
+- [All 24 questions](https://fuelingcuriosity.com/learn.html)
+- [How does fractional distillation separate crude oil?](https://fuelingcuriosity.com/distillation.html): Follow vapor up a refinery tower and liquid back down. See how repeated contact separates crude oil into fractions with different boiling ranges.
+- [Can a refinery make more gasoline from heavy oil?](https://fuelingcuriosity.com/cracking.html): See how a refinery breaks heavy oil molecules into smaller ones that can go into gasoline. Follow the atoms as the products change.
+- [Why does diesel fuel have so little sulfur?](https://fuelingcuriosity.com/fuel-blending.html): Why is sulfur in US highway diesel limited to 15 ppm? Follow sulfur through the refinery and compare a school bus fleet under two fuel standards.
+- [Why can two instruments disagree about the same oil?](https://fuelingcuriosity.com/process-control.html): Why does a shower get hotter after you turn it down? Compare feedback delays, overshoot and oscillation, then see how refinery control loops interact.
+- [How is gasoline made?](https://fuelingcuriosity.com/how-gasoline-is-made.html): Trace crude oil through separation, conversion and blending. Compare gasoline ingredients and see why summer and winter blends differ.
+- [Can jet fuel freeze in flight?](https://fuelingcuriosity.com/jet-fuel.html): As jet fuel cools, wax crystals can form and restrict flow. Watch a filter change and learn why refineries test fuel before it flies.
+- [Why are refinery towers so tall?](https://fuelingcuriosity.com/refinery-towers.html): Each tray gives vapor and liquid another chance to exchange molecules. See why closely boiling compounds often take more trays to separate.
+- [Why do refineries burn gas instead of using it?](https://fuelingcuriosity.com/refinery-flares.html): Why does a refinery flare burn gas? Follow vapor from a vessel to a flare and see how a restricted outlet can cause pressure to rise.
+- [How much does a gallon of gasoline weigh?](https://fuelingcuriosity.com/oil-products.html): A US gallon of gasoline weighs about 6.2 pounds. Compare equal volumes of gasoline and water to see how density changes the weight.
+- [Why does oil float on water?](https://fuelingcuriosity.com/water-treatment.html): Oil floats because it is less dense than water. Compare droplet sizes to see why tiny drops can take longer to rise in a refinery separator.
+- [What do 87, 89 and 93 on the gas pump mean?](https://fuelingcuriosity.com/octane.html): 87, 89 and 93 are US gasoline octane ratings. See how knock starts and whether a car that takes regular benefits from premium fuel.
+- [How do gasoline and diesel share a pipeline without mixing?](https://fuelingcuriosity.com/pipelines.html): Gasoline and diesel travel in batches through a shared pipeline. See where they mix and how terminals separate the mixed fuel called transmix.
+- [Why do some oil tanks have floating roofs?](https://fuelingcuriosity.com/control-room.html): A floating roof moves with the oil level to reduce vapor space and evaporation. Change the tank level to see how the roof and edge seal work.
+- [Do all gas stations get their gas from the same refinery?](https://fuelingcuriosity.com/how-fuel-travels.html): Different brands can sell gasoline from the same refinery. Follow fuel through shared pipelines, terminal tanks and the loading rack.
+- [How much gasoline comes from a barrel of oil?](https://fuelingcuriosity.com/barrel-of-oil.html): A 42-gallon barrel of crude yields about 20 gallons of gasoline on average in the US. See why all the products together can exceed 42 gallons.
+- [Why can gas prices rise when crude oil gets cheaper?](https://fuelingcuriosity.com/gas-prices.html): A refinery outage can leave more crude in storage and less gasoline for sale. Change supply and demand to see why their prices can move apart.
+- [What does an oil refinery do?](https://fuelingcuriosity.com/how-refineries-work.html): An oil refinery separates crude, changes molecules and blends finished products. Follow four routes through the plant to see where the oil goes.
+- [Why does the US import oil if it also exports oil?](https://fuelingcuriosity.com/crude-trade.html): US refineries can process heavy crude while US wells produce plenty of light oil. Compare yields to see why importing and exporting can both make sense.
+- [Why do refineries look like glowing cities at night?](https://fuelingcuriosity.com/refineries-at-night.html): Slide from daylight to night to see how electric lights trace refinery towers, illuminate cooling tower clouds and reflect across the water.
+- [What happens if you put diesel in a gas car or gas in a diesel truck?](https://fuelingcuriosity.com/wrong-fuel.html): The engines start combustion in different ways. Diesel can make a gasoline engine misfire. Gasoline in a diesel truck can damage the high-pressure fuel pump even before the engine runs properly.
+- [Why are so many refineries near rivers and oceans?](https://fuelingcuriosity.com/refinery-locations.html): Compare a tanker and a river barge, unload their cargo to see draft change, and find out when waiting for a refinery dock costs money.
+- [Can used cooking oil or plants become jet fuel?](https://fuelingcuriosity.com/cooking-oil-jet-fuel.html): Yes. A refinery can use hydrogen and catalysts to change fats and plant oils into hydrocarbons suitable for a jet fuel blend. Filtering fryer oil alone leaves the wrong molecules for an airplane.
+- [What happens during a refinery turnaround?](https://fuelingcuriosity.com/refinery-turnaround.html): A turnaround is a planned break for a processing unit. Crews can open equipment, inspect the inside and repair parts they cannot reach while hot oil is flowing. Other parts of the refinery may keep running.
+- [Why is winter gasoline different from summer gasoline?](https://fuelingcuriosity.com/summer-winter-gasoline.html): Cold engines need gasoline that forms vapor readily enough to start. Hot weather makes evaporation easier, so summer blends generally have lower vapor pressure to limit fuel vapor escaping into the air.
 
 ## Schools and industry
 
 - [Sponsorship sheet](https://fuelingcuriosity.com/classroom-sponsorship.pdf)
 
 - [Classroom sets and bulk orders](https://fuelingcuriosity.com/schools.html): Classroom visits, sponsored donations, employee family days, museum shops and wholesale orders.
-- [Author biography](https://fuelingcuriosity.com/#author): About Taylor Bloomquist.
+- [Author biography](https://fuelingcuriosity.com/author.html): Taylor Bloomquist’s background, sources and correction policy.
 
 ## Optional
 
