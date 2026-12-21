@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fuelingcuriosity.com/</loc></url>
   <url><loc>https://fuelingcuriosity.com/game.html</loc></url>
   <url><loc>https://fuelingcuriosity.com/schools.html</loc></url>
@@ -8,21 +8,21 @@
   <url><loc>https://fuelingcuriosity.com/educator-guide.pdf</loc></url>
   <url><loc>https://fuelingcuriosity.com/privacy.html</loc></url>
   <url><loc>https://fuelingcuriosity.com/learn.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/distillation.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/cracking.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/fuel-blending.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/process-control.html</loc></url>
+  <url><loc>https://fuelingcuriosity.com/distillation.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/distillation.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/cracking.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/cracking.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/fuel-blending.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/fuel-blending.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/process-control.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/process-control.png</image:loc></image:image></url>
   <url><loc>https://fuelingcuriosity.com/educators.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/how-gasoline-is-made.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/jet-fuel.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/refinery-towers.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/refinery-flares.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/oil-products.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/water-treatment.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/octane.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/pipelines.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/control-room.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/how-fuel-travels.html</loc></url>
+  <url><loc>https://fuelingcuriosity.com/how-gasoline-is-made.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/how-gasoline-is-made.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/jet-fuel.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/jet-fuel.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/refinery-towers.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/refinery-towers.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/refinery-flares.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/refinery-flares.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/oil-products.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/oil-products.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/water-treatment.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/water-treatment.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/octane.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/octane.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/pipelines.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/pipelines.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/control-room.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/control-room.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/how-fuel-travels.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/how-fuel-travels.png</image:loc></image:image></url>
   <url><loc>https://fuelingcuriosity.com/glossary.html</loc></url>
   <url><loc>https://fuelingcuriosity.com/careers.html</loc></url>
   <url><loc>https://fuelingcuriosity.com/coloring.html</loc></url>
@@ -30,16 +30,16 @@
   <url><loc>https://fuelingcuriosity.com/teacher-guide.html</loc></url>
   <url><loc>https://fuelingcuriosity.com/activities.html</loc></url>
   <url><loc>https://fuelingcuriosity.com/outreach.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/barrel-of-oil.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/gas-prices.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/how-refineries-work.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/crude-trade.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/refineries-at-night.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/wrong-fuel.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/refinery-locations.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/cooking-oil-jet-fuel.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/refinery-turnaround.html</loc></url>
-  <url><loc>https://fuelingcuriosity.com/summer-winter-gasoline.html</loc></url>
+  <url><loc>https://fuelingcuriosity.com/barrel-of-oil.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/barrel-of-oil.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/gas-prices.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/gas-prices.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/how-refineries-work.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/how-refineries-work.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/crude-trade.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/crude-trade.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/refineries-at-night.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/refineries-at-night.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/wrong-fuel.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/wrong-fuel.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/refinery-locations.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/refinery-locations.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/cooking-oil-jet-fuel.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/cooking-oil-jet-fuel.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/refinery-turnaround.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/refinery-turnaround.png</image:loc></image:image></url>
+  <url><loc>https://fuelingcuriosity.com/summer-winter-gasoline.html</loc><image:image><image:loc>https://fuelingcuriosity.com/media/lessons/summer-winter-gasoline.png</image:loc></image:image></url>
   <url><loc>https://fuelingcuriosity.com/classroom-sponsorship.pdf</loc></url>
   <url><loc>https://fuelingcuriosity.com/report-bug.html</loc></url>
   <url><loc>https://fuelingcuriosity.com/author.html</loc></url>
