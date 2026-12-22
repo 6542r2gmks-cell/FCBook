@@ -599,43 +599,98 @@ if(typeof document!=='undefined'&&document.querySelector('#checks60')){
  unitRenders592.push(paint);
  paint();
  const plant=document.querySelector('#plant60');
- if(plant && plant.querySelector('#towerFeed')){
-  let mode=0, restore=false;
-  function drawFeed(){
-   const rate=mode===1?125:100, inlet=mode===2?160:200, target=400;
-   const power=restore?rate*(target-inlet)/200:100;
-   const out=inlet+200*power/rate, color=out===target?teal:orange;
-   const temp=f=>reading592((f-32)/1.8);
-   const width=rate===125?9:6;
-   plant.querySelectorAll('[data-feed]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.feed===mode)));
-   plant.querySelectorAll('[data-heat]').forEach(b=>{
-    b.setAttribute('aria-pressed',String(+b.dataset.heat===Number(restore)));
-    b.disabled=!mode && b.dataset.heat==='1';
-   });
-   let drawing=B(0,0,360,242,'#e3eff4',14)
-    +B(241,24,62,191,ink,25)+B(247,30,50,179,'#f5fafb',20)
-    +P('M272 26V12H343M272 212V229H343',ink,4)
-    +P('M335 6L344 12L335 18M335 223L344 229L335 235',ink,3)
-    +P('M303 100H345M337 94L345 100L337 106',ink,4)
-    +T(270,158,'Tower',ink,'middle',14)
-    +B(14,89,94,81,ink,12)+B(21,96,80,67,'#fff2d7',8)
-    +P('M5 134H31V109H89V124H45V144H108',orange,width)
-    +P('M108 144H241',color,width)+P('M226 135L238 144L226 153',color,4)
-    +T(61,32,'Oil in')+T(61,54,rate+' t/h',mode===1?orange:ink,'middle',17)
-    +T(61,76,temp(inlet),mode===2?orange:ink,'middle',17)
-    +T(177,56,'To tower')+T(177,84,temp(out),color,'middle',23)
-    +T(177,107,'Aim '+temp(target))+P('M176 115V144',ink,2)+C(176,144,5,ink)
-    +T(61,193,'Heater')+T(61,222,power+'% heat',orange,'middle',16)
-    +T(179,193,'Total out')+T(179,222,rate+' t/h',teal,'middle',17);
-   for(let j=0;j<5;j++){
-    const y=[52,81,110,173,194][j];
-    drawing+=B(248,y,48,5,j<2?'#69bfce':'#e7aa4d',2)+C(260,y-6,3,blue)+C(277,y-10,2,teal);
-   }
-   plant.querySelector('#towerFeed').innerHTML=wrap57(drawing,242,'feed');
-   plant.querySelector('#towerResult').textContent=rate+' t/h enters at '+temp(inlet)+'. '+(mode===0?'The heater brings it to '+temp(target)+'. Choose More oil or Colder oil.':restore?'Back at '+temp(out)+'. '+(power-100)+'% more heat is needed '+(mode===1?'to warm the extra oil.':'because each ton starts colder.'):'At the original heat rate, oil reaches the tower at '+temp(out)+'. '+(mode===1?'Each ton gets less heat.':'The flow hasn’t changed. The oil started colder.'))+' Total out at steady state is '+rate+' t/h.';
+ if(plant && plant.querySelector('#towerTime')){
+  function towerResponse(fast=false){
+ const rows=[];
+ let temp=400,level=50,pressure=100,heat=100,gas=40,liquid=60,H=100,G=40,L=60;
+ for(let t=0;t<=240;t++){
+  const feed=t<10?100:120;
+  const vapor=feed*(0.4+0.003*(temp-400)-0.004*(pressure-100));
+  rows.push({t,temp,level,pressure,heat,gas,liquid,feed,vapor});
+  const e=400-rows[Math.max(0,t-6)].temp;
+  H+=e*(fast ? .055 : .023);
+  G+=.075*(pressure-100);
+  L+=.045*(level-50);
+  temp+=(200+200*heat/feed-temp)/10;
+  // One second at 42 t/h adds one point of level. Vapor storage uses 12 t/h per psi.
+  level+=(feed-vapor-liquid)/42;
+  pressure+=(vapor-gas)/12;
+  heat+=(H+.22*e-heat)/7;
+  gas+=(G+1.8*(pressure-100)-gas)/5;
+  liquid+=(L+1.9*(level-50)-liquid)/5;
+ }
+ return rows;
+}
+  const find=s=>plant.querySelector(s), traces=[towerResponse(),towerResponse(true)];
+  const steps=[0,15,30,40,60,90,125,180,240];
+  let time=0,tune=0,timer=null;
+  const fmt=f=>reading592((f-32)/1.8);
+  function caption(){
+   if(time<10)return 'Start with 100 tons per hour. 40 leave as vapor and 60 as liquid. All three readings are steady.';
+   if(time<17)return 'More feed arrives. Both outlets need time to catch up. The heater still sees the old temperature.';
+   if(time<31)return 'The cooler feed makes less vapor per ton. Watch the top valve start to ease back. Liquid collects below, so the bottom valve opens wider.';
+   if(time<46)return 'The rising level opens the bottom valve. The heater is catching up too. Watch the level turn before the outlet flow does.';
+   if(time<76)return tune?'Heat overshoots. Extra vapor pushes pressure up. The top valve opens wider while the bottom valve starts backing off.':'More heat makes more vapor. The top valve opens farther. Less oil stays liquid, but the bottom outlet is still draining fast.';
+   if(time<107)return tune?'The heater has backed off. Pressure falls and the top valve cuts back again. The feed is still steady.':'The temperature is close to target. The liquid level is still falling, so the bottom valve keeps easing back.';
+   if(time<160)return tune?'The latest heat correction reaches the tower. Pressure swings again even though the feed hasn’t changed.':'The level dipped below target. The bottom valve let a little less liquid out so the tower could refill.';
+   return tune?'The swings shrink, but the valves are still chasing the heater. Switch to gentler changes at this same second.':'The tower is settling near 48 tons per hour of vapor and 72 of liquid. Together they balance the new 120 coming in.';
   }
-  plant.querySelectorAll('[data-feed]').forEach(b=>b.onclick=()=>{mode=+b.dataset.feed;restore=false;drawFeed()});
-  plant.querySelectorAll('[data-heat]').forEach(b=>b.onclick=()=>{restore=!!+b.dataset.heat;drawFeed()});
+  function drawFeed(){
+   const series=traces[tune],v=series[time],hot='#a44414',sky='#16649b',sea='#006c5c';
+   const white='#fff',x=i=>112+i*236/240;
+   const valve=(cx,cy,flow,base,c)=>'<g transform="translate('+cx+' '+cy+')">'+
+    '<path d="M-9 -7L9 7V-7L-9 7Z" fill="'+white+'" stroke="'+c+'" stroke-width="2"/>'+
+    P('M0 0V-'+(15+Math.round((flow-base)*.35)),c,2)+B(-7,-18-Math.round((flow-base)*.35),14,5,c,2)+'</g>';
+   const net=v.feed-v.gas-v.liquid;
+   const balance=Math.abs(net)<.05?'Balanced':net>0?'Building up':'Draining';
+   let levelHeight=60*v.level/100;
+   let svg=B(0,0,360,194,'#eaf3f6',12)
+    +P('M178 30V11H212V49H343',sky,v.gas/9)+P('M334 42L343 49L334 56',sky,3)
+    +P('M178 167V178H343',sea,v.liquid/14)+P('M334 171L343 178L334 185',sea,3)
+    +valve(239,49,v.gas,40,sky)+valve(239,178,v.liquid,60,sea)
+    +B(144,20,68,151,ink,25)+B(149,25,58,141,white,20)
+    +B(151,28,54,58,'#cde8f5',17)+B(150,142-levelHeight,56,levelHeight+8,'#68cfbb',6)
+    +B(156,140,44,23,'#68cfbb',10)+P('M150 112H206',sea,1)
+    +T(178,51,'Vapor',sky)+T(178,143,'Liquid',sea)
+    +T(299,21,'Vapor out',sky)+T(298,39,v.gas.toFixed(1)+' t/h',sky,'middle',15)
+    +T(299,148,'Liquid out',sea)+T(298,167,v.liquid.toFixed(1)+' t/h',sea,'middle',15)
+    +T(65,21,'Oil in')+T(65,42,v.feed+' t/h',ink,'middle',17)
+    +B(17,57,91,62,ink,10)+B(22,62,81,52,'#fff0da',7)
+    +P('M4 74H89V88H37V102H145',hot,v.feed/20)+P('M132 95L141 102L132 109',hot,3)
+    +T(67,141,'Heater power',hot)+T(67,163,Math.round(v.heat)+'%',hot,'middle',18)
+    +B(19,172,96,6,'#d2dfe4')+B(19,172,96*v.heat/140,6,'#e88336')
+    +T(283,83,'Whole tower',ink)+T(283,102,balance,ink)+T(283,121,Math.abs(net).toFixed(1)+' t/h',ink,'middle',15);
+   const rows=[['temp','Feed temp',400,.68,hot,fmt(v.temp)],['pressure','Pressure',100,3.8,sky,v.pressure.toFixed(1)+' psi'],['level','Level',50,2.5,sea,v.level.toFixed(1)+'%']];
+   rows.forEach(([key,label,goal,scale,col,value],j)=>{
+    const y=225+j*51,Y=i=>y-(series[i][key]-goal)*scale;
+    svg+=T(6,y-3,label,ink,'start',13)+T(6,y+15,value,col,'start',15)
+     +B(108,y-23,246,46,'#eff4f7',5)+'<path d="M112 '+y+'h236" stroke="#7b919e" stroke-dasharray="4 3"/>'
+     +P(series.map((_,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+Y(i).toFixed(1)).join(''),col,2.4)
+     +P('M'+x(time)+' '+(y-22)+'v44',ink,1.4)+C(x(time),Y(time),4,col);
+   });
+   svg+=T(112,366,'0 s')+T(230,366,'120 s')+T(348,366,'240 s',ink,'end');
+   find('#towerFeed').innerHTML=wrap57(svg,371,'feed');
+   find('#towerTime').value=time;
+   find('#towerClock').textContent=time+' s';
+   find('#towerResult').textContent=caption();
+   find('#towerPlay').textContent=timer!==null?'Pause':time===240?'Replay':'Play';
+   find('#towerNext').textContent=time===240?'Start over':'Next change';
+   find('#towerTime').setAttribute('aria-valuetext',time+' seconds, '+v.feed+' tons per hour in, heater '+Math.round(v.heat)+' percent, '+rows.map(row=>row[1]+' '+row[5]).join(', ')+', vapor '+v.gas.toFixed(1)+' and liquid '+v.liquid.toFixed(1)+' tons per hour out, '+balance+' '+Math.abs(net).toFixed(1)+' tons per hour');
+   plant.querySelectorAll('[data-tune]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tune===tune)));
+  }
+  function stopFeed(){clearInterval(timer);timer=null}
+  function seekFeed(t){stopFeed();time=t;drawFeed()}
+  plant.querySelectorAll('[data-tune]').forEach(b=>b.onclick=()=>{tune=+b.dataset.tune;seekFeed(time)});
+  find('#towerStart').onclick=()=>seekFeed(0);
+  find('#towerNext').onclick=()=>seekFeed(steps.find(t=>t>time)??0);
+  find('#towerTime').oninput=e=>seekFeed(+e.target.value);
+  find('#towerPlay').onclick=()=>{
+   if(timer!==null)return seekFeed(time);
+   if(time===240)time=0;
+   timer=setInterval(()=>{time++;if(time===240)stopFeed();drawFeed()},100);
+   drawFeed();
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)seekFeed(time)});
   unitRenders592.push(drawFeed);
   drawFeed();
  }
