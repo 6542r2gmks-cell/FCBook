@@ -3,6 +3,7 @@
 'use strict';
 const id='G-9HQSSELPK5', key='fcstats';
 const live=location.protocol==='https:'&&['www.fuelingcuriosity.com','fuelingcuriosity.com'].includes(location.hostname);
+const question=document.currentScript?.hasAttribute('data-question')===true;
 const game=document.body.classList.contains('run');
 let classroom=new URLSearchParams(location.search).get('educator')==='1';
 function isSchool(){
@@ -20,8 +21,25 @@ const amazon=new Set(['amazon_hero','amazon_sample','amazon_author']);
 let ads=false,sent=false;
 const marketing=homepage||(!game&&location.pathname.endsWith('/schools.html'));
 const sessionKey='fc.measure.525';
+const questionKey='fc.questions.701';
+function questionChoice(value){
+ try{
+  if(value)sessionStorage.setItem(questionKey,JSON.stringify({value,until:Date.now()+1800000}));
+  else sessionStorage.removeItem(questionKey);
+ }catch{}
+}
+function beacon(){
+ if(document.querySelector('script[data-cf-beacon],script[src*="static.cloudflareinsights.com/beacon"]'))return;
+ const tag=document.createElement('script');
+ tag.src='https://static.cloudflareinsights.com/beacon.min.js';
+ tag.referrerPolicy='no-referrer';
+ tag.dataset.cfBeacon=JSON.stringify({token:'2d3b93d2de72410d838d7f106685c4e6',spa:false});
+ document.head.append(tag);
+}
+let measuringQuestion=false;
 function remember(value){
  try{
+  if(!value||value==='limited'||value==='off')questionChoice(null);
   if(!value)sessionStorage.removeItem(sessionKey);
   else sessionStorage.setItem(sessionKey,JSON.stringify({value,until:Date.now()+1800000}));
  }catch{}
@@ -60,7 +78,9 @@ function purge(){
 }
 
 function stop(leaving=false){
- clearTimeout(expiryTimer);const wasAds=ads;
+ clearTimeout(expiryTimer);
+ if(question&&measuringQuestion&&!leaving){questionChoice(null);location.reload();return}
+ const wasAds=ads;
  if(frame){
   frame.contentWindow['ga-disable-'+id]=true;
   if(wasAds)window['ga-disable-'+adsId]=true;
@@ -78,6 +98,12 @@ function enable(withAds=false){
    let remaining=1800000;
    try{const pref=JSON.parse(sessionStorage.getItem(sessionKey));if(pref)remaining=Math.max(0,pref.until-Date.now())}catch{}
    expiryTimer=setTimeout(()=>{adult=false;stop()},remaining);
+ }
+ if(question){
+   measuringQuestion=true;
+   settings.textContent='Analytics on · Turn off';
+   beacon();
+   return;
  }
  ads=withAds&&homepage;
  const path=game?'/game.html':location.pathname.endsWith('schools.html')?'/schools.html':'/';
@@ -109,13 +135,7 @@ function enable(withAds=false){
  g('config',id,{...common,cookie_prefix:key});
  if(ads)g('config',adsId,common);
  g('event','page_view',{...params,send_to:id});
- // The public book page only, after adult permission. Never inject on game or classroom pages.
- if(homepage&&!doc.querySelector('script[data-cf-beacon],script[src*="static.cloudflareinsights.com/beacon"]')){
-   const beacon=doc.createElement('script');beacon.type='module';
-   beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
-   beacon.dataset.cfBeacon=JSON.stringify({token:'2d3b93d2de72410d838d7f106685c4e6'});
-   doc.head.append(beacon);
- }
+ if(homepage)beacon();
  if(game)g('event','adult_playtest_start',{send_to:id});
  const tag=doc.createElement('script');tag.async=true;tag.onerror=()=>{if(frame?.contentWindow===win)settings.textContent='Analytics unavailable · Turn off'};tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+(ads?adsId:id);doc.head.append(tag);
  settings.textContent=ads?'Analytics and Ads on · Turn off':'Analytics on · Turn off';
@@ -147,18 +167,20 @@ function disable(){
 }
 function choices(root,news=false){
  const inline=root===banner;
- const title=news?'Email updates':game?'Share adult play statistics?':'Cookie choices';
- const copy=news?'Choose your age group to continue.':game?'Playing yourself? Allow Google Analytics session cookies for this game, including units, routes and retries. Turn off in Pause before sharing.':'Allow Google Analytics cookies to count visits, book clicks and downloads?'+(homepage?' Cloudflare Web Analytics also measures page performance.':'')+'';
+ const title=question?'Question page statistics':news?'Email updates':game?'Share adult play statistics?':'Cookie choices';
+ const copy=question?'Allow Cloudflare to count question page visits and measure load times in this tab for 30 minutes?':news?'Choose your age group to continue.':game?'Playing yourself? Allow Google Analytics session cookies for this game, including units, routes and retries. Turn off in Pause before sharing.':'Allow Google Analytics cookies to count visits, book clicks and downloads? Cloudflare measures performance on the homepage and question pages.';
  root.innerHTML='<h3>'+title+'</h3><p>'+copy+' '+detail+'</p>'+
  (homepage&&!news?'<label class="adOpt"><input type="checkbox"> Also allow Google Ads cookies for Amazon clicks. No personalized ads.</label>':'')+
  '<div class="fcActions"><button type="button" class="fcNo">'+(news?'Cancel':'Decline')+'</button><button type="button" class="fcYes">'+(news?'Continue':'Accept')+'</button></div>';
- root.querySelector('.fcNo').onclick=()=>{if(!news)disable();if(!inline)close()};
+ root.querySelector('.fcNo').onclick=()=>{if(!news){if(question)questionChoice(null);else disable()}if(!inline)close()};
  const yes=root.querySelector('.fcYes');
  yes.onclick=()=>{
    const paid=!!root.querySelector('.adOpt input:checked');
    const finish=()=>{
      if(news)return signup();
      if(blocked()||!live)return;
+     if(question||marketing)questionChoice('yes');
+     if(question)expiryTimer=setTimeout(()=>stop(),1800000);
      if(marketing)remember(paid?'both':previous()==='both'&&!homepage?'both':'stats');
      if(inline)banner.remove();else close();
      enable(paid);
@@ -182,14 +204,24 @@ function show(kind){
  if(isSchool())return message('Educator mode keeps analytics off.');
  if(kind==='news')return adult?signup():choices(panel,true);
  if(blocked()||!live)return message('Analytics is off in this browser or preview.');
+ if(measuringQuestion){stop();return}
  if(frame){disable();return message('Optional measurement is off.')}
  choices(panel);
 }
 settings.hidden=false;settings.onclick=()=>show('stats');
 function init(){
- if(!live||blocked()){if(isSchool()){remember(null);purge()}return}
+ if(!live||blocked()){if(measuringQuestion)stop();if(isSchool()){remember(null);purge()}return}
  const pref=previous();
- if(pref==='limited'){limited=true;return}
+ if(pref==='limited'){limited=true;if(measuringQuestion)stop();return}
+ if(question){
+   let pref;
+   try{pref=JSON.parse(sessionStorage.getItem(questionKey))}catch{}
+   if(pref?.value==='yes'&&pref.until>Date.now()){
+     adult=true;enable();
+     expiryTimer=setTimeout(()=>stop(),pref.until-Date.now());
+   }else if(measuringQuestion)stop();
+   return;
+ }
  if(game){
    if(new URLSearchParams(location.search).get('playtest')==='1'&&pref!=='off')show('stats');
    return;
@@ -221,7 +253,7 @@ window.fcClassChange=on=>{
  settings.hidden=game&&on;
 };
 window.addEventListener('storage',e=>{if(e.key==='rr50.class'&&e.newValue==='1')window.fcClassChange(true)});
-if(game)settings.hidden=isSchool();
+if(game||question)settings.hidden=isSchool();
 else if(marketing){
  const news=document.createElement('button');news.textContent='Email updates';news.className='settings';news.onclick=()=>show('news');settings.after(news);
 }
