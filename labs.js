@@ -80,9 +80,10 @@ function figure(id,n,count=6){
   val=n+' US gal';s=repeat(2,i=>{let x=91+i*178,f=i?6.2:8.34;return T(x,20,i?'Gasoline':'Water')+tank(x-47,35,94,100,n/20,i?orange:blue)+B(x-63,138,126,44,ink,9)+T(x,166,(f*n).toFixed(2)+' lb','white','middle',17)+T(x,202,f+' lb/gal')});
   note='The water weighs about '+(2.14*n).toFixed(2)+' lb more. Both tanks contain the same volume. The difference comes from density.';break}
  case 'gas-prices':{
-  val='$'+n+' / bbl';const g=n/42;
-  s=T(14,19,'Crude cost per gallon of input',ink,'start')+repeat(2,i=>{let y=45+i*75,q=i?n:84;return T(14,y+12,'$'+q+' per barrel',ink,'start')+B(14,y+22,q*2,22,i?blue:teal)+T(26+q*2,y+39,'$'+(q/42).toFixed(2),ink,'start')});
-  note='Change from $84 per barrel · '+(n>=84?'+':'−')+Math.abs((n-84)/42*100).toFixed(1)+' cents per input gallon. This is only the crude cost.';break}
+  val='$'+n+' / bbl';h=174;
+  s=T(14,19,'Cost per gallon of crude',ink,'start')+repeat(2,i=>{let y=45+i*75,q=i?n:84;return T(14,y+12,'$'+q+' per barrel',ink,'start')+B(14,y+22,q*2,22,i?blue:teal)+T(26+q*2,y+39,'$'+(q/42).toFixed(2),ink,'start')});
+  note=n===84?'At $84 a barrel, a gallon of crude costs $2.':
+    'At $'+n+' a barrel, each gallon of crude costs '+Math.abs((n-84)/42*100).toFixed(1)+'¢ '+(n>84?'more':'less')+' than at $84 a barrel.';break}
  case 'how-refineries-work':{
   const routes=['Gasoline','Jet fuel','Diesel','Asphalt'];val=routes[n];h=258;
   s=B(29,20,60,213,pale,24)+repeat(9,i=>B(35,43+i*20,48,4,'white'))+T(59,13,'Tower')+
@@ -92,7 +93,7 @@ function figure(id,n,count=6){
   const [a,b]=[[-51,42],[-45,43],[-49,36],[-47,38]][n];val='Sample '+'ABCD'[n];
   s=repeat(2,i=>{let y=23+i*103,v=i?b:a,min=i?30:-55,lim=i?38:-47,x=25+310*(v-min)/16;
    return T(25,y,i?'Flash point':'Freezing point',ink,'start')+T(335,y,v+' °C',blue,'end')+B(25,y+23,310,13,pale)+B(i?180:25,y+23,155,13,teal)+P('M180 '+(y+13)+'v33',ink)+C(x,y+29,8,orange)+T(25,y+64,min+'°')+T(180,y+64,lim+'° '+(i?'minimum':'maximum'))+T(335,y+64,(min+16)+'°')});
-  note='Jet A-1 · '+(a>-47?'Freezing point exceeds the maximum.':b<38?'Flash point is below the minimum.':'Both values meet the listed limits.')+' Teal marks the permitted side of each limit. These two tests alone cannot qualify a batch.';break}
+  note='Jet A-1 · '+(a>-47?'Freezing point exceeds the maximum.':b<38?'Flash point is below the minimum.':'Both values meet the listed limits.')+' Teal marks the permitted side of each limit. The lab also checks sulfur and smoke point.';break}
  case 'octane':{
   val=n+' RON';let m=(n+84)/2;
   s=T(180,22,'Two standardized engine tests')+B(18,43,141,54,blue)+B(201,43,141,54,teal)+T(88,76,'RON  '+n,'white')+T(271,76,'MON  84','white')+P('M88 97V120H271V97M180 120V144')+B(108,144,144,54,ink)+T(180,177,m+' AKI','white','middle',21);
@@ -108,7 +109,7 @@ function figure(id,n,count=6){
    B(234,91,96,25,'#fff3e2')+T(282,108,'Flare',orange)+
    T(282,203,b+' kg/h',orange)+T(102,203,'To fuel system',blue)+
    T(180,239,'Separate pilot fuel excluded',ink);
-  note=n+' in = '+a+' recovered + '+b+' to flare (kg/h). '+(b?'Recovery is at capacity.':'No process gas reaches the flare in this example. A pilot can still be lit.');break}
+  note=n+' in = '+a+' recovered + '+b+' to flare (kg/h). '+(b?'Recovery is at capacity.':'All the incoming gas goes to recovery. The pilot stays lit.');break}
 
  }
  return {svg:'<svg aria-hidden="true" viewBox="0 0 360 '+h+'">'+s+'</svg>',note,val};
@@ -199,7 +200,7 @@ function seasons57(temp){
  repeat(n,j=>C(36+(j%7)*15+Math.floor(j/7)%2*4,58+Math.floor(j/7)*16+(j*7%5),3.3,gold))+B(28,123,108,37,'#de9030',10)+T(82,146,'Liquid',navy)+T(82,193,i?'Less vapor':'More vapor',ink)+
  repeat(4,j=>P('M'+(40+j*28)+' 125v-8','#fff1c8',2)))});
  s+=T(180,257,'Gold dots represent fuel vapor',ink);
- return [s,269,(temp<=5?'Cold start · A winter blend puts more fuel into the air above the liquid, helping the engine start.':temp>=25?'Hot day · Both mixtures evaporate more readily. The summer recipe limits the vapor the fuel system must contain.':'Mild day · At the same temperature the more volatile blend still puts more molecules into the vapor space.')+' The dots show a trend, not a measured concentration.'];
+ return [s,269,(temp<=5?'Cold start · A winter blend puts more fuel into the air above the liquid, helping the engine start.':temp>=25?'Hot day · Both mixtures evaporate more readily. The summer recipe limits the vapor the fuel system must contain.':'Mild day · At the same temperature the more volatile blend still puts more molecules into the vapor space.')];
 }
 function octane57(frame){
  const titles=['Spark','Flame travels','End gas compressed','Second ignition','Pressure waves'];
@@ -232,10 +233,10 @@ function jet57(stage){
  T(235,33,'Filter',ink)+T(85,222,'Fuel in',blue)+T(283,222,stage<2?'Clear path':'Restricted path',stage<2?sea:rust)+
  B(15,236,330,36,navy,9)+T(180,259,['Clear liquid','First wax crystals','Wax collects on the screen','Few paths remain open'][stage],'white', 'middle',14);
  return [s,281,[
- 'The fuel is liquid and flows through the openings. Real aircraft systems are designed to avoid wax reaching the filter.',
+ 'The fuel is liquid and flows through the openings.',
  'As the fuel gets cold enough, some hydrocarbons form solid wax crystals. Most of the fuel can still be liquid.',
  'As cold fuel keeps arriving, a screen can catch crystals. There is less room to pass through, so resistance rises.',
- 'A deposit can restrict delivery even with plenty of liquid in the tank. The remaining arrows show open paths, not a percentage of engine flow.'
+ 'A deposit can restrict delivery even with plenty of liquid in the tank. Follow the arrows to see where liquid can still get through.'
  ][stage]];
 }
 const art57='<defs><linearGradient id="metal"><stop stop-color="#547687"/><stop offset=".3" stop-color="#edf6f7"/><stop offset=".63" stop-color="#a7bfcb"/><stop offset="1" stop-color="#547687"/></linearGradient></defs>';
@@ -406,7 +407,7 @@ if(typeof document!=='undefined'){
 
 if(typeof document!=='undefined'&&document.querySelector('#vary')){
  const el=document.querySelector('#vary'),trays=document.querySelector('#trays');
- const graphic=document.querySelector('#graphic'),finding=document.querySelector('#finding'),save=document.querySelector('.keep57'),saved=document.querySelector('.saved57');
+ const graphic=document.querySelector('#graphic'),finding=document.querySelector('#finding');
  function draw(){
   let count=trays?+trays.value:6;
   if(trays)document.querySelector('#trayCount').textContent=count;
@@ -416,13 +417,6 @@ if(typeof document!=='undefined'&&document.querySelector('#vary')){
   el.setAttribute('aria-valuetext',val);finding.textContent=note;
  }
  if(trays)trays.oninput=draw;el.oninput=draw;draw();
- if(save)save.onclick=()=>{
-  if(!saved.hidden){saved.hidden=true;saved.replaceChildren();save.textContent='Keep this reading for comparison';return}
-  const title=document.createElement('b');
-  title.textContent='Saved · '+(trays?trays.value+' trays · ':'')+el.getAttribute('aria-valuetext');
-  const text=document.createElement('div');text.textContent=finding.textContent;
-  saved.replaceChildren(title,text);saved.hidden=false;save.textContent='Clear saved reading';
- };
 }
 
 // The mixer state is sampled before each integral correction. The pipe delays
@@ -489,7 +483,7 @@ function fleet59(n){
  T(12,139,'Former limit · 500 ppm',ink,'start')+T(346,139,lb(old),rust,'end',16)+B(12,149,334,18,rust,4)+
  T(12,196,'Current limit · 15 ppm',ink,'start')+T(346,196,lb(now),sea,'end',16)+B(12,205,334,18,pale,4)+B(12,205,10.02,18,teal,2)+
  B(10,241,338,43,navy,10)+T(179,268,'97% less sulfur for the same trips','white','middle',16);
- return [s,290,'Over a school year, '+(n===1?'one bus would':'these buses would')+' take in '+lb(old-now)+' less sulfur at the lower limit. The bars compare sulfur in the fuel. Tailpipe emissions also depend on the engine and exhaust treatment.'];
+ return [s,290,'Over a school year, '+(n===1?'one bus would':'these buses would')+' take in '+lb(old-now)+' less sulfur at the lower limit.'];
 }
 function init59(box){
  const q=s=>box.querySelector(s),loop=!!box.querySelector('#clock59'),clock=q('#clock59'),play=q('.play59');

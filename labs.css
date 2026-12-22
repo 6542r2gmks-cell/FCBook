@@ -19,15 +19,13 @@
 @keyframes flow57{to{stroke-dashoffset:-42}}
 @media(prefers-reduced-motion:reduce){.trace{animation:none}}
 .guide .switch57{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
-.guide .switch57 button,.guide .keep57{font:700 14px/1.2 DM,system-ui;color:#17435a;background:#fff;border:1px solid #a5c3cd;border-radius:10px;min-height:44px;cursor:pointer;padding:8px 11px;flex:1 0 auto}
+.guide .switch57 button,.guide .run58{font:700 14px/1.2 DM,system-ui;color:#17435a;background:#fff;border:1px solid #a5c3cd;border-radius:10px;min-height:44px;cursor:pointer;padding:8px 11px;flex:1 0 auto}
 .guide .switch57 button[aria-pressed=true]{background:#103851;border-color:#103851;color:white;box-shadow:inset 0 -4px #52cfbb}
 .guide .plate :focus-visible{outline:3px solid #cb5516;outline-offset:3px}
 .guide .plate label{font:700 16px/1.25 DM,system-ui;margin:9px 0 0;flex-wrap:wrap}
 .plate output{color:#006459;font-variant-numeric:tabular-nums}
 .guide .plate input[type=range]{display:block;width:100%;margin:0;accent-color:#07776c;cursor:pointer;height:40px}
-.guide .note57,#finding,.saved57{font-size:16px;line-height:1.48;font-variant-numeric:tabular-nums;white-space:pre-line;padding:12px 14px;background:#e1f2ef;color:#103746;border-radius:10px;border:0}
-.guide .keep57{margin:10px 0 0;width:100%}
-.saved57{margin-top:10px;background:#f9ebd9}.saved57 b{display:block;margin-bottom:4px}
+.guide .note57,#finding{font-size:16px;line-height:1.48;font-variant-numeric:tabular-nums;white-space:pre-line;padding:12px 14px;background:#e1f2ef;color:#103746;border-radius:10px;border:0}
 .guide .interpret{padding:8px 0;min-width:0}
 .guide .interpret p{font-size:18px;line-height:1.55;margin:10px 0 16px}
 .guide .interpret strong{line-height:1.4}
@@ -51,13 +49,13 @@
  .guide .switch57 button{font-size:13px;padding:8px}
  .guide .interpret{padding-top:24px}
  .guide .interpret p,.guide article.sub p{font-size:17px}
- .guide .note57,#finding,.saved57{padding:11px;font-size:15px}
+ .guide .note57,#finding{padding:11px;font-size:15px}
  .guide .plate label{font-size:15px}
  .spread57,#experiment{margin-bottom:20px}
 }
 
 .guide .plate input[hidden]{display:none!important}
-.guide .plate .run58{margin:3px 0 13px;background:#103851;color:white}
+.guide .plate .run58{width:100%;margin:3px 0 13px;background:#103851;color:white}
 .guide [data-scene="network58"] .switch57{margin:9px 0}
 .guide .plate[data-scene$="58"] .draw57 svg{max-width:470px}
 .guide .plate[data-scene$="58"] button{padding:9px 6px}
