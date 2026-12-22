@@ -6,7 +6,8 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 
 - Fetch current main and staging, compare both directions and inspect relevant open pull requests. Check for concurrent work before writing and again before merging. Use current repository files as the baseline. Never restore an old ZIP, chat snippet or downloaded live page over newer work.
 - Follow the README branch workflow. Work on a codex/* branch from staging, review the diff, then integrate into staging. Keep unrelated work separate. Never force-push a shared branch. Use a staging-to-main pull request for publication when authorized. Honor approval already given for the same scope.
-- Keep the static site usable on phones without developer tools. Provide a phone-friendly preview when available. Distinguish local checks, staging, a main merge and verified production. Do not describe a merge alone as a verified deployment.
+- Keep the static site usable on phones without developer tools. For each visible change, show Taylor an in-chat preview at phone width or give him a working private URL that opens the changed screen on his phone. For interactive work, provide playable controls. A screenshot, GitHub branch or localhost address alone is insufficient.
+- Use the existing owner-only Fueling Curiosity playtest for multi-page and game releases. Refresh it from the candidate, disable production tracking, label the revision, test the direct links and controls, and disclose any differences. Keep private links and identifiers out of this public repository. Provide the preview before requesting release approval. Distinguish local checks, staging, a main merge and verified production. Do not describe a merge alone as a verified deployment.
 
 ## Why the site exists
 
