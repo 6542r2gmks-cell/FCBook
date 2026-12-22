@@ -598,13 +598,47 @@ if(typeof document!=='undefined'&&document.querySelector('#checks60')){
  q('.first60').onclick=()=>{i=0;paint()};
  unitRenders592.push(paint);
  paint();
- const scale=document.querySelector('#scale60');
- function showScale(){
-  const n=+scale.value;
-  document.querySelector('#many60').textContent=n+'% of 2,000 loops = '+n*20+' swinging loops';
-  document.querySelector('#dots60').innerHTML=wrap57(repeat(100,j=>B(2+j%20*18,2+Math.floor(j/20)*18,14,14,j<n?rust:'#c6dce4',j<n?1:7)),92,'plant');
+ const plant=document.querySelector('#plant60');
+ if(plant && plant.querySelector('#towerFeed')){
+  let mode=0, restore=false;
+  function drawFeed(){
+   const rate=mode===1?125:100, inlet=mode===2?160:200, target=400;
+   const power=restore?rate*(target-inlet)/200:100;
+   const out=inlet+200*power/rate, color=out===target?teal:orange;
+   const temp=f=>reading592((f-32)/1.8);
+   const width=rate===125?9:6;
+   plant.querySelectorAll('[data-feed]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.feed===mode)));
+   plant.querySelectorAll('[data-heat]').forEach(b=>{
+    b.setAttribute('aria-pressed',String(+b.dataset.heat===Number(restore)));
+    b.disabled=!mode && b.dataset.heat==='1';
+   });
+   let drawing=B(0,0,360,242,'#e3eff4',14)
+    +B(241,24,62,191,ink,25)+B(247,30,50,179,'#f5fafb',20)
+    +P('M272 26V12H343M272 212V229H343',ink,4)
+    +P('M335 6L344 12L335 18M335 223L344 229L335 235',ink,3)
+    +P('M303 100H345M337 94L345 100L337 106',ink,4)
+    +T(270,158,'Tower',ink,'middle',14)
+    +B(14,89,94,81,ink,12)+B(21,96,80,67,'#fff2d7',8)
+    +P('M5 134H31V109H89V124H45V144H108',orange,width)
+    +P('M108 144H241',color,width)+P('M226 135L238 144L226 153',color,4)
+    +T(61,32,'Oil in')+T(61,54,rate+' t/h',mode===1?orange:ink,'middle',17)
+    +T(61,76,temp(inlet),mode===2?orange:ink,'middle',17)
+    +T(177,56,'To tower')+T(177,84,temp(out),color,'middle',23)
+    +T(177,107,'Aim '+temp(target))+P('M176 115V144',ink,2)+C(176,144,5,ink)
+    +T(61,193,'Heater')+T(61,222,power+'% heat',orange,'middle',16)
+    +T(179,193,'Total out')+T(179,222,rate+' t/h',teal,'middle',17);
+   for(let j=0;j<5;j++){
+    const y=[52,81,110,173,194][j];
+    drawing+=B(248,y,48,5,j<2?'#69bfce':'#e7aa4d',2)+C(260,y-6,3,blue)+C(277,y-10,2,teal);
+   }
+   plant.querySelector('#towerFeed').innerHTML=wrap57(drawing,242,'feed');
+   plant.querySelector('#towerResult').textContent=rate+' t/h enters at '+temp(inlet)+'. '+(mode===0?'The heater brings it to '+temp(target)+'. Choose More oil or Colder oil.':restore?'Back at '+temp(out)+'. '+(power-100)+'% more heat is needed '+(mode===1?'to warm the extra oil.':'because each ton starts colder.'):'At the original heat rate, oil reaches the tower at '+temp(out)+'. '+(mode===1?'Each ton gets less heat.':'The flow hasn’t changed. The oil started colder.'))+' Total out at steady state is '+rate+' t/h.';
+  }
+  plant.querySelectorAll('[data-feed]').forEach(b=>b.onclick=()=>{mode=+b.dataset.feed;restore=false;drawFeed()});
+  plant.querySelectorAll('[data-heat]').forEach(b=>b.onclick=()=>{restore=!!+b.dataset.heat;drawFeed()});
+  unitRenders592.push(drawFeed);
+  drawFeed();
  }
- scale.oninput=showScale;showScale();
 }
 
 function changeUnits592(f){
