@@ -8,6 +8,15 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 - Follow the README branch workflow. Work on a codex/* branch from staging, review the diff, then integrate into staging. Keep unrelated work separate. Never force-push a shared branch. Use a staging-to-main pull request for publication when authorized. Honor approval already given for the same scope.
 - Keep the static site usable on phones without developer tools. Provide a phone-friendly preview when available. Distinguish local checks, staging, a main merge and verified production. Do not describe a merge alone as a verified deployment.
 
+## Why the site exists
+
+- Fueling Curiosity connects children with the people and equipment they see around a refinery. Help a child ask a better question on the drive home or understand what a family member does at work. Use the author’s practical, conversational engineering voice. Explain real tradeoffs without turning the site into an operating manual, a corporate advertisement or a collection of search keywords.
+- Keep the picture book, *Fueling Curiosity: The ABCs of Refining*, and the free browser game, *The Great Refinery Run*, easy to find from the homepage. Give families a clear choice between getting the book and playing right away. Preserve the limited sample pages, direct book links, affiliate disclosure and alternate retailer. Keep the game and classroom downloads accessible without an account, email gate or analytics opt-in.
+- Make Learn useful on its own. Start with questions children actually ask about towers, ships, night shifts and everyday fuels. Give each question a distinct visual explanation, a relevant next question and a natural link to the book, game or classroom. Keep unrelated maritime copy off the author page. Avoid generic dinosaur content and forced product pitches.
+- Preserve routes for teachers, schools, museums and community sponsors. Keep the printable activity pack, coloring pages, educator guide, classroom mode, bulk inquiries and sponsorship sheet discoverable. Verify price, availability and institutional claims before changing them. A resource listing does not imply an endorsement.
+- For new book-style artwork use fine pencil and ink with restrained refinery blue and safety orange washes, open space and a few purposeful labels. Preserve the existing separation between illustration, interactive equipment and precision diagrams. Keep the game action-led and easy to read on a phone. Explain what the tap or drag changed before adding more text.
+- Keep book and game titles consistent in page copy and search previews. Preserve legacy and printed QR destinations. Respect the current robots.txt distinction between search, AI answers and model training. Keep consent controls separate from navigation and external retailer links.
+
 ## Visual and editorial continuity
 
 - Use the homepage and a neighboring lesson as references. Reuse site.css, labs.css and field.css where applicable. Keep Fraunces headings, DM Sans body text, navy ink, warm orange emphasis, teal feedback and light backgrounds. Maintain readable contrast and visible keyboard focus.
@@ -31,6 +40,8 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 - For alarm work retain the equipment graphic, selectable alarms, faceplate, trend and setpoint interaction. Check SRU, alternate routes, retries and end states when changing shared game code. Merge styles.css, run.css and unit-specific rules by component.
 
 ## Release checks
+
+Run `node tests/continuity-check.js` alongside the README checks. It exercises mobile and desktop paths, including reduced motion, the two turnaround views, the schedule, the facts browser and mission dialogs. The game pauses during briefings. Tests should complete the visible practice step and press Ready before waiting for simulated time. Compare the rendered summary and expanded explanation separately from the source data. Keep the full-flow check and report any remaining failures.
 
 1. Run the README syntax and full-flow checks. On Unix use node tests/full-flow-check.js with Playwright and Chromium installed. Investigate failures against the unchanged baseline. Report any unresolved gaps. Do not weaken assertions to get a pass.
 2. Exercise affected paths on narrow phones, portrait and landscape, and desktop. Check overflow, overlap, touch targets, keyboard focus, reduced motion, reload and back navigation. Distinguish simulated viewports from physical devices. For the turnaround, toggle both views and all schedule scenarios. For the game opening, test both modes, Just the Facts and Start.
