@@ -5,9 +5,16 @@
   "main": "script.js",
   "devDependencies": {
     "@playwright/test": "^1.58.2",
+    "@sparticuz/chromium": "158.0.1",
     "@types/node": "^25.4.0"
   },
-  "scripts": {},
+  "scripts": {
+    "preview": "node tests/static-server.js",
+    "test:syntax": "node --check script.js && node --check tests/static-server.js && node --check tests/local-browser.js && node --check tests/full-flow-check.js && node --check tests/continuity-check.js",
+    "test:game": "node tests/full-flow-check.js",
+    "test:site": "node tests/continuity-check.js",
+    "test": "npm run test:syntax && npm run test:game && npm run test:site"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/6542r2gmks-cell/FCBook.git"
