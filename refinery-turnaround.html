@@ -2,21 +2,21 @@
 #yard fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
 #yard legend{padding:0;font:600 15px DM,system-ui}
 #yard input{position:absolute;opacity:0;width:1px;height:1px}
-#yard label{background:white;border:1px solid #91afba;border-radius:10px;justify-content:center;align-items:center;min-height:46px;cursor:pointer}
-#yard input:checked+label{background:#113850;color:white;box-shadow:inset 0 -4px #4ccbbb}
+#yard label{font-size:14px;color:#17435a;background:white;border:1px solid #a5c3cd;border-radius:10px;justify-content:center;align-items:center;min-height:46px;cursor:pointer}
+#yard input:checked+label{background:#103851;color:white;box-shadow:inset 0 -4px #52cfbb}
 #yard input:focus-visible+label{outline:3px solid #cf5713;outline-offset:2px}
 #yard svg,#yard fieldset>div{grid-column:1/-1;width:100%;min-width:0}
 #yard #online:checked~.work,#yard #online:checked~svg .work,#yard #outage:checked~.normal,#yard #outage:checked~svg .normal{display:none}
 #yard p,#yard li{font:500 16px/1.42 DM,system-ui;margin:5px 0}
 #yard ol{margin:0;padding:0;counter-reset:job;list-style:none}
 #yard li{position:relative;padding-left:32px;margin-top:10px}
-#yard li:before{counter-increment:job;content:counter(job);position:absolute;left:0;top:0;background:#113850;color:white;font:bold 15px/24px system-ui;text-align:center;border-radius:50%;width:24px}
+#yard li:before{counter-increment:job;content:counter(job);position:absolute;left:0;top:0;background:#103851;color:white;font:bold 15px/24px system-ui;text-align:center;border-radius:50%;width:24px}
 
-#ta-plan{margin:1.5rem auto 2rem;border:1px solid #bed3db;border-radius:18px;padding:clamp(10px,3vw,22px);min-width:0;background:#f2f8fa;color:#12364c;font:500 16px/1.45 DM,system-ui}
+#ta-plan{margin:1.5rem auto 2rem;border:1px solid #bed3db;border-radius:18px;padding:clamp(10px,3vw,22px);min-width:0;background:#f2f8fa;color:#103851;font:500 16px/1.45 DM,system-ui}
 #ta-plan legend{padding:0 6px;font-weight:700}
 #ta-plan input{position:absolute;width:1px;height:1px;opacity:0}
-#ta-plan label{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;min-height:44px;border-radius:9px;font-size:clamp(13px,3.5vw,16px);background:white;border:1px solid #93b3c0;cursor:pointer;font-weight:700;margin:3px 0}
-#ta-plan input:checked+label{background:#12364c;color:white;box-shadow:inset 0 -4px #62d4cb}
+#ta-plan label{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;min-height:44px;border-radius:10px;font-size:clamp(13px,3.5vw,14px);background:white;border:1px solid #a5c3cd;cursor:pointer;font-weight:700;margin:3px 0}
+#ta-plan input:checked+label{background:#103851;color:white;box-shadow:inset 0 -4px #52cfbb}
 #ta-plan input:focus-visible+label{outline:3px solid #ba4e00;outline-offset:2px}
 #ta-plan .ta-case{display:none}
 #ta-base:checked~.ta-base,#ta-late:checked~.ta-late,#ta-fix:checked~.ta-fix{display:block}
@@ -33,16 +33,16 @@
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="logo" href="index.html" aria-label="Fueling Curiosity home"><img alt="Fueling Curiosity" src="media/brand-small.webp" width="768" height="512"></a><button class="toggle" aria-expanded="false" aria-label="Menu" aria-controls="nav"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav id="nav"><a href="index.html#book">The book</a><a href="game.html">The game</a><details class="topics"><summary>Learn</summary><div class="tree"><a href="learn.html">Explore all 24 questions →</a><div class="branches"><div><strong>From rock to refinery</strong><a href="how-refineries-work.html">What does an oil refinery do?</a><a href="barrel-of-oil.html">How much gasoline comes from a barrel of oil?</a><a href="crude-trade.html">Why does the US import oil if it also exports oil?</a><a href="refinery-locations.html">Why are so many refineries near rivers and oceans?</a></div><div><strong>Inside the tower</strong><a href="refinery-towers.html">Why are refinery towers so tall?</a><a href="distillation.html">How does fractional distillation separate crude oil?</a><a href="cracking.html">Can a refinery make more gasoline from heavy oil?</a></div><div><strong>At the gas pump</strong><a href="gas-prices.html">Why can gas prices rise when crude oil gets cheaper?</a><a href="how-gasoline-is-made.html">How is gasoline made?</a><a href="octane.html">What do 87, 89 and 93 on the gas pump mean?</a><a href="oil-products.html">How much does a gallon of gasoline weigh?</a><a href="wrong-fuel.html">What happens if you put diesel in a gas car or gas in a diesel truck?</a><a href="summer-winter-gasoline.html">Why is winter gasoline different from summer gasoline?</a></div><div><strong>Fuels on the move</strong><a href="jet-fuel.html">Can jet fuel freeze in flight?</a><a href="fuel-blending.html">Why does diesel fuel have so little sulfur?</a><a href="pipelines.html">How do gasoline and diesel share a pipeline without mixing?</a><a href="how-fuel-travels.html">Do all gas stations get their gas from the same refinery?</a><a href="cooking-oil-jet-fuel.html">Can used cooking oil or plants become jet fuel?</a></div><div><strong>Around the plant</strong><a href="refinery-flares.html">Why do refineries burn gas instead of using it?</a><a href="water-treatment.html">Why does oil float on water?</a><a href="control-room.html">Why do some oil tanks have floating roofs?</a><a href="process-control.html">Why can two instruments disagree about the same oil?</a><a href="refineries-at-night.html">Why do refineries look like glowing cities at night?</a><a href="refinery-turnaround.html">What happens during a refinery turnaround?</a></div><div><strong>Reference</strong><a href="glossary.html">A–Z glossary</a><a href="careers.html">Careers</a><a href="activities.html">Printables</a><a href="outreach.html">Outreach</a></div></div></div></details><a href="educators.html">For educators</a><a href="schools.html">Schools &amp; industry</a></nav><a href="game.html" class="btn blue">Play free</a></div></header><main class="guide" id="main"><a href="learn.html#topic4">All questions / Around the plant</a><h1>What happens during a refinery turnaround?</h1><p style="font-size:.9rem;color:#435b70;margin:-.65rem 0 1rem">By <a rel="author" href="author.html">Taylor Bloomquist</a> · Published <time datetime="2026-12-18">Dec 18, 2026</time> · Updated <time datetime="2026-12-21">Dec 21, 2026</time></p><p class="quickAnswer">A turnaround is a planned shutdown of a refinery unit. It gives crews a rare chance to open equipment, inspect the inside and make repairs. While one unit is down, the one next door may keep running.</p>
  <section class="spread57"><div class="plate" id="yard">
 <h2>What changes during a turnaround?</h2>
-<fieldset><legend>Compare the same unit</legend>
+<fieldset><legend>Switch views to spot the changes</legend>
 <input type="radio" name="unit-view" id="online"><label for="online">Running</label>
 <input type="radio" name="unit-view" id="outage" checked><label for="outage">Turnaround</label>
-<svg viewBox="0 0 480 380" role="img" aria-label="Aerial diagram of a tower on the left, a reactor on the right and pumps in front. The numbered jobs are explained below." stroke="#173c51" stroke-width="2" stroke-linejoin="round" fill="#c2d7dd">
+<svg viewBox="0 0 480 380" role="img" aria-label="Aerial diagram of a tower on the left, a reactor on the right and pumps in front. The numbered jobs are explained below." stroke="#163952" stroke-width="2" stroke-linejoin="round" fill="#c2d7dd">
 <defs>
-<linearGradient id="metal"><stop stop-color="#92afbe"/><stop offset=".33" stop-color="white"/><stop offset="1" stop-color="#789bad"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#5281a0"/><stop offset=".33" stop-color="white"/><stop offset="1" stop-color="#41708d"/></linearGradient>
 <g id="deck"><ellipse rx="44" ry="13" fill="none" stroke-width="5"/><path d="M-44 0v-14m88 14v-14M-26 10V-4M0 13V-1M26 10V-4"/><ellipse cy="-14" rx="44" ry="13" fill="none"/></g>
 <g id="portOpen"><circle r="13" fill="#f2f9fa"/><circle r="9" fill="#102d43"/><g><path d="M10 0h15"/><ellipse cx="23" rx="8" ry="12" fill="#f4a24e"/></g></g>
 <g id="motor"><path d="M-31 0H28" stroke-width="6"/><rect x="-9" y="-11" width="36" height="22" rx="6" fill="#237f94"/><path d="M-5-5H21M-5 0H21M-5 5H21" stroke="#a3dfe1"/><circle cx="-24" r="12" fill="#60b6c3"/><circle cx="-24" r="4"/></g>
-<g id="crew"><ellipse cy="3" rx="11" ry="4" fill="#19374c" opacity=".18" stroke="none"/><path d="M-4-9V1M4-9V1" stroke-width="5"/><rect x="-8" y="-22" width="16" height="17" rx="4" fill="#f98931"/><path d="M-7-12H7" stroke="#fffac3" stroke-width="3"/><circle cy="-25" r="6" fill="#f4bd85"/><path d="M-8-26Q-7-40 7-29L9-26Z" fill="#ffcf42"/></g>
+<g id="crew"><ellipse cy="3" rx="11" ry="4" fill="#19374c" opacity=".18" stroke="none"/><path d="M-4-9V1M4-9V1" stroke-width="5"/><rect x="-8" y="-22" width="16" height="17" rx="4" fill="#ed7027"/><path d="M-7-12H7" stroke="#fffac3" stroke-width="3"/><circle cy="-25" r="6" fill="#f4bd85"/><path d="M-8-26Q-7-40 7-29L9-26Z" fill="#ffcf42"/></g>
 <g id="pipebank"><path d="M0 0H475M0 9H475M0 18H475" stroke-width="7"/><path d="M0-1H475M0 8H475M0 17H475" stroke="#b4d0d8" stroke-width="4"/><path d="M20-5V24M175-5V24M300-5V24M450-5V24" stroke-width="5"/></g>
 </defs>
 <rect width="480" height="380" rx="15" fill="#e3eef0" stroke="none"/>
@@ -69,18 +69,18 @@
 <path d="M66 262H155V297H66ZM232 262H320V297H232Z" fill="#92aab4"/>
 <use href="#motor" x="279" y="279"/>
 <g class="normal"><use href="#motor" x="113" y="279"/><use href="#crew" x="186" y="215"/>
-<path d="M4 242H37M145 242H207M302 242H346" stroke="#008674" stroke-width="6"/><path d="M31 232L44 242L31 252M201 232L214 242L201 252M340 232L353 242L340 252" fill="#008674" stroke="none"/></g>
+<path d="M4 242H37M145 242H207M302 242H346" stroke="#047769" stroke-width="6"/><path d="M31 232L44 242L31 252M201 232L214 242L201 252M340 232L353 242L340 252" fill="#047769" stroke="none"/></g>
 <g class="work">
 <!-- Scaffold on the inspection side -->
 <path d="M26 91V201M62 91V201M26 105L62 147L26 193M62 105L26 147L62 193" stroke="#526e7c" fill="none" stroke-width="3"/>
 <path d="M19 105H71M19 149H71M19 194H71" stroke="#d77820" stroke-width="6"/>
 <use href="#crew" x="44" y="103"/><use href="#crew" x="174" y="207"/>
 <!-- Catalyst hopper and crane -->
-<path d="M243 30H291L274 52V60H260V52Z" fill="#f68b2c"/><ellipse cx="267" cy="30" rx="24" ry="6" fill="#a45621"/>
+<path d="M243 30H291L274 52V60H260V52Z" fill="#ed7027"/><ellipse cx="267" cy="30" rx="24" ry="6" fill="#a45621"/>
 <path d="M277 9H267V15M246 30L267 15L288 30" fill="none"/>
-<path d="M397 213L278 9" stroke-width="18"/><path d="M397 213L278 9" stroke="#ffbc35" stroke-width="13"/><path d="M397 213L278 9" stroke-width="13" stroke-dasharray="4 30"/>
+<path d="M397 213L278 9" stroke-width="18"/><path d="M397 213L278 9" stroke="#ffb857" stroke-width="13"/><path d="M397 213L278 9" stroke-width="13" stroke-dasharray="4 30"/>
 <path d="M343 180L447 256M343 256L447 180" stroke-width="9"/>
-<rect x="359" y="159" width="72" height="120" rx="12" fill="#203e51"/><rect x="366" y="155" width="58" height="117" rx="6" fill="#ffbc35"/>
+<rect x="359" y="159" width="72" height="120" rx="12" fill="#203e51"/><rect x="366" y="155" width="58" height="117" rx="6" fill="#ffb857"/>
 <rect x="372" y="164" width="46" height="24" rx="4" fill="#417388"/><circle cx="395" cy="217" r="21" fill="#f39526"/><path d="M376 252H414M376 260H414" stroke-width="4"/>
 <path d="M332 145H456V293H332Z" stroke="#c05c1d" stroke-width="3" stroke-dasharray="9 5" fill="none"/>
 <use href="#crew" x="309" y="228"/>
@@ -88,13 +88,13 @@
 <path d="M112 295V313L104 306M112 313L120 306" stroke="#bc4d13" stroke-width="4" fill="none"/>
 <rect x="8" y="313" width="202" height="58" rx="7" fill="#d7dedb" stroke="#b66b21" stroke-dasharray="7 6"/><rect x="69" y="320" width="91" height="40" fill="#e9b877"/><use href="#motor" x="117" y="339"/><use href="#crew" x="183" y="351"/>
 <g fill="#11384f" stroke="white" stroke-width="3"><circle cx="158" cy="75" r="20"/><circle cx="218" cy="29" r="20"/><circle cx="39" cy="332" r="20"/></g>
-<g text-anchor="middle" fill="white" stroke="none" font-family="system-ui" font-size="25" font-weight="bold"><text x="158" y="84">1</text><text x="218" y="38">2</text><text x="39" y="341">3</text></g>
+<g text-anchor="middle" fill="white" stroke="none" font-family="DM,system-ui" font-size="25" font-weight="bold"><text x="158" y="84">1</text><text x="218" y="38">2</text><text x="39" y="341">3</text></g>
 </g></svg>
 <div class="normal"><p>Look for the round covers on the tall tower and the two blue pumps in front. Now switch to <b>Turnaround</b>. Can you find the missing pump?</p></div>
-<div class="work"><p>Once the unit is shut down, isolated and safe to open, several crews can work at once.</p>
+<div class="work"><p>Once the unit is shut down, isolated and safe to open, several jobs can happen at once.</p>
 <ol><li><b>Inside the tower.</b> Crews open round doors called manways so inspectors can check the trays inside.</li>
 <li><b>Above the reactor.</b> A crane lifts a hopper of fresh catalyst. These tiny pellets help chemical reactions happen faster.</li>
-<li><b>On the ground.</b> See the empty base? Mechanics pulled the pump and motor for repairs. Look for them on the wooden pallet.</li></ol></div>
+<li><b>On the ground.</b> Where did the pump go? Mechanics moved it and its motor to the wooden pallet for repairs.</li></ol></div>
 </fieldset></div>
  <div class="interpret"><h2>Why do I hardly see Dad during a turnaround?</h2>
 <p>During a turnaround, you might pass your dad at the front door. You’re coming home from school and he’s heading out for a long night shift. When he gets home in the morning, you might already be on the bus.</p>
