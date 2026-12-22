@@ -1,58 +1,38 @@
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-
-const ROOT = path.resolve(__dirname, '..');
-const PORT = Number(process.env.PORT || 4173);
-
-const MIME_TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'application/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.svg': 'image/svg+xml',
-  '.pdf': 'application/pdf',
-  '.mp4': 'video/mp4',
-  '.txt': 'text/plain; charset=utf-8'
+const http = require('node:http');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const types = {
+  html:'text/html; charset=utf-8', css:'text/css', js:'text/javascript',
+  json:'application/json', webp:'image/webp', jpg:'image/jpeg', jpeg:'image/jpeg',
+  png:'image/png', svg:'image/svg+xml', pdf:'application/pdf', woff2:'font/woff2',
+  mp3:'audio/mpeg', mp4:'video/mp4', wav:'audio/wav', xml:'application/xml',
+  txt:'text/plain', ico:'image/x-icon', m4a:'audio/mp4', webmanifest:'application/manifest+json'
 };
 
-function resolvePath(urlPath) {
-  const cleanPath = decodeURIComponent((urlPath || '/').split('?')[0]);
-  const relative = cleanPath === '/' ? 'game.html' : cleanPath.replace(/^\/+/, '');
-  const filePath = path.join(ROOT, relative);
-  if (!filePath.startsWith(ROOT)) {
-    return null;
-  }
-  return filePath;
-}
-
-const server = http.createServer((req, res) => {
-  const filePath = resolvePath(req.url);
-  if (!filePath) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
-  }
-
-  fs.readFile(filePath, (error, data) => {
-    if (error) {
-      res.writeHead(error.code === 'ENOENT' ? 404 : 500, {
-        'Content-Type': 'text/plain; charset=utf-8'
-      });
-      res.end(error.code === 'ENOENT' ? 'Not found' : 'Server error');
-      return;
-    }
-
-    res.writeHead(200, {
-      'Content-Type': MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream'
-    });
-    res.end(data);
+async function serve(port=0,host='127.0.0.1'){
+  const base=await fs.realpath(root);
+  const server=http.createServer(async(req,res)=>{
+    const fail=code=>{res.writeHead(code);res.end(http.STATUS_CODES[code]);};
+    if(!['GET','HEAD'].includes(req.method))return fail(405);
+    try{
+      const name=decodeURIComponent(req.url.split('?')[0]).replaceAll('\\','/');
+      if(name.includes('\0')||name.split('/').some(x=>x.startsWith('.')||x==='node_modules'))return fail(403);
+      const file=await fs.realpath(path.join(base,name==='/'?'game.html':name));
+      if(!file.startsWith(base+path.sep))return fail(403);
+      const mime=types[path.extname(file).slice(1).toLowerCase()];
+      if(!mime||!(await fs.stat(file)).isFile())return fail(404);
+      const data=await fs.readFile(file);
+      res.writeHead(200,{'Content-Type':mime,'Content-Length':data.length,'Cache-Control':'no-store'});
+      res.end(req.method==='HEAD'?undefined:data);
+    }catch(e){fail(e instanceof URIError?400:['ENOENT','ENOTDIR'].includes(e.code)?404:500);}
   });
-});
-
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Static server listening on http://127.0.0.1:${PORT}`);
-});
+  await new Promise((ok,fail)=>{server.once('error',fail);server.listen(port,host,ok);});
+  return {origin:'http://'+host+':'+server.address().port+'/',close:()=>new Promise(done=>{
+    server.close(done);server.closeAllConnections();
+  })};
+}
+module.exports={serve};
+if(require.main===module)serve(Number(process.env.PORT||4173),process.env.HOST||'127.0.0.1')
+  .then(({origin})=>console.log('Preview:',origin+'game.html',origin+'index.html'))
+  .catch(e=>{console.error(e);process.exitCode=1;});
