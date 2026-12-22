@@ -24,6 +24,22 @@ async function check(newPage,origin,width,height) {
       assert.ok(await find('link[rel=canonical]').count(),name);
       if(name!=='game.html')assert.ok(await find('img[src*="brand-small"]').count(),name);
       await page.evaluate(()=>document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>JSON.parse(s.textContent)));
+      assert.equal(await find('.saved57, .keep57').count(),0,name+' duplicate reading controls');
+      if(await find('#vary').count()){
+        const result=find('#finding');
+        await result.waitFor();
+        const initial=await find('#graphic').innerHTML();
+        const slider=find('#vary');
+        await slider.press((await slider.inputValue())===await slider.getAttribute('max')?'Home':'End');
+        assert.notEqual(await find('#graphic').innerHTML(),initial,name+' slider did not redraw');
+        assert.ok((await result.innerText()).trim(),name+' missing live result');
+        if(name==='gas-prices.html'){
+          for(const [price,phrase] of [[46,'90.5¢ less'],[84,'costs $2'],[94,'23.8¢ more']]){
+            await slider.fill(String(price));
+            assert.ok((await result.innerText()).includes(phrase),'crude price '+price);
+          }
+        }
+      }
       const local=await page.evaluate(()=>Array.from(document.links,a=>new URL(a.href)).filter(u=>u.origin===location.origin&&u.pathname.endsWith('.html')).map(u=>u.pathname.slice(1)));
       for(const dest of local)assert.ok(fs.existsSync(path.join(root,dest)),name+' -> '+dest);
       for(const w of [320,1366,390]){

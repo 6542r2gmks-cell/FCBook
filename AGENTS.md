@@ -6,7 +6,8 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 
 - Fetch current main and staging, compare both directions and inspect relevant open pull requests. Check for concurrent work before writing and again before merging. Use current repository files as the baseline. Never restore an old ZIP, chat snippet or downloaded live page over newer work.
 - Follow the README branch workflow. Work on a codex/* branch from staging, review the diff, then integrate into staging. Keep unrelated work separate. Never force-push a shared branch. Use a staging-to-main pull request for publication when authorized. Honor approval already given for the same scope.
-- Keep the static site usable on phones without developer tools. Provide a phone-friendly preview when available. Distinguish local checks, staging, a main merge and verified production. Do not describe a merge alone as a verified deployment.
+- Keep the static site usable on phones without developer tools. For each visible change, show Taylor an in-chat preview at phone width or give him a working private URL that opens the changed screen on his phone. For interactive work, provide playable controls. A screenshot, GitHub branch or localhost address alone is insufficient.
+- Use the existing owner-only Fueling Curiosity playtest for multi-page and game releases. Refresh it from the candidate, disable production tracking, label the revision, test the direct links and controls, and disclose any differences. Keep private links and identifiers out of this public repository. Provide the preview before requesting release approval. Distinguish local checks, staging, a main merge and verified production. Do not describe a merge alone as a verified deployment.
 
 ## Why the site exists
 
@@ -23,6 +24,8 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 - Preserve the book’s hand-drawn illustrations, the game’s dimensional equipment and the lessons’ simplified diagrams. The game opening uses the website fonts on its dark refinery scene. Scope changes to the intended screen. Keep gameplay controls readable and compact. Avoid decorative book inserts, crowded labels and white flashes between screens.
 - Write for curious kids and families first. Start with a real question and a short answer. Let readers do or notice something, then explain why. Keep deeper facts available for adults. Avoid repetitive facts, generic filler, unrelated cross-links and long instructions. Share enough to teach without reproducing the book.
 - Validate process explanations and units. Identify illustrative numbers and site-specific examples. Preserve engineering accuracy when simplifying. Keep technical correctness first, then readability, game usability and brand polish.
+- State assumptions when setting up the example. Once the reader sees what changed, stop. Avoid trailing disclaimers about how real results vary. Keep meaningful limits, safety advice and source links, and explain the specific reason a condition matters. Use the author’s direct, practical voice and familiar situations.
+- Keep a single live reading under each lesson slider. Show a useful difference in the graphic or result. Do not bring back the saved-reading button and duplicate comparison box.
 
 ## Approved learning examples
 
