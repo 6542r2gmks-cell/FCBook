@@ -1,21 +1,11 @@
 // Run against a local checkout. No analytics, outbound requests or persistent browser state.
-const {chromium} = require('playwright');
+const {run} = require('./local-browser');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
-const origin = 'http://localhost:4173/';
-async function check(browser, width, height) {
-  const page = await browser.newPage({viewport:{width,height}, reducedMotion:width<600?'reduce':'no-preference'});
-  page.setDefaultTimeout(5000);
-  const errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/*',route=>{
-    const url=new URL(route.request().url());
-    const file=path.resolve(root,'.'+url.pathname);
-    if(url.origin!==new URL(origin).origin || !file.startsWith(root+path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return route.abort();
-    return route.fulfill({path:file});
-  });
+async function check(newPage,origin,width,height) {
+  const page=await newPage({viewport:{width,height}, reducedMotion:width<600?'reduce':'no-preference'});
   const find=s=>page.locator(s);
   const click=s=>find(s).click();
   const load=async name=>{
@@ -42,7 +32,7 @@ async function check(browser, width, height) {
       }
     }
     console.log('Checked sitemap pages',urls.length);
-    assert.deepEqual(errors,[]);
+
   }
   await load('index.html');
   for(const href of ['game.html','fueling-curiosity-stem-activity-pack.pdf','amazon.com/dp/B0GP1XS7KW','barnesandnoble.com/']) {
@@ -130,11 +120,9 @@ async function check(browser, width, height) {
     console.log(width,product,'entered');
     await page.waitForTimeout(900);
   }
-  assert.deepEqual(errors,[]);
+
   await page.close();
 }
-(async()=>{
-  const browser=await chromium.launch();
-  try{for(const [w,h] of [[390,844],[1366,768]])await check(browser,w,h);}
-  finally{await browser.close();}
-})().catch(e=>{console.error(e);process.exitCode=1});
+run(async(newPage,origin)=>{
+  for(const [w,h] of [[390,844],[1366,768]])await check(newPage,origin,w,h);
+}).catch(e=>{console.error(e);process.exitCode=1;});

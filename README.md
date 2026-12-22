@@ -18,14 +18,39 @@ Do not implement directly on `main`.
    - `git checkout staging`
    - `git checkout -b codex/<feature-name>`
 2. Implement on the `codex/*` branch.
-3. Run repo checks:
-   - `node --check script.js`
-   - `node --check tests\full-flow-check.js`
-   - `cmd /c node tests\full-flow-check.js`
-4. Test the branch on desktop and phone.
-5. Merge the feature branch into `staging`.
-6. Test `staging` again on desktop and phone.
-7. Merge `staging` into `main` only after the release pass is clean.
+3. Run the [local release checks](#local-release-checks) on the candidate and inspect the changed screens.
+4. Merge reviewed work into staging. Repeat the checks on the exact staging revision.
+5. Publish only the approved diff after a clean pass. Verify the deployment and affected public URLs.
+
+## Local release checks
+
+The agent doing the release owns setup, execution, investigation and cleanup. Run from the repository root in a complete checkout, including media and the classroom PDFs. Use Node 24 and npm with dev dependencies. No global Playwright, personal browser profile or running preview is required.
+
+```sh
+npm ci
+npm test
+```
+
+On Windows use `npm.cmd` and `npx.cmd` if PowerShell restricts scripts. On macOS or Windows, install the matching browser after npm ci with `npx playwright install chromium --only-shell`. Linux x64 can use the same command. If Playwright's headless shell is absent on Linux x64, the runner uses the npm-pinned Chromium package automatically, including where the browser CDN is blocked. Set CHROMIUM_PATH to the absolute path of a working local Chromium executable to override browser selection. A package download failure is a setup error, never a passing test.
+
+Each suite starts its own HTTP server on 127.0.0.1 with a free port, blocks requests outside that origin and closes the browser and server when finished. The manual preview runs separately. The tests use disposable profiles. They do not exercise real analytics, off-site purchases, CDN caching or a physical phone.
+
+| Command | Coverage |
+| --- | --- |
+| `npm run test:syntax` | Game script and test runner syntax |
+| `npm run test:game` | Homepage links and PDF download, game boot, tuning, fuel labs, sulfur recovery controls and trip, pump failure and successful retry, delivery card, receipt, map and saved credit |
+| `npm run test:site` | Sitemap pages at 320, 390 and 1366 px, links, structured data parsing, turnaround controls, both modes, every fact and its expanded text, smoke and mission checks |
+| `npm test` | All three in order. Stop on the first failing command. |
+
+A pass requires exit code 0 and both browser suites reporting PASS. Tests use stage jumps to isolate scenarios. They do not play every possible route from extraction to the certificate. Manually exercise the changed interaction on phone and desktop, including orientation changes, touch and reduced motion where relevant.
+
+### When a check fails
+
+- Read the first failed action and inspect the local screenshot in `test-results/` when available. Reproduce with the individual command. Check the same scenario on the unmodified base before attributing a regression. Rerun the entire gate after a fix.
+- The game clock pauses during mission dialogs. Complete the practice question and press the enabled Ready button before waiting for game time. Never bypass the pause by changing production timers. Use bounded waits for visible state. Each browser suite has a three-minute watchdog.
+- The fact browser splits a child-friendly summary and an expanded explanation. Check visible text, navigation, uniqueness and unchanged credit. Internal data can differ from displayed wording. The completion card is an image with descriptive alt text.
+- If the checkout is incomplete, restore missing files from the same commit. Never substitute dummy PDFs, fake server responses or stale builds. Keep screenshots, installed packages, caches and local logs out of Git.
+- Record the tested commit, environment, pass/fail status and gaps in the release report. If blocked, report the failing check and keep the build off production until resolved.
 
 ## Phone Preview
 
@@ -34,15 +59,15 @@ Use a local static server from the repo root.
 Local desktop preview:
 
 ```powershell
-node tests\static-server.js
+npm run preview
 ```
 
-LAN phone preview:
+For a physical phone on a trusted LAN only, run the following in a separate PowerShell session. Stop the server with Ctrl+C and close that session when finished. The server defaults to loopback and port 4173.
 
 ```powershell
 $env:HOST='0.0.0.0'
 $env:PORT='8000'
-node tests\static-server.js
+npm run preview
 ```
 
 Find the machine IP:
@@ -157,9 +182,7 @@ For each `codex/*` branch:
 
 - Branch is not `main` during active work.
 - Working tree is clean or intentionally staged.
-- `node --check script.js` passes.
-- `node --check tests\full-flow-check.js` passes.
-- `cmd /c node tests\full-flow-check.js` passes.
+- `npm test` passes on the exact release candidate.
 - Splash screen and `Just the Facts` work.
 - Gasoline intro and cost HUD work.
 - SRU renders cleanly on desktop and phone.
