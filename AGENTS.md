@@ -1,0 +1,39 @@
+# Fueling Curiosity project instructions
+
+Read this file and [README.md](README.md) before editing. These are standing project decisions. Follow Taylor’s latest explicit direction when it changes a decision and update the affected section in the same change. Keep this file about the public project. Leave personal details, credentials, private review URLs and conversation transcripts out of the repository.
+
+## Start from the current project
+
+- Fetch current main and staging, compare both directions and inspect relevant open pull requests. Check for concurrent work before writing and again before merging. Use current repository files as the baseline. Never restore an old ZIP, chat snippet or downloaded live page over newer work.
+- Follow the README branch workflow. Work on a codex/* branch from staging, review the diff, then integrate into staging. Keep unrelated work separate. Never force-push a shared branch. Use a staging-to-main pull request for publication when authorized. Honor approval already given for the same scope.
+- Keep the static site usable on phones without developer tools. Provide a phone-friendly preview when available. Distinguish local checks, staging, a main merge and verified production. Do not describe a merge alone as a verified deployment.
+
+## Visual and editorial continuity
+
+- Use the homepage and a neighboring lesson as references. Reuse site.css, labs.css and field.css where applicable. Keep Fraunces headings, DM Sans body text, navy ink, warm orange emphasis, teal feedback and light backgrounds. Maintain readable contrast and visible keyboard focus.
+- Preserve the book’s hand-drawn illustrations, the game’s dimensional equipment and the lessons’ simplified diagrams. The game opening uses the website fonts on its dark refinery scene. Scope changes to the intended screen. Keep gameplay controls readable and compact. Avoid decorative book inserts, crowded labels and white flashes between screens.
+- Write for curious kids and families first. Start with a real question and a short answer. Let readers do or notice something, then explain why. Keep deeper facts available for adults. Avoid repetitive facts, generic filler, unrelated cross-links and long instructions. Share enough to teach without reproducing the book.
+- Validate process explanations and units. Identify illustrative numbers and site-specific examples. Preserve engineering accuracy when simplifying. Keep technical correctness first, then readability, game usability and brand polish.
+
+## Approved learning examples
+
+- Turnaround — keep the same unit and viewpoint in Running and Turnaround. Show open manways, scaffold, catalyst loading by crane and a removed pump beside its empty base. Other units may keep running. Preserve the family shift story, inspection and tool accountability, overlapping P6 work and the interactive moving critical path. A decade between inspections is a possibility, not a universal interval. Schedule pressure never overrides safe restart checks.
+- Process control — show several interacting loops over time and why one adjustment calls for another. Keep the connected tower example. Avoid a loop count or a hidden-cause guessing exercise as the central lesson.
+- Night operations — avoid presenting routine flaring as the purpose of a flare. Keep the roles of lighting and safety systems distinct.
+- Marine logistics — retain draft, loaded versus empty vessels, barges versus ships, bridge clearance, channel depth, waiting and demurrage. Keep these examples on relevant pages.
+- Preserve unique lesson diagrams, useful Learn navigation, author attribution, sources, educator materials, QR destinations and links back to relevant game activities.
+
+## Game behavior to protect
+
+- Preserve Home, map, difficulty choice, readable instructions, tap and drag, saved progress, pause/resume, bonus access and the completion card with congratulations and certificate. Keep logistics routing back to the map. Check the current unit count against V-804 and README before changing it.
+- Protect the README DOM hooks, Just the Facts navigation without gameplay credit, adult facts, narration and fallback behavior. Check audio paths when changing narration. Never make progression depend solely on an animation finishing.
+- Preserve integrated gasoline blend header, tanks, octane, vapor pressure and cost feedback. Keep diesel treatment icons and small ppm dose meters. Keep one randomized jet test visible long enough to read and allow hints to appear. Prefer a clear equipment action over a grid of numbers.
+- For alarm work retain the equipment graphic, selectable alarms, faceplate, trend and setpoint interaction. Check SRU, alternate routes, retries and end states when changing shared game code. Merge styles.css, run.css and unit-specific rules by component.
+
+## Release checks
+
+1. Run the README syntax and full-flow checks. On Unix use node tests/full-flow-check.js with Playwright and Chromium installed. Investigate failures against the unchanged baseline. Report any unresolved gaps. Do not weaken assertions to get a pass.
+2. Exercise affected paths on narrow phones, portrait and landscape, and desktop. Check overflow, overlap, touch targets, keyboard focus, reduced motion, reload and back navigation. Distinguish simulated viewports from physical devices. For the turnaround, toggle both views and all schedule scenarios. For the game opening, test both modes, Just the Facts and Start.
+3. When changing shared navigation, verify Home, Learn, book retailer destinations, activity pack, game launch and legacy fragments. Keep consent choices clear and independent of gameplay and outbound links. Preserve the project license and separate Matter.js attribution.
+4. For public page changes check canonical URLs, metadata, structured data, social previews, sitemap and internal links as applicable. Keep existing search and AI crawler preferences. Reuse compressed assets and local fonts. Avoid loading social previews as decorative images. Update asset versions when changed files are cached.
+5. Review the exact release diff and head SHA. After merge check deployment status and affected production URLs when accessible. Report the PR, verified checks and anything still unverified. Record lasting decisions here, not one-off release logs.
