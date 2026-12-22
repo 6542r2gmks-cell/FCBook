@@ -23,6 +23,8 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 - Preserve the book’s hand-drawn illustrations, the game’s dimensional equipment and the lessons’ simplified diagrams. The game opening uses the website fonts on its dark refinery scene. Scope changes to the intended screen. Keep gameplay controls readable and compact. Avoid decorative book inserts, crowded labels and white flashes between screens.
 - Write for curious kids and families first. Start with a real question and a short answer. Let readers do or notice something, then explain why. Keep deeper facts available for adults. Avoid repetitive facts, generic filler, unrelated cross-links and long instructions. Share enough to teach without reproducing the book.
 - Validate process explanations and units. Identify illustrative numbers and site-specific examples. Preserve engineering accuracy when simplifying. Keep technical correctness first, then readability, game usability and brand polish.
+- State assumptions when setting up the example. Once the reader sees what changed, stop. Avoid trailing disclaimers about how real results vary. Keep meaningful limits, safety advice and source links, and explain the specific reason a condition matters. Use the author’s direct, practical voice and familiar situations.
+- Keep a single live reading under each lesson slider. Show a useful difference in the graphic or result. Do not bring back the saved-reading button and duplicate comparison box.
 
 ## Approved learning examples
 
