@@ -59,6 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
         else if(window.ulsdToteIntervals)window.ulsdToteIntervals.forEach(clearInterval);
     }
 const options50=new URLSearchParams(location.search);
+// Standalone missions are practice. Keep scores and the active route in this document only.
+const bonusKeys=['heat','water',null,'control','dock'];
+const entryMission=options50.get('mission');
+const standaloneMission=!!entryMission&&(bonusKeys.includes(entryMission)||
+ [...document.querySelectorAll('.map-grid [data-unit]')].some(b=>b.dataset.unit===entryMission));
 let persistent50=true;
 try{localStorage.setItem('run.check','ok');localStorage.removeItem('run.check')}catch{persistent50=false;document.body.classList.add('session-only')}
 function pref50(key,defaultValue=''){try{return localStorage.getItem('rr50.'+key)??defaultValue}catch{return defaultValue}}
@@ -72,10 +77,10 @@ document.body.classList.toggle('school50',class50);
 
     const ram=new Map();
     const vault={
-        getItem(k){k=prefix50+k;let v=ram.get(k);try{v=v??window.localStorage.getItem(k)}catch{}
+        getItem(k){k=prefix50+k;let v=ram.get(k);try{if(!standaloneMission)v=v??window.localStorage.getItem(k)}catch{}
             try{const x=JSON.parse(v);return x&&typeof x==='object'&&!Array.isArray(x)?v:null}catch{return null}},
-        setItem(k,v){k=prefix50+k;ram.set(k,v);try{window.localStorage.setItem(k,v)}catch{document.body.classList.add('session-only')}},
-        removeItem(k){k=prefix50+k;ram.delete(k);try{window.localStorage.removeItem(k)}catch{}}
+        setItem(k,v){k=prefix50+k;ram.set(k,v);if(standaloneMission)return;try{window.localStorage.setItem(k,v)}catch{document.body.classList.add('session-only')}},
+        removeItem(k){k=prefix50+k;ram.delete(k);if(standaloneMission)return;try{window.localStorage.removeItem(k)}catch{}}
     };
     const IS_STAGING_PATH = /(?:\/staging\/|game-next\.html$)/i.test(window.location.pathname);
     const ENABLE_RUNTIME_ASSERTS = IS_STAGING_PATH || /[?&](?:gameDebug|smokeTest)=1(?:&|$)/i.test(window.location.search);
@@ -378,7 +383,7 @@ document.addEventListener('pointerdown',e=>{
 
 function requestedUnit(){
  const key=options50.get('mission');
- const bonus=['heat','water',null,'control','dock'].indexOf(key);
+ const bonus=bonusKeys.indexOf(key);
  if(key&&bonus>=0)return {textContent:labs45[bonus][0],dataset:{unit:key,bonus}};
  return [...document.querySelectorAll('.map-grid [data-unit]')].find(b=>b.dataset.unit===key);
 }
@@ -427,7 +432,7 @@ function updateHome50(){
  document.body.classList.toggle('school50',class50);
  $('school50').innerHTML='Educator<span class="long512"> mode</span><span class="short512">s</span>'+(class50?' ✓':'');
  $('school50').setAttribute('aria-pressed',String(class50));
- $('player50').textContent='Player '+slot50+' ▾';
+ $('player50').textContent=standaloneMission?'Full game':'Player '+slot50+' ▾';
  $('mode-note').textContent=(class50?'Classroom · ':'')+(book.mode==='engineer'?'Detailed facts':'Short facts')+' · Change in Pause';
 }
 function schoolPanel50(){
@@ -704,7 +709,7 @@ function prepareStage(id,el){
    const resume=pendingResume?.phase;
    const text=resume&&units[resume]&&!['finale','transport'].includes(resume)?'Continue · '+units[resume][1]:'Start the Run!';
    $('splashMap').hidden=$('game-map').classList.contains('hidden'); const btn=el.querySelector('.btn-splash');const name=el.querySelector('.btn-splash').dataset.missionName;
-   btn.textContent=name?'Play · '+name:text;btn.setAttribute('aria-label',btn.textContent);
+   btn.textContent=name?'Practice · '+name:text;btn.setAttribute('aria-label',btn.textContent);
  }
  scale=1;el.style.zoom='1';
  // Keep physics in a stable local coordinate system even when the viewport rotates.
@@ -921,7 +926,7 @@ function openPanel(type,title,content){
  if(type==='map'){drawMap();dialog.scrollTop=0;$('resume').focus({preventScroll:true});return}
  if(type!=='pause')return;
  const tip=directions();
- body.innerHTML='<h3>'+ (units[state.phase]?.[1]||'Guide')+'</h3><p>'+tip+'</p><div class="tools"><button id="again"><span aria-hidden="true">🔊</span> Read aloud</button><button id="showMap">Map & badges</button><button id="tone"></button><button id="buzz"></button><button id="slower">'+(book.mode==='engineer'?'Use Explorer':'Use Engineer')+'</button><button id="restartUnit">Restart unit</button></div><p class="fine">Changing difficulty restarts this unit. Your badges stay saved.</p><div class="tools"><button id="switchHome50">Game home · Player '+slot50+'</button></div>';
+ body.innerHTML='<h3>'+ (units[state.phase]?.[1]||'Guide')+'</h3><p>'+tip+'</p><div class="tools"><button id="again"><span aria-hidden="true">🔊</span> Read aloud</button><button id="showMap">Map & badges</button><button id="tone"></button><button id="buzz"></button><button id="slower">'+(book.mode==='engineer'?'Use Explorer':'Use Engineer')+'</button><button id="restartUnit">Restart unit</button></div><p class="fine">Changing difficulty restarts this unit. '+(standaloneMission?'Practice doesn’t change your saved run.':'Your badges stay saved.')+'</p><div class="tools"><button id="switchHome50">Game home · Player '+slot50+'</button></div>';
  if(window.fcActive?.()){
   const end=document.createElement('button');end.textContent='Turn off analytics';end.onclick=()=>{window.fcStop?.();end.remove()};body.querySelector('.tools').append(end)
  }
@@ -1075,7 +1080,11 @@ function boot(){
  const guideEl=document.createElement('aside');guideEl.id='fieldGuide';guideEl.hidden=true;$('game-container').append(guideEl);
  const m=document.createElement('button');m.id='splashMap';m.textContent='Map & awards';m.className='btn btn-game';m.onclick=()=>openPanel('map');document.querySelector('.splash-actions').append(m);
  map.append(map.querySelector('.game-map-cta'));
- $('school50').onclick=schoolPanel50;$('player50').onclick=players50;
+ $('school50').onclick=schoolPanel50;$('player50').onclick=standaloneMission?()=>location.replace('game.html'+(class50?'?educator=1':'')):players50;
+ if(standaloneMission){
+   document.querySelector('.tag50').textContent='Practice mission · Your saved run stays where you left it.';
+   document.querySelector('.credit50').textContent='Return to your run from Game home.';
+ }
  $('startOver50').onclick=()=>location.reload();
  $('lessonLink50').onclick=lesson50;
  panel.oncancel=e=>{e.preventDefault();if($('b45')?.open)return hub45();if(!requiredLesson)closePanel()};
@@ -8525,7 +8534,7 @@ function dock45(){
 }
 // Reveal controls only after the engine, event handlers and public API are ready.
 document.querySelector('.splash-actions').hidden=false;
-if(requestedUnit()){const play=document.querySelector('.btn-splash');play.dataset.missionName=requestedUnit().textContent.trim();play.textContent='Play · '+play.dataset.missionName;play.setAttribute('aria-label',play.textContent)}
+if(requestedUnit()){const play=document.querySelector('.btn-splash');play.dataset.missionName=requestedUnit().textContent.trim();play.textContent='Practice · '+play.dataset.missionName;play.setAttribute('aria-label',play.textContent)}
 $('launchNote').hidden=true;
  if(options50.get('preview')==='cards')samples54();
 });

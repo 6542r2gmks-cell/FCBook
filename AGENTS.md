@@ -51,3 +51,10 @@ Before any build release, the releasing agent must set up localhost and run `npm
 3. When changing shared navigation, verify Home, Learn, book retailer destinations, activity pack, game launch and legacy fragments. Keep consent choices clear and independent of gameplay and outbound links. Preserve the project license and separate Matter.js attribution.
 4. For public page changes check canonical URLs, metadata, structured data, social previews, sitemap and internal links as applicable. Keep existing search and AI crawler preferences. Reuse compressed assets and local fonts. Avoid loading social previews as decorative images. Update asset versions when changed files are cached.
 5. Review the exact release diff and head SHA. After merge check deployment status and affected production URLs when accessible. Report the PR, verified checks and anything still unverified. Record lasting decisions here, not one-off release logs.
+
+## Question pages and practice missions
+
+- Place a short challenge beside a relevant lesson diagram only when players can do that task in an existing mission. Use the correct game.html?mission= key. Standalone missions use temporary progress. Verify the main run, player slots, badges and resume position survive practice. Keep normal gameplay persistent.
+- Link to the existing B, D or O sample only when it fits the question. Use index.html?sample=b#book, d or o and verify the actual page opens. Keep the generic book link on other questions. Avoid duplicate invitations.
+- Cloudflare automatic injection is excluded for all paths. Keep the manual question beacon behind adult permission, scoped to the question pages. No Google tags on questions, no Cloudflare beacon on the game or classroom pages. Keep game playtest permission separate. Do not enable a sitewide automatic rule. Edge requests are not unique visitors.
+- Run node tests/lesson-links.js and node tests/question-privacy.js alongside the release checks. The latter serves local files under a simulated live hostname and intercepts outbound requests.
