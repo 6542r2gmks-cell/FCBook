@@ -26,6 +26,9 @@ if(reader){
  if(was<0)reader.scrollIntoView({block:'start'});
  emit('preview_page');
  }
+ const sample=new URLSearchParams(location.search).get('sample');
+ const requested=['d','b','o'].indexOf(sample);
+ if(requested>0&&location.hash==='#book')flip(requested);
  $('.pager button').onclick=()=>flip(-1);$('.pager button:last-child').onclick=()=>flip(1);
  reader.addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
  reader.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
