@@ -25,6 +25,25 @@ async function check(newPage,origin,width,height) {
       if(name!=='game.html')assert.ok(await find('img[src*="brand-small"]').count(),name);
       await page.evaluate(()=>document.querySelectorAll('script[type="application/ld+json"]').forEach(s=>JSON.parse(s.textContent)));
       assert.equal(await find('.saved57, .keep57').count(),0,name+' duplicate reading controls');
+      if(name!=='index.html' && name!=='game.html'){
+        const audit=await page.evaluate(()=>{
+          const body=document.querySelector('main').cloneNode(true);
+          const links=body.querySelectorAll('a[href*="#book"],a[href*="sample="],a[href*="amazon."],a[href*="barnesandnoble."]');
+          const pictures='img[src*="page4.webp"],img[src*="page6.webp"],img[src*="page17.webp"],img[src*="FuelingCover"]';
+          const art=body.querySelectorAll(pictures).length;
+          const lesson=!!body.querySelector('.bridge6,.letter-preview,img[src*="media/lessons/"]');
+          links.forEach(link=>link.remove());
+          const extras=body.querySelectorAll(pictures+', [aria-label="Book companion"],a[href*="schools.html#quote"]').length;
+          const prompts=body.textContent.match(/continue with the book|explore all 26 letters|read (?:the book|fueling curiosity)|a page from fueling curiosity|look inside the book|request a classroom set|buy the book/gi)||[];
+          return {links:links.length,art,lesson,extras,prompts};
+        });
+        assert.ok(audit.links<=1,name+' repeats book links');
+        if(name==='distillation.html')assert.equal(audit.art,1,'Keep the single illustrated D sample');
+        if(audit.lesson){
+          assert.ok(audit.art<=1,name+' repeats book artwork');
+          assert.ok(audit.links+audit.extras+audit.prompts.length<=1,name+' repeats book promotion '+JSON.stringify(audit));
+        }
+      }
       if(await find('#vary').count()){
         const result=find('#finding');
         await result.waitFor();
