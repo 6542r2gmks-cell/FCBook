@@ -30,7 +30,8 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 ## Approved learning examples
 
 - Turnaround — keep the same unit and viewpoint in Running and Turnaround. Show open manways, scaffold, catalyst loading by crane and a removed pump beside its empty base. Other units may keep running. Preserve the family shift story, inspection and tool accountability, overlapping P6 work and the interactive moving critical path. A decade between inspections is a possibility, not a universal interval. Schedule pressure never overrides safe restart checks.
-- Process control — show several interacting loops over time and why one adjustment calls for another. Keep the connected tower example. Avoid a loop count or a hidden-cause guessing exercise as the central lesson.
+- Process control — start with shower feedback, then show several interacting loops over time and why one adjustment calls for another. Keep the connected tower example before introducing analyzer delay. Avoid a loop count or a hidden-cause guessing exercise as the central lesson.
+- Flares — compare a stretching balloon that pops with rising pressure in a rigid vessel. Show the relief valve opening and vapor flowing to the flare.
 - Night operations — avoid presenting routine flaring as the purpose of a flare. Keep the roles of lighting and safety systems distinct.
 - Marine logistics — retain draft, loaded versus empty vessels, barges versus ships, bridge clearance, channel depth, waiting and demurrage. Keep these examples on relevant pages.
 - Preserve unique lesson diagrams, useful Learn navigation, author attribution, sources, educator materials, QR destinations and links back to relevant game activities.

@@ -14,7 +14,7 @@
     "test:game": "node tests/full-flow-check.js",
     "test:site": "node tests/continuity-check.js",
     "test:orders": "node tests/site-metadata.js && node workers/quotes/test.mjs && node tests/planner.js",
-    "test:questions": "node tests/questions.js",
+    "test:questions": "node tests/questions.js && node tests/pressure-control.js",
     "test": "npm run test:syntax && npm run test:questions && npm run test:orders && npm run test:game && npm run test:site"
   },
   "repository": {
