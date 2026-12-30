@@ -60,3 +60,9 @@ Before any build release, the releasing agent must set up localhost and run `npm
 - Review every sitemap page on mobile and desktop. Check rendered text and artwork as well as links. The site continuity suite enforces this rule, including on Distillation and Cracking.
 - Cloudflare automatic injection is excluded for all paths. Keep the manual question beacon behind adult permission, scoped to the question pages. No Google tags on questions, no Cloudflare beacon on the game or classroom pages. Keep game playtest permission separate. Do not enable a sitewide automatic rule. Edge requests are not unique visitors.
 - Run node tests/lesson-links.js and node tests/question-privacy.js alongside the release checks. The latter serves local files under a simulated live hostname and intercepts outbound requests.
+
+## School orders and sponsorship
+
+- Use the same calculator on both pages. At 25, 100 and 500 books the planning rate is $10.99, $9.99 and $8.99 respectively for every copy. Leave smaller orders for custom pricing. Include price breaks when computing reach and show when a larger order costs less. Shipping and taxes are separate.
+- Keep the email draft available when direct service is offline. See workers/quotes/README.md. Route inquiries to hello@fuelingcuriosity.com only. No visitor-entered values in analytics. Keep form submissions disabled in previews.
+- Run npm run test:orders for the calculator, privacy-safe simulated submission, failure recovery, deduplication and sitemap metadata.
