@@ -1,0 +1,26 @@
+.planner{margin:24px 0;padding:clamp(16px,4vw,32px);border:1px solid #bcd3da;background:#f2f8f8;color:#153b50;border-radius:22px}
+.planner h2{margin:0 0 16px;font-size:clamp(24px,4vw,35px);line-height:1.13}
+.planner .switch,.planner .presets,.planner .actionsPlan{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.planner button,.planner .jump{font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:#12374b;border:1px solid #99bbc6;border-radius:25px;background:white;min-height:44px;padding:8px 15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.planner [aria-pressed=true],.planner .jump{background:#123c54;color:white;border-color:#123c54}
+.planner label{font-size:15px;display:block;font-weight:bold}
+.planner input{display:block;max-width:100%;width:100%;box-sizing:border-box;color:#12374b;font:700 24px 'DM Sans',sans-serif;padding:10px;border:1px solid #80aab9;background:white;border-radius:10px;margin:6px 0 8px}
+.planner input[type=range]{padding:0;accent-color:#be511f;min-height:28px}
+.planner .result{padding:20px;background:#10354b;color:#fff;border-radius:14px;margin:14px 0;line-height:1.4}
+.result strong{color:#fff;display:block;font:700 clamp(30px,6vw,46px) 'Fraunces',Georgia,serif;overflow-wrap:anywhere}
+.result span{display:block;font-size:16px;margin:6px 0}
+.result small{color:#abe5dd;font-weight:bold;font-size:15px}
+.planner .save{border:2px solid #ae4f1c;color:#873605;background:#fff5e9;white-space:normal;text-align:left;border-radius:12px}
+.planner [hidden],#proposal,[hidden].wide{display:none!important}
+.planner .rates{font-size:14px;line-height:1.6;margin:10px 0}
+.planner :focus-visible{outline:3px solid #db691e;outline-offset:3px}
+#quoteStatus{overflow-wrap:anywhere}
+@media print{
+body:has(#proposal) :is(header,footer,dialog,main,aside),body:has(#proposal)>:not(#proposal){display:none!important}
+body #proposal{display:block!important;max-width:7in;margin:0 auto;color:#11374d;font:12pt/1.45 Georgia,serif}
+#proposal h1{font-size:26pt}#proposal strong{font-size:18pt}#proposal p{white-space:pre-line;overflow-wrap:anywhere}
+}
+#quote [hidden]{display:none!important}
+#quote label,#spam{min-width:0}
+.planner h2{margin-top:0}
+@media(max-width:480px){.sub #quote{padding:15px;grid-template-columns:minmax(0,1fr)}.sub:has(.planner){padding-top:26px}.sub:has(.planner) h1{font-size:35px}.planner button,.planner .jump{padding:8px 11px}.planner .result{padding:14px}}
