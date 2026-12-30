@@ -1,0 +1,33 @@
+#blend{scroll-margin-top:16px;margin:1.6rem auto 2.2rem;max-width:760px}
+#blend h2{font-size:clamp(25px,4vw,35px);line-height:1.14;margin:0 0 10px}
+#blend [hidden]{display:none!important}
+#blend p{margin:.55rem 0;line-height:1.5}
+#mixControls{background:#f3f8f9;border:1px solid #b4cfd5;border-radius:20px;padding:clamp(14px,3vw,25px);margin-top:18px}
+#blend .mixHead,#blend .mixRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#blend .mixHead{margin-bottom:14px}
+#blend .mixHead strong{font:700 20px Fraunces,Georgia,serif}
+#blend button{min-height:44px;color:#12445c;border:1px solid #95b7c6;border-radius:12px;background:white;cursor:pointer;font:700 14px 'DM Sans',sans-serif;padding:7px 12px}
+#blend :is(button,input,select):focus-visible{outline:3px solid #ae4a00;outline-offset:3px}
+#blend .mixInputs,#blend .mixValues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#blend label{font:700 15px/1.4 'DM Sans',sans-serif;display:block;color:#193b53}
+#blend input:not([type=range]),#blend select{color:#12374e;font-size:17px;padding:8px;width:100%;height:45px;margin:4px 0 0;background:white}
+#blend .mixBoard{background:#102f48;color:white;border-radius:14px;margin:15px 0;padding:clamp(12px,2.4vw,22px);font-size:15px}
+#blend .mixBoard strong{display:block;font-size:clamp(24px,4vw,35px);line-height:1.2;color:white;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#blend .mixBoard small{display:block;color:#d2e7ea;font-size:14px}
+#blend .mixBoard p{color:white;font-size:15px;margin:10px 0 0}
+#blend .mixRow span:last-child{text-align:right}
+#blend .mixRow b{display:block;font-size:18px;color:white}
+#blend .mixRow span:first-child{color:#81e7d7}
+#blend .mixRow span:last-child{color:#ffbf81}
+#mixBand{height:22px;margin:9px 0 15px;background:linear-gradient(to right,#51cbb5 var(--regular),#ffa85c var(--regular));border-radius:6px}
+#blend #premiumShare{display:block;accent-color:#b64b09;width:100%;margin:0;min-height:44px;cursor:pointer;padding:0}
+#blend .mixKeys{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+#blend .mixKeys button{flex:auto;padding:7px 6px}
+#blend #mixPercent{float:right;color:#075e59;font:inherit;background:none;padding:0}
+#blend #mixAdvice,#blend details{font-size:15px}
+#blend details{margin:14px 0 0}
+#blend summary{cursor:pointer;font-weight:bold;color:#075e59}
+#blend #mixError{padding:12px;color:#802c13;background:#fff4e9}
+@media(max-width:450px){#blend .mixValues{gap:5px}#blend label,#blend .mixBoard small{font-size:13px}#blend .mixInputs{gap:9px}#blend .mixBoard{font-size:13px}#blend .mixBoard strong{font-size:22px}}
+#blend .mixKeys button[aria-pressed=true]{background:#075e59;color:#fff;border-color:#075e59}
+@media(max-width:370px){#blend .mixKeys button{font-size:12px;padding:7px 4px}}
