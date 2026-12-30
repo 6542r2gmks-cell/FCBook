@@ -13,7 +13,8 @@
     "test:syntax": "node --check script.js && node --check tests/static-server.js && node --check tests/local-browser.js && node --check tests/full-flow-check.js && node --check tests/continuity-check.js",
     "test:game": "node tests/full-flow-check.js",
     "test:site": "node tests/continuity-check.js",
-    "test": "npm run test:syntax && npm run test:game && npm run test:site"
+    "test:orders": "node tests/site-metadata.js && node workers/quotes/test.mjs && node tests/planner.js",
+    "test": "npm run test:syntax && npm run test:orders && npm run test:game && npm run test:site"
   },
   "repository": {
     "type": "git",

@@ -10,7 +10,7 @@ function isSchool(){
  try{return classroom||document.body.classList.contains('school50')||localStorage.getItem('rr50.class')==='1'}catch{return true}
 }
 const blocked=()=>isSchool()||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
-const events=new Set(['amazon_hero','amazon_sample','amazon_author','game_link','preview_open','preview_page','pdf_coloring','pdf_pack','pdf_guide','class_link','bulk_link','quote_email','quote_draft']);
+const events=new Set(['amazon_hero','amazon_sample','amazon_author','game_link','preview_open','preview_page','pdf_coloring','pdf_pack','pdf_guide','class_link','bulk_link','quote_email','quote_draft','plan_used','plan_print','quote_submitted','sponsorship_pdf','bn_click']);
 const settings=document.querySelector('.settings'),panel=document.createElement('dialog');
 panel.id='choiceDialog';panel.setAttribute('aria-label','Visitor choices');document.body.append(panel);
 let frame=null,adult=false,limited=false,expiryTimer;
@@ -19,7 +19,7 @@ const bookOrigin=['delivery','distillation'].includes(new URLSearchParams(locati
 const homepage=!game&&['/','/index.html'].includes(location.pathname);
 const amazon=new Set(['amazon_hero','amazon_sample','amazon_author']);
 let ads=false,sent=false;
-const marketing=homepage||(!game&&location.pathname.endsWith('/schools.html'));
+const marketing=homepage||(!game&&/\/(schools|sponsor)\.html$/.test(location.pathname));
 const sessionKey='fc.measure.525';
 const questionKey='fc.questions.701';
 function questionChoice(value){
@@ -106,7 +106,7 @@ function enable(withAds=false){
    return;
  }
  ads=withAds&&homepage;
- const path=game?'/game.html':location.pathname.endsWith('schools.html')?'/schools.html':'/';
+ const path=game?'/game.html':marketing&&!homepage?location.pathname:'/';
  const url=landing(path,ads);
  if(!url.searchParams.has('utm_source')&&homepage&&new URLSearchParams(location.search).has('gclid')){
    url.searchParams.set('utm_source','google');url.searchParams.set('utm_medium','cpc');
