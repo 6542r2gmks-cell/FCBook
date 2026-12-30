@@ -1,0 +1,11 @@
+#pressureLab svg{width:100%;display:block;margin:auto;max-width:440px;font-family:DM,system-ui,sans-serif}
+#pressureLab .pressActions{display:flex;gap:10px;margin:14px 0 8px}
+#pressureLab button{min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid #94b5c8;background:#fff;font:700 16px DM,system-ui,sans-serif;color:#153751;cursor:pointer}
+#pressureLab #stepGas{background:#05685e;color:white;flex:1;border-color:#05685e}
+#pressureLab button:disabled{opacity:.55;cursor:default}
+#pressureLab #stepGas:active{background:#10334b}
+#pressureLab button:focus-visible{outline:3px solid #c25410;outline-offset:3px}
+#pressureLab #rubber{transform-origin:76px 172px}
+#pressureLab #needle{transform-origin:251px 80px}
+#pressureLab #pressureNote{font-size:16px;line-height:1.45;min-height:4.4em;margin:10px 0 0}
+@media(prefers-reduced-motion:no-preference){#pressureLab :is(#needle,#rubber){transition:transform .35s ease-out}}
