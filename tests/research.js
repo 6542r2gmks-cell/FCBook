@@ -32,7 +32,18 @@ run(async(newPage,origin)=>{
   await p.locator('#scrubH').press('End');assert.equal(await p.innerText('#levelH'),'122 mL');assert.equal(await p.innerText('#equation'),'C₆H₆ + 3 H₂ → C₆H₁₂');await fit();
   await open('how-gasoline-is-made');assert.equal(await p.locator('#fuelSamples button').count(),15);
   await p.locator('#fuelSamples button').nth(1).tap();assert.match(await p.innerText('#atomTitle'),/Isooctane · C₈H₁₈/);await p.tap('#fuelSamples button:last-child');assert.match(await p.innerText('#atomTitle'),/Ethanol/);await fit();
-  await open('how-fuel-travels');await p.tap('#truckGrade button:last-child');await p.tap('#truckSales button:last-child');assert.match(await p.innerText('#daysFuel'),/2 days of premium/);await fit();
+  await open('how-fuel-travels');await p.tap('#truckGrade button:last-child');assert.equal(await p.locator('#premRoute').evaluate(n=>n.style.opacity),'1');
+  await p.tap('#truckSales button:last-child');await p.tap('#arrival button:last-child');assert.equal(await p.textContent('#regSign'),'OUT');assert.equal(await p.textContent('#premiumGal'),'875 gal');await p.tap('#truckSales button:first-child');assert.equal(await p.textContent('#regSign'),'87');await fit();
+  await open('tanker-truck');await p.tap('.ha-buttons button:nth-child(2)');assert.match(await p.innerText('.ha-result'),/58,900/);await fit();
+  await open('gas-pump-shutoff');await p.press('#nz-slider','End');assert(await p.locator('#nozzleLab[data-stop]').count());await p.tap('#nz-reset');await p.tap('#nz-splash');assert(await p.locator('#nozzleLab[data-splash]').count());await fit();
+  await open('refinery-power-outage');await p.tap('#powerStory button:nth-child(2)');assert.equal(await p.innerText('#press'),'Rising');await p.tap('#powerStory button:nth-child(3)');assert.equal(await p.textContent('#reliefState'),'Open');await p.tap('#signal');assert.equal(await p.textContent('#quality'),'Signal lost');await fit();
+  await open('refinery-pipes');
+  for(const n of [1,2,3,6,10]){
+   if(n>1)await p.tap('#next');
+   assert.equal(await p.locator('#routes g:visible').count(),n);
+   assert(await p.locator('#routes g:visible path:first-child').evaluateAll(lines=>lines.every(l=>l.getBBox().x<120&&l.getBBox().x+l.getBBox().width>240)));
+  }
+  await p.tap('#join');assert(await p.isVisible('#downstream'));await p.press('#warm','End');assert.match(await p.innerText('#growth'),/3.6 inches/);await fit();
   await open('refinery-team-game');await fit();
   for(let i of [0,5,7])await p.locator('#gates button').nth(i).tap();
   await p.tap('#check');assert.match(await p.innerText('#status'),/41 truck minutes/);

@@ -37,7 +37,11 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 
 ## Refinery questions
 
-- [All 24 questions](https://fuelingcuriosity.com/learn.html)
+- [All 28 questions](https://fuelingcuriosity.com/learn.html)
+- [How many gallons does a fuel tanker truck hold?](https://fuelingcuriosity.com/tanker-truck.html)
+- [How does a gas pump know when to stop?](https://fuelingcuriosity.com/gas-pump-shutoff.html)
+- [What happens when a refinery loses power?](https://fuelingcuriosity.com/refinery-power-outage.html)
+- [Why do oil refineries have so many pipes?](https://fuelingcuriosity.com/refinery-pipes.html)
 - [How does fractional distillation separate crude oil?](https://fuelingcuriosity.com/distillation.html): Follow vapor up a refinery tower and liquid back down. See how repeated contact separates crude oil into fractions with different boiling ranges.
 - [Can a refinery make more gasoline from heavy oil?](https://fuelingcuriosity.com/cracking.html): See how a refinery breaks heavy oil molecules into smaller ones that can go into gasoline. Follow the atoms as the products change.
 - [Why does diesel fuel have so little sulfur?](https://fuelingcuriosity.com/fuel-blending.html): Why is sulfur in US highway diesel limited to 15 ppm? Follow sulfur through the refinery and compare a school bus fleet under two fuel standards.
