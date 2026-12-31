@@ -27,7 +27,7 @@ if(reader){
  emit('preview_page');
  }
  const sample=new URLSearchParams(location.search).get('sample');
- const requested=['d','b','o'].indexOf(sample);
+ const requested=['d','b','o','f'].indexOf(sample);
  if(requested>0&&location.hash==='#book')flip(requested);
  $('.pager button').onclick=()=>flip(-1);$('.pager button:last-child').onclick=()=>flip(1);
  reader.addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});

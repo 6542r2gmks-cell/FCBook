@@ -1,0 +1,15 @@
+.guide .mol{margin:18px auto 26px;padding:14px;border:1px solid #bad3df;border-radius:18px;background:linear-gradient(white,#edf6fa);color:#143b56;max-width:550px}
+.guide .mol p{font:16px/1.43 DM,system-ui;margin:6px 0}
+.mol svg{display:block;width:100%;max-width:360px;margin:auto;font:700 14px DM,system-ui;overflow:visible}
+.mol text{font-weight:700}
+.mol button{background:white;cursor:pointer;color:#143b56;font:700 15px DM,system-ui;min-height:44px;border-radius:9px;border:1px solid #a1bcc9;padding:4px;min-width:0}
+.mol button[aria-pressed=true]{color:white;background:#06675e;border-color:#06675e}
+.mol button:focus-visible{outline:3px solid #c15214;outline-offset:2px}
+.mol .choices{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}
+#fuelSamples{grid-template-columns:repeat(5,minmax(0,1fr))}
+#fuelSamples button[aria-pressed=true]{background:#feecbd;box-shadow:inset 0 0 0 2px #b84a0c;border-color:#b84a0c}
+#fuelSamples svg{max-height:52px}
+#atomTitle,#equation{display:block;color:#075e58;text-align:center;font:700 clamp(18px,5vw,23px) DM,system-ui}
+#beforeH,#afterH{max-width:260px}
+.guide .mol p:last-child{border-top:1px solid #b2cbd6;padding-top:10px}
+#composition,#packing,#swell,#saturate,#fcc-page{scroll-margin-top:90px}

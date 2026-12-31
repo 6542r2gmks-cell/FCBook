@@ -29,7 +29,7 @@ async function check(newPage,origin,width,height) {
         const audit=await page.evaluate(()=>{
           const body=document.querySelector('main').cloneNode(true);
           const links=body.querySelectorAll('a[href*="#book"],a[href*="sample="],a[href*="amazon."],a[href*="barnesandnoble."]');
-          const pictures='img[src*="page4.webp"],img[src*="page6.webp"],img[src*="page17.webp"],img[src*="FuelingCover"]';
+          const pictures='img[src*="page4.webp"],img[src*="page6.webp"],img[src*="page8.webp"],img[src*="page17.webp"],img[src*="FuelingCover"]';
           const art=body.querySelectorAll(pictures).length;
           const lesson=!!body.querySelector('.bridge6,.letter-preview,img[src*="media/lessons/"]');
           links.forEach(link=>link.remove());
