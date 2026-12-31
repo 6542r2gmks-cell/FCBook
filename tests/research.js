@@ -25,7 +25,11 @@ run(async(newPage,origin)=>{
    await p.locator('#vary').press('End');assert(+await p.inputValue('#fuelVolume')>1);
   }
   await open('oil-products');await p.tap('#packMode button:last-child');assert.match(await p.innerText('#packResult'),/12 gallons/);await fit();
-  await open('barrel-of-oil');await p.tap('#pairMode button:last-child');assert.equal(await p.innerText('#equation'),'C₆H₆ + 3 H₂ → C₆H₁₂');await fit();
+  await open('barrel-of-oil');await p.tap('#addH');assert.equal(await p.textContent('#ringName'),'Cyclohexane');
+  await p.tap('#addH');assert.equal(await p.innerText('#levelH'),'122 mL');
+  assert.equal(await p.locator('#rings > g[data-phase="1.00"]').count(),12);
+  await p.tap('#emptyH');assert.equal(await p.innerText('#levelH'),'100 mL');
+  await p.locator('#scrubH').press('End');assert.equal(await p.innerText('#levelH'),'122 mL');assert.equal(await p.innerText('#equation'),'C₆H₆ + 3 H₂ → C₆H₁₂');await fit();
   await open('how-gasoline-is-made');assert.equal(await p.locator('#fuelSamples button').count(),15);
   await p.locator('#fuelSamples button').nth(1).tap();assert.match(await p.innerText('#atomTitle'),/Isooctane · C₈H₁₈/);await p.tap('#fuelSamples button:last-child');assert.match(await p.innerText('#atomTitle'),/Ethanol/);await fit();
   await open('how-fuel-travels');await p.tap('#truckGrade button:last-child');await p.tap('#truckSales button:last-child');assert.match(await p.innerText('#daysFuel'),/2 days of premium/);await fit();

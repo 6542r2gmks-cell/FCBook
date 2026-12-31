@@ -6,9 +6,8 @@
  const txt=(x,y,s,size=14,c=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${size}">${s}</text>`;
  const sub=n=>n<2?'':String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
  // Derive both the grouped structure and formula from the same bonds.
- function model(n,branches=[],ring=false,doubles=[],oxygen=false,chair=false){
+ function model(n,branches=[],ring=false,doubles=[],oxygen=false){
   let points=Array.from({length:n},(_,i)=>ring?[150+56*Math.cos(i*2*Math.PI/n),80+56*Math.sin(i*2*Math.PI/n)]:[150+(i-(n-1)/2)*Math.min(52,254/(n-1)),80+(i%2?14:-14)]);
-  if(chair)points=[[39,37],[111,65],[191,47],[260,119],[188,91],[108,109]];
   let edges=points.slice(1).map((_,i)=>[i,i+1]);
   if(ring)edges.push([n-1,0]);
   for(let i of branches){
@@ -84,14 +83,5 @@
    el('packView').innerHTML=tank(78,false,i)+tank(222,true,i)+'<path d="M10 70H290" stroke="#345b6e" stroke-dasharray="4 4" stroke-width="1.5"/>';
    el('packResult').textContent=i?'Now both loads weigh 74.4 pounds. The gasoline reaches 12 gallons. That’s two gallons above the dashed line.':'Both tanks hold 10 gallons. The heavy oil weighs 12.4 pounds more. Now make the weights match.';
   });el('packing').hidden=false;
- }
- if(el('saturate')){
-  choose('pairMode',i=>{
-   let a=i?model(6,[],true,[0,2,4]):model(6,[],false,[0]);
-   let b=i?model(6,[],true,[],false,true):model(6);
-   el('beforeH').innerHTML=a.large;el('afterH').innerHTML=b.large;
-   el('equation').textContent=a.formula+(i?' + 3 H₂ → ':' + H₂ → ')+b.formula;
-   el('hResult').textContent=i?'Benzene takes on six hydrogen atoms and becomes cyclohexane. The flat ring bends into a chair shape. The liquid weighs more and takes up more room.':'Look at the first two carbons. Each picks up one H as the double bond becomes a single bond. That turns 1-hexene into hexane.';
-  });el('saturate').hidden=false;
  }
 })();
