@@ -29,13 +29,13 @@ run(async(newPage,origin)=>{
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width);
    }
  }
- assert.equal(samples.size,3);assert(total>=20);
+ assert.equal(samples.size,4);assert(total>=20);
  console.log(total,'links',books,'book samples');
  await page.setViewportSize({width:390,height:844});
  for(const href of samples){
    await open(href);
    const key=new URL(href,origin).searchParams.get('sample');
-   assert.equal(await page.locator('.sample:visible img').first().getAttribute('src'),'media/page'+({d:6,b:4,o:17})[key]+'.webp');
+   assert.equal(await page.locator('.sample:visible img').first().getAttribute('src'),'media/page'+({d:6,b:4,o:17,f:8})[key]+'.webp');
  }
  for(const [href,name] of missions){
    await open(name);
