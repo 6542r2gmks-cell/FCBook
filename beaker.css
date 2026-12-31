@@ -1,0 +1,14 @@
+#saturate,#swell{scroll-margin-top:84px}
+.guide #saturate{background:linear-gradient(#fff,#eff8fb);border:1px solid #aecbd7;padding:clamp(10px,2vw,20px);border-radius:20px;max-width:470px;margin:18px auto;color:#133853}
+.guide #saturate h2{font-size:clamp(20px,4vw,25px);line-height:1.18;margin:0 0 4px}
+#beaker{display:block;width:100%;max-width:372px;margin:auto;font-family:DM,system-ui;font-weight:700}
+.glassActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.glassActions button{font:700 clamp(14px,3.7vw,16px) DM,system-ui;min-height:44px;border:1px solid #92afbe;border-radius:10px;background:white;color:#143954;padding:5px 9px;cursor:pointer}
+#addH{flex:1;border-color:#006359;background:#00695e;color:white}
+#levelH{font:700 clamp(16px,4.5vw,21px) DM,system-ui;white-space:nowrap;color:#00665d;margin-left:auto}
+#saturate label{display:block;font:700 14px DM,system-ui;margin:12px 0 0}
+#scrubH{display:block;cursor:pointer;margin:0;width:100%;height:32px;accent-color:#007269}
+#saturate :focus-visible{outline:3px solid #ba460c;outline-offset:2px}
+.guide #hResult{border-top:1px solid #b9d2dd;margin:0;padding:10px 0 0;font:16px/1.4 DM,system-ui;min-height:4.8em}
+.guide #equation{text-align:center;font:bold 21px DM,system-ui;color:#07685e}
+.swellMath summary{cursor:pointer;font-weight:bold;color:#05655e}
