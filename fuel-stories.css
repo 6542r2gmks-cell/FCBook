@@ -1,0 +1,14 @@
+.guide .fuelStory{margin:20px auto 28px;border:1px solid #bad3df;border-radius:18px;background:linear-gradient(#fff,#edf6fa);padding:clamp(10px,2vw,22px);max-width:620px;scroll-margin-top:94px;color:#123853}
+.fuelStory svg{display:block;width:100%;max-width:468px;margin:auto;font-family:DM,Arial,sans-serif;font-weight:bold;font-size:14px}
+.guide .fuelStory p{font-size:16px;line-height:1.45;margin:10px 0}
+.fuelStory .storyOptions{display:flex;gap:5px;margin:8px auto}
+.fuelStory button{flex:1;min-height:46px;background:#fff;border:1px solid #8fadb9;border-radius:10px;color:#153751;font:700 15px DM,Arial,sans-serif;cursor:pointer;padding:6px 3px}
+.fuelStory button[aria-pressed=true]{background:#05685e;color:white;border-color:#05685e}
+.fuelStory button:focus-visible{outline:3px solid #c2520b;outline-offset:2px}
+.fuelStory .storyResult{padding-top:12px;border-top:1px solid #bfd7df;font-variant-numeric:tabular-nums}
+.fuelStory .storyResult strong{display:block;color:#065d59;margin-bottom:4px}
+.fuelStory .shiftBar{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;text-align:center;font-size:15px;line-height:1.45}
+.fuelStory .shiftBar span{background:#ffe4ad;padding:10px 3px}
+.fuelStory .shiftBar span+span{background:#173856;color:white}
+.fuelStory .shiftBar b{display:block}
+@media(max-width:380px){.fuelStory button{font-size:14px}}

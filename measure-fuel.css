@@ -1,0 +1,20 @@
+#fuelTools{margin-bottom:12px}
+#fuelTools label{display:block;margin:0 0 6px}
+#fuelVolume{width:100%;box-sizing:border-box;font:700 19px DM,Arial,sans-serif;color:#133457;border:1px solid #779bad;border-radius:9px;padding:9px 12px;background:white;min-height:46px}
+#fuelVolume[aria-invalid=true]{border-color:#b94019}
+#fuelTools .amounts{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.amounts [data-volume]{background:white;color:#0a605b;border:1px solid #82b7b1;border-radius:10px;font:700 15px DM,Arial,sans-serif;min-height:44px;padding:6px;flex:1}
+.amounts [data-volume]:hover{background:#e0f4ef}
+#fuelTools :focus-visible{outline:3px solid #a74912;outline-offset:2px}
+.fuelRow,.fuelTanks,.fuelCap{font-variant-numeric:tabular-nums;font-size:16px}
+.fuelRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;justify-content:space-between;padding-left:9px;border-left:5px solid var(--stripe);margin:8px 0}
+.fuelBar{display:flex;background:#dce9ef;height:18px;border-radius:5px;overflow:hidden}
+.fuelCap{font-weight:bold;margin:14px 0 5px}
+.fuelTanks{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:8px}
+.fuelTanks>div{min-width:0;display:grid;align-content:start;overflow-wrap:anywhere}
+.fuelGlass{position:relative;border:3px solid #617e91;border-radius:13px;background:#dcebf2;overflow:hidden;width:76%;max-width:120px;height:94px;margin:6px auto}
+.fuelGlass i{position:absolute;bottom:0;left:0;width:100%}
+.fuelGlass:after{content:"";position:absolute;inset:0 6px 0 auto;width:14px;background:repeating-linear-gradient(transparent 0 9%,#fff 9% 10%)}
+#experiment .plate label[for=vary]{flex-wrap:wrap}
+#experiment #reading{white-space:normal}
+@media(max-width:390px){.fuelTanks{font-size:14px}}
