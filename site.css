@@ -98,3 +98,16 @@ footer .wrap>div>a{display:inline-flex;align-items:center;min-height:32px}
 .schoolLinks{display:grid;gap:4px}
 @media(min-width:1001px){nav .schoolLinks a:last-child{color:#07645f;font-size:13px}}
 @media(max-width:1000px){.schoolLinks{gap:0}}
+
+
+.topics .tree{width:min(93vw,520px);max-height:calc(100dvh - 100px);overflow:auto}
+.topics .branches{display:block;margin-top:10px}
+.topics .category{background:white;border:1px solid #c9dce3;border-radius:12px;margin:6px 0}
+.topics .category summary{color:#123959;display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 14px;cursor:pointer;line-height:1.2}
+.topics .category summary b{margin-left:auto;background:#e4f3f4;color:#116267;border-radius:20px;padding:3px 9px;font-size:13px}
+.topics[open] .category summary:after{transform:rotate(45deg);margin:0 3px 3px 0}
+.topics[open] .category[open] summary:after{transform:rotate(-135deg);margin:3px 3px 0 0}
+.topics .category[open] summary{background:#e6f4f5;border-radius:11px 11px 0 0}
+.topics .category a{font-size:15px;line-height:1.35;padding:12px 14px;min-height:44px}
+@media(max-width:1000px){.topics .tree{width:100%;padding:8px;max-height:none;overflow:visible}.topics .category summary{padding:9px 10px;font-size:14px}}
+

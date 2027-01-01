@@ -24,6 +24,13 @@ function destinations(html){
 }
 const questions=new Set(structured.itemListElement.map(i=>new URL(i.url).pathname));
 assert.equal(questions.size,structured.numberOfItems);
+const lessons=[...questions].map(path=>[path,readPage(path.slice(1)).split('<main')[1].split('</main>')[0]]);
+for(const [path,body] of lessons){
+ assert(body.includes('href="learn.html#tour">Explore all '+questions.size+' questions'),path+' directory link');
+ assert(body.includes('href="educator-guide.pdf"'),path+' educator guide');
+ assert(body.includes('href="game.html?mission='),path+' practice link');
+ assert(lessons.some(([other,content])=>other!==path&&destinations(content).has(path)),path+' missing related lesson link');
+}
 const home=destinations(readPage('index.html'));
 for(const url of urls){
  const path=new URL(url).pathname;
@@ -32,7 +39,17 @@ for(const url of urls){
 }
 for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html')&&f!=='game.html')){
  const html=readPage(file);
- // The homepage has nested category disclosures inside Learn.
+ const navBlock=page=>page.match(/<nav id="nav">[\s\S]*?<\/nav>/)?.[0];
+ assert.equal(navBlock(html),navBlock(readPage('index.html')),file+' navigation differs from home');
+ for(const asset of ['site.css','site.js','category.js']){
+  const version=readPage('index.html').split(asset+'?v=')[1].split('"')[0];
+  assert(html.includes(asset+'?v='+version+'"'),file+' outdated '+asset);
+ }
+ assert(html.includes('href="author.html">About Taylor</a>'),file+' author destination');
+ const groups=[...navBlock(html).matchAll(/<details class="category" name="learn-category">([\s\S]*?)<\/details>/g)];
+ assert.equal(groups.length,6,file+' category count');
+ for(const [,body] of groups)assert.equal(Number(body.match(/<b aria-hidden="true">(\d+)/)[1]),destinations(body).size,file+' category badge');
+ assert.equal(groups.slice(0,-1).reduce((n,g)=>n+destinations(g[1]).size,0),questions.size,file+' question count');
  const start=html.indexOf('<details class="topics">');
  assert(start>=0,file+' missing Learn');
  let depth=0,end=0;
