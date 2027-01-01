@@ -338,6 +338,7 @@ function overview(){
  openPanel('overview','How to play','<p>'+intro+'</p><button id="readStart"><span aria-hidden="true">🔊</span> Read to me</button>');
  $('readStart').onclick=()=>say(intro);$('resume').textContent='Back';
 }
+let lastMiss='',misses=0;
 function retryLab(reason){
  coach();openPanel('retry','Try the lab again','<p>'+reason+'</p><button id="retryLab">Review and retry</button>');
  requiredLesson=true;$('resume').hidden=true;
@@ -347,6 +348,15 @@ function retryLab(reason){
   $('tryPractice').onclick=()=>{practice=true;closePanel();showPhase('4')};
  }
  $('retryLab').onclick=()=>{closePanel();showPhase('4')};
+ if(state.product==='gasoline'){
+  misses=lastMiss===state.gasProduct?misses+1:1;lastMiss=state.gasProduct;
+  $('retryLab').textContent='Try again';
+  $('retryLab').onclick=()=>{closePanel();setupMinigame()};
+  if(misses>=2){
+   $('retryLab').insertAdjacentHTML('afterend',' <button id="hintRetry" class="lit">See a recipe</button>');
+   $('hintRetry').onclick=()=>{closePanel();setupMinigame();showGasRecipePopup()};
+  }
+ }
 }
 
 const mode=val=>{
@@ -633,7 +643,7 @@ function cleanupLabTimers(){
 function leaveStage(next){
  if($('panel').open)closePanel();if(frozen)freeze(false);
  stop520();
- if(stageKey!==next){tries=0;practice=false;guide=false;document.body.classList.remove('assisted')}
+ if(stageKey!==next){misses=0;tries=0;practice=false;guide=false;document.body.classList.remove('assisted')}
  stageKey=next;epoch++;
  for(const [id,j] of jobs)if(j.epoch<epoch)clearTimeout(id);
  
@@ -3066,7 +3076,7 @@ function setupReformer() {
             sweetMin: 45,
             sweetMax: 65,
             octane: 99,
-            fact: 'Benzene has six carbon atoms in a ring. Count the corners of the hexagon. Each corner stands for one carbon atom, with one hydrogen attached.',
+            fact: 'The white foam that protects a new TV can start here. Chemical plants use benzene to make styrene, then turn the styrene into polystyrene foam.',
             tempLabel: '~900°F'
         },
         {
@@ -3078,7 +3088,7 @@ function setupReformer() {
             sweetMin: 52,
             sweetMax: 68,
             octane: 103,
-            fact: 'Toluene has seven carbon atoms. Six make a ring. The seventh sits on a short side branch called a methyl group. Can you spot it?',
+            fact: 'Some of the cushion in a couch starts with toluene. Chemical plants turn it into an ingredient for soft polyurethane foam.',
             tempLabel: '~930°F'
         },
         {
@@ -3090,7 +3100,7 @@ function setupReformer() {
             sweetMin: 65,
             sweetMax: 80,
             octane: 117,
-            fact: 'Xylene has two methyl groups on its ring. They can sit side by side, with one carbon between them, or opposite each other. Those three arrangements have the same formula but different properties.',
+            fact: 'A water bottle and a soccer jersey can start with the same kind of xylene. Plants use paraxylene to make PET for bottles and polyester fibers for clothing.',
             tempLabel: '~960°F'
         }
     ];
@@ -5898,7 +5908,7 @@ function runLabTest(defaultMsg, validateFn, gradeHint) {
                     if (state.product === 'gasoline') {
                         const done = state.gasGradesCompleted.length;
                         const canProceed = done >= 2;
-                        const gradeName=GAS_PRODUCTS[state.gasProduct].label;
+                        misses=0;const gradeName=GAS_PRODUCTS[state.gasProduct].label;
                         resultEl.innerHTML=`<span class="cert61">✓ Grade certified</span><strong class="grade61">${gradeName}</strong>
                          <span class="stats61"><span>Octane<b>${resultDetails.blend.octane.toFixed(1)}</b></span><span>RVP<b>${resultDetails.blend.rvp.toFixed(1)} psi</b></span><span>Cost<b>${resultDetails.cost.dollars}</b></span></span>
                          <span class="goal61">${canProceed?'Ready for shipping':'Pass one more grade to unlock shipping.'}</span>
