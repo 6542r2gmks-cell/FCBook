@@ -2,6 +2,10 @@
 
 Read this file and [README.md](README.md) before editing. These are standing project decisions. Follow Taylor’s latest explicit direction when it changes a decision and update the affected section in the same change. Keep this file about the public project. Leave personal details, credentials, private review URLs and conversation transcripts out of the repository.
 
+## Starting a fresh conversation
+
+Read [the project handoff](docs/HANDOFF.md) for the last verified release, ownership of each feature and checks that reach beyond the homepage. For consulting, start with [the discovery brief](docs/CONSULTING.md). Recheck the current repository and production before relying on dated observations. A request for an assessment does not approve a build, publication, outreach or a new analytics deployment. Keep commercial data and private review links out of this repository.
+
 ## Start from the current project
 
 - Fetch current main and staging, compare both directions and inspect relevant open pull requests. Check for concurrent work before writing and again before merging. Use current repository files as the baseline. Never restore an old ZIP, chat snippet or downloaded live page over newer work.
@@ -38,7 +42,15 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 - Marine logistics — retain draft, loaded versus empty vessels, barges versus ships, bridge clearance, channel depth, waiting and demurrage. Keep these examples on relevant pages.
 - Preserve unique lesson diagrams, useful Learn navigation, author attribution, sources, educator materials, QR destinations and links back to relevant game activities.
 
+- Cooling towers — explain recirculation, effluent reuse to reduce freshwater demand, evaporative losses and visible droplets. Keep steam releases distinct from the cooling process.
+- Piping — build one connected system through the rack, starting with tank feed to the tower, then instrument air, heating, cooling and dedicated product lines. Preserve the expansion loop.
+- Power loss — explain cooling, control visibility, flaring for risk mitigation and coordinated restart with controlled heating.
+- Barrel yield — retain the molecular view of hydrogen addition, the volume change and the cracking links. Keep crude input, total product volume and gasoline yield distinct.
+
 ## Game behavior to protect
+
+- Audit before introducing or widening any reduced-motion behavior anywhere. Never apply a blanket animation override. Compare normal and reduced preferences on the affected interactions and on game progression. Check timers, visible cues, animation callbacks, inputs, retries, phase changes and saved credit. See [the regression checklist](docs/HANDOFF.md#motion-and-game-regression-checks).
+- Keep the oil journey visible on desktop and stage recaps available on phones. Keep blend failure feedback specific and actionable without giving away the first attempt. Preserve the reformer’s everyday examples of benzene, toluene and xylene uses.
 
 - Preserve Home, map, difficulty choice, readable instructions, tap and drag, saved progress, pause/resume, bonus access and the completion card with congratulations and certificate. Keep logistics routing back to the map. Check the current unit count against V-804 and README before changing it.
 - Protect the README DOM hooks, Just the Facts navigation without gameplay credit, adult facts, narration and fallback behavior. Check audio paths when changing narration. Never make progression depend solely on an animation finishing.
