@@ -2,7 +2,7 @@
 
 © 2026 Taylor Bloomquist. See [project permissions](LICENSE) for classroom printing, sharing and commercial reuse. [Matter.js](third-party/matter-license.txt) has its own MIT license.
 
-Local workflow and release guide for the Fueling Curiosity homepage and game.
+Start with [standing project decisions](AGENTS.md), [the engineering handoff](docs/HANDOFF.md) and [the consulting brief](docs/CONSULTING.md). This file covers local development and release checks for the website and game.
 
 ## Branch Model
 
@@ -15,7 +15,9 @@ Do not implement directly on `main`.
 ## Standard Workflow
 
 1. Start from `staging`
+   - `git fetch origin --prune`
    - `git checkout staging`
+   - `git merge --ff-only origin/staging`
    - `git checkout -b codex/<feature-name>`
 2. Implement on the `codex/*` branch.
 3. Run the [local release checks](#local-release-checks) on the candidate and inspect the changed screens.
@@ -29,6 +31,8 @@ The agent doing the release owns setup, execution, investigation and cleanup. Ru
 ```sh
 npm ci
 npm test
+node tests/lesson-links.js
+node tests/question-privacy.js
 ```
 
 On Windows use `npm.cmd` and `npx.cmd` if PowerShell restricts scripts. On macOS or Windows, install the matching browser after npm ci with `npx playwright install chromium --only-shell`. Linux x64 can use the same command. If Playwright's headless shell is absent on Linux x64, the runner uses the npm-pinned Chromium package automatically, including where the browser CDN is blocked. Set CHROMIUM_PATH to the absolute path of a working local Chromium executable to override browser selection. A package download failure is a setup error, never a passing test.
@@ -40,9 +44,13 @@ Each suite starts its own HTTP server on 127.0.0.1 with a free port, blocks requ
 | `npm run test:syntax` | Game script and test runner syntax |
 | `npm run test:game` | Homepage links and PDF download, game boot, tuning, fuel labs, sulfur recovery controls and trip, pump failure and successful retry, delivery card, receipt, map and saved credit |
 | `npm run test:site` | Sitemap pages at 320, 390 and 1366 px, links, structured data parsing, turnaround controls, both modes, every fact and its expanded text, smoke and mission checks |
-| `npm test` | All three in order. Stop on the first failing command. |
+| `npm run test:questions` | Interactive lessons, calculations, pressure and control examples, research and search checks |
+| `npm run test:orders` | Page metadata, lesson paths, simulated quote service and bulk planner |
+| `npm test` | Syntax, questions, orders, game and site in order. The site suite also runs the shared menu checks at phone and desktop widths. |
+| `node tests/lesson-links.js` | Lesson art, book samples, practice links and preservation of saved progress |
+| `node tests/question-privacy.js` | Intercepted requests under a simulated production hostname, consent, educator mode and privacy choices |
 
-A pass requires exit code 0 and both browser suites reporting PASS. Tests use stage jumps to isolate scenarios. They do not play every possible route from extraction to the certificate. Manually exercise the changed interaction on phone and desktop, including orientation changes, touch and reduced motion where relevant.
+A pass requires exit code 0 from all four commands and successful completion of each suite. Tests use stage jumps to isolate scenarios. They do not play every possible route from extraction to the certificate. Manually exercise the changed interaction on phone and desktop, including orientation changes, touch and reduced motion where relevant.
 
 ### When a check fails
 
@@ -87,7 +95,7 @@ If Windows asks, allow private-network access.
 
 ## Source-of-Truth Rules
 
-- `index.html`: homepage/marketing content can follow the live homepage version.
+- `index.html`: use the current repository homepage and compare with production. Resolve differences before editing.
 - `game.html`: repo game shell is authoritative.
 - `styles.css`: merge by subsystem, not by file age.
 - `script.js`: current repo behavior and required DOM hooks are authoritative.
@@ -104,6 +112,8 @@ Never lose these game hooks without explicit intent:
 - `#sru-root`
 - splash `Just the Facts`
 - V-804 count/max at `16`
+
+The role names below describe review responsibilities. When a named tool is unavailable, carry out the corresponding review directly.
 
 ## Core Workflow Skills
 
