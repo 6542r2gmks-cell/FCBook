@@ -37,7 +37,7 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 
 ## Refinery questions
 
-- [All 28 questions](https://fuelingcuriosity.com/learn.html)
+- [All 29 questions](https://fuelingcuriosity.com/learn.html)
 - [How many gallons does a fuel tanker truck hold?](https://fuelingcuriosity.com/tanker-truck.html)
 - [How does a gas pump know when to stop?](https://fuelingcuriosity.com/gas-pump-shutoff.html)
 - [What happens when a refinery loses power?](https://fuelingcuriosity.com/refinery-power-outage.html)
@@ -47,6 +47,7 @@ Created by Taylor Bloomquist, a Texas A&M chemical engineering graduate, refiner
 - [Why does diesel fuel have so little sulfur?](https://fuelingcuriosity.com/fuel-blending.html): Why is sulfur in US highway diesel limited to 15 ppm? Follow sulfur through the refinery and compare a school bus fleet under two fuel standards.
 - [How does refinery process control work?](https://fuelingcuriosity.com/process-control.html): Adjust a shower, follow three control loops in a refinery tower and see why an octane analyzer takes time to show the effect of a change.
 - [How is gasoline made?](https://fuelingcuriosity.com/how-gasoline-is-made.html): Follow crude oil through separation and blending. Compare three molecules to discover what gasoline is made of and why it has no single chemical formula.
+- [How much does jet fuel cost for one flight?](https://fuelingcuriosity.com/flight-cost.html): Compare nonstop and connecting flights from Houston. Choose an airplane, fill its seats and split the estimated jet fuel bill among the passengers.
 - [Can jet fuel freeze in flight?](https://fuelingcuriosity.com/jet-fuel.html): As jet fuel cools, wax crystals can form and restrict flow. Watch a filter change and learn why refineries test fuel before it flies.
 - [Why are refinery towers so tall?](https://fuelingcuriosity.com/refinery-towers.html): Each tray gives vapor and liquid another chance to exchange molecules. See why closely boiling compounds often take more trays to separate.
 - [Why do oil refineries flare?](https://fuelingcuriosity.com/refinery-flares.html): Add gas to a balloon and a steel vessel. Watch the gauge rise and see how a relief valve sends vapor to a refinery flare.
