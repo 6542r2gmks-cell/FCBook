@@ -696,15 +696,14 @@ function prepareStage(id,el){
  if(id==='2')feed520(el);
  document.body.dataset.level=id;document.body.classList.remove('changing');
  $('deck').hidden=id==='0';
- badgeMode();const st=units[id];sidebar(id);
+ badgeMode();const st=units[id];$('fieldGuide').hidden=!st||['finale','transport','sru'].includes(id);
  if(st){
    const label=id==='sru'?'Sulfur':id==='vac'||id==='coker'?'Residue':id==='fcc'?'Gas oil':id==='alky'?'LPG':id==='reformer'?'Naphtha':products[state.product]||'Crude';
    $('cargo').textContent=st[0]+1+'/6 · '+steps[st[0]]+' · '+label;
-   $('rail').innerHTML=steps.map((x,i)=>'<span class="'+(i===st[0]?'now':i<st[0]?'done':'')+'">'+x+'</span>').join('');
    $('count').textContent=state.completedUnits.length+'/16';
    if(id==='1'||(id!=='finale'&&book.route.includes('finale'))||!book.route.length)book.route=[];
    if(book.route.at(-1)!==id)book.route.push(id);
-   book.route=book.route.slice(-18);saveBook();
+   book.route=book.route.slice(-18);saveBook();oilJourney(id);
  }else{
    const resume=pendingResume?.phase;
    const text=resume&&units[resume]&&!['finale','transport'].includes(resume)?'Continue · '+units[resume][1]:'Start the Run!';
@@ -1165,13 +1164,53 @@ function paintAtlas(){
   b.dataset.stars='★'.repeat(Math.min(3,Math.max(0,Number(book.stars?.[k])||0)));
  }
 }
-function sidebar(id){
- const node=$('fieldGuide'),u=units[id];
- node.hidden=!u||['finale','transport','sru'].includes(id);
- if(node.hidden)return;
- const key=({'0':'home','1':'extraction','2':'distillation','3':'hydrotreating','4':state.product==='diesel'?'ulsd':state.product,'5':'logistics'})[id]||id;
- node.innerHTML='<small>FIELD GUIDE &nbsp; / &nbsp; 0'+(u[0]+1)+'</small>'+symbol(key)+'<strong>'+(id==='4'?howTo()[0]:u[1])+'</strong><p>'+(id==='4'?howTo()[1]:u[2])+'</p><button id="readGuide"><span aria-hidden="true">🔊</span> Listen</button>';
- $('readGuide').onclick=()=>say(directions(false));
+function oilJourney(id){
+ const fuel=products[state.product]||'Fuel';
+ const lab=state.product==='jetfuel'?'Jet fuel lab':state.product==='diesel'?'Diesel lab':'Gasoline blending';
+ const lines={
+  '1':'The pump lifts crude from underground. Salty water comes up with it.',
+  desalter:'Wash water picks up the salt. The drops settle out before the oil goes to the heater.',
+  '2':'Hot crude enters the tower. Different liquids collect on different trays, each with its own way out.',
+  '3':'Hydrogen helps pull sulfur out of the oil. Where does that sulfur go? It leaves as hydrogen sulfide gas.',
+  alky:'Small molecules from refinery gases join up to make alkylate. Look for that tank at the gasoline blender.',
+  reformer:'The reformer rearranges molecules in naphtha. The blender gets high-octane reformate and the refinery gets hydrogen.',
+  vac:'There’s still useful oil in the bottom of the first tower. Lower pressure helps boil more of it off.',
+  coker:'Heat cracks heavy residue. Vapors leave the drum and solid coke stays behind.',
+  'coker-frac':'The coker vapors enter another tower. Its trays split them into lighter streams.',
+  fcc:'A catalyst cracks large gas oil molecules into smaller ones. Some end up in the FCC Gas tank at the blender.',
+  'pipe-xray':'The oil needs a sound pipe to reach the next unit. A scan shows where the wall has worn thin.',
+  'pump-swap':'A second pump takes over so the oil can keep moving while the first pump gets repaired.',
+  sru:'The sulfur that left the oil as a gas can now be recovered as elemental sulfur.',
+  '4':state.product==='jetfuel'?'A kerosene cut can become jet fuel. The lab checks that each batch is fit to fly.':state.product==='diesel'?'Tiny doses of additives help protect the fuel pump. The lab checks the treated diesel.':'Several pipes meet here. Alkylate and reformate bring up octane. A little butane can send vapor pressure way up.',
+  '5':fuel+' has cleared the lab. Which way can it reach the customer?',
+  transport:fuel+' is on the way. The destination determines how the batch travels.',
+  finale:'The customer has the shipment. Another cut from the same barrel can take a different trip.'
+ };
+ const route=book.route.filter(k=>Object.hasOwn(units,k));
+ const now=units[id][0];
+ const next=['Next · Clean the crude.','Next · Heat the oil and follow a tray.','Next · Choose a stream to follow.',({'vac':'Next · Follow the heavy oil.','coker':'Next · Separate the vapors.','alky':'Next · Find alkylate at the blender.','reformer':'Next · Find reformate at the blender.'})[id]||'Follow the stream to its next stop.',lab==='Gasoline blending'?'Two different grades unlock shipping.':'A passing batch can ship.','Follow the shipment.'];
+ const items=route.map((k,i)=>({step:units[k][0],name:k==='4'?lab:units[k][1],line:lines[k]||units[k][2],current:i===route.length-1}));
+ function timeline(selected){
+  return '<ol class="oilPath">'+items.map(x=>'<li class="'+(x.current?'here ':'')+(selected===x.step?'picked':'')+'"><b>'+(x.current?'Now · ':'')+x.name+'</b>'+x.line+'</li>').join('')+'</ol>';
+ }
+ function recap(step){
+  if($('panel').open||frozen)return;
+  const hit=items.filter(x=>x.step===step);
+  const lead=['The pump brings oil and water up together.','Removing salt helps protect the equipment downstream.','One pipe brings crude in. Separate pipes take each cut away.','The path depends on which part of the barrel you follow.',lab==='Gasoline blending'&&hit.length?'Your blend has to meet both the octane and vapor pressure limits.':'The lab checks a batch before anyone ships it.','The customer’s location helps decide how the fuel travels.'][step];
+  openPanel('journey','Story of the oil','<div class="oilFocus"><b>'+steps[step]+'</b><p>'+lead+'</p><button id="listenOil">Listen</button></div><h3>Your route</h3>'+timeline(step));
+  $('listenOil').onclick=()=>say(lead);
+ }
+ const rail=$('rail');
+ rail.innerHTML=steps.map((name,i)=>'<button class="'+(i===now?'now':items.some(x=>x.step===i)?'done':'')+'" aria-label="'+name+' · Story of the oil" '+(i===now?'aria-current="step"':'')+'>'+name+'</button>').join('');
+ Array.from(rail.children).forEach((b,i)=>b.onclick=()=>recap(i));
+ $('cargo').onclick=()=>recap(now);
+ const card=$('fieldGuide');
+ if(card.hidden)return;
+ card.innerHTML='<small>STORY OF THE OIL</small><div class="oilLog" tabindex="0" aria-label="Your route">'+timeline()+'</div><div class="oilNext">'+next[now]+'</div><div class="oilActions"><button id="readGuide">Listen</button><button id="pauseOil">Pause &amp; read</button></div>';
+ $('readGuide').onclick=()=>say(items.at(-1).line+' '+directions(false));
+ $('pauseOil').onclick=()=>recap(now);
+ const log=card.querySelector('.oilLog');
+ requestAnimationFrame(()=>log.scrollTop=log.scrollHeight);
 }
 function scoreUnit(id){
  book.stars??={};if(typeof book.stars!=='object')book.stars={};
