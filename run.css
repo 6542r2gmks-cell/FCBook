@@ -1609,3 +1609,37 @@ body.run #game-container:has(#phase-4.active #hg){background:#112f48!important}
 #jet63 .flame65{animation-duration:2.35s}
 #jet63 .spark65{animation-duration:2.6s;animation-iteration-count:1;animation-fill-mode:both}
 #jet63 .jet-test-filling{transition-duration:2.65s}
+
+/* Oil journey */
+.run #deck #rail button{flex:1;min-width:0;min-height:28px;font-size:12px;padding:3px 0;background:#314f70;border:0;border-radius:6px}
+.run #deck #rail .now{background:#ffbb62;color:#102e50}
+.run #deck #rail .done{background:#05746f}
+.run #deck #rail .now:after{display:none}
+.run #deck #rail button:hover{box-shadow:inset 0 0 0 2px white}
+#cargo{cursor:pointer}
+@media(max-width:739px) and (min-height:511px){
+ .run #deck{position:relative;padding-bottom:37px}
+ .run #deck #rail{position:absolute;bottom:4px;left:2px;right:2px;margin:auto;gap:2px}
+ .run #deck #rail button{font-size:clamp(10px,2.95vw,13px);min-height:30px}
+ .run #deck #rail button:nth-child(3){flex:1.24}
+}
+@media(max-height:510px){
+ .run #route{display:block}
+ .run #route #rail{margin-top:1px}
+ .run #deck #rail button{font-size:10px;min-height:21px}
+}
+.run #fieldGuide{align-self:center;max-height:calc(100dvh - 115px);min-height:0;padding:18px 12px;gap:10px}
+.oilLog{min-height:0;overflow:auto;overscroll-behavior:contain;width:100%;scrollbar-width:thin}
+.oilPath{list-style:none;text-align:left;margin:0;padding:0 4px 0 12px;font-size:15px;line-height:1.36;color:#304e68}
+.oilPath li{position:relative;border-left:3px solid #8ac7c6;padding:0 0 16px 16px}
+.oilPath li:before{position:absolute;content:"";width:12px;height:12px;border-radius:50%;top:4px;left:-8px;background:#07756b;box-shadow:0 0 0 3px #e9f6fa}
+.oilPath li:last-child{padding-bottom:5px;border-color:transparent}
+.oilPath li.here:before{background:#ffb553;box-shadow:0 0 0 2px #874818}
+.oilPath b{display:block;font-size:16px;color:#102e50;margin-bottom:3px}
+.oilPath .here b{color:#924511}
+.oilNext{font-weight:bold;border-top:1px solid #a5ccd8;padding-top:10px}
+.oilActions{display:flex;gap:6px;width:100%}
+.run #fieldGuide .oilActions button{padding:6px 10px;font-size:14px;font-weight:bold;flex:auto}
+.oilFocus{padding:14px;background:#e5f4f6;border-radius:14px;margin:10px 0;text-align:left}
+.run #panel .oilFocus p{margin:8px 0}
+.oilPath li.picked{background:#e9f7f5;border-radius:0 10px 10px 0}
