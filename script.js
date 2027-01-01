@@ -338,6 +338,25 @@ function overview(){
  openPanel('overview','How to play','<p>'+intro+'</p><button id="readStart"><span aria-hidden="true">🔊</span> Read to me</button>');
  $('readStart').onclick=()=>say(intro);$('resume').textContent='Back';
 }
+function showBlendReading(reason){
+ const spec=GAS_PRODUCTS[state.gasProduct],blend=calculateBlend(state.gasVolumes);
+ if(!spec||blend.total!==10)return;
+ const oct=blend.octane<spec.minOctane,limit=oct?spec.minOctane:spec.maxRVP;
+ const reading=oct?blend.octane:blend.rvp;
+ const angle=x=>180*((x-(oct?60:0))/(oct?45:18)-.5);
+ const threshold=angle(limit),needle=angle(reading);
+ const tick=(a,length,width,color)=>'<path d="M70 14v'+length+'" transform="rotate('+a+' 70 72)" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>';
+ const dial='<svg viewBox="0 0 140 90" aria-hidden="true"><path d="M10 72a60 60 0 0 1 120 0" fill="none" stroke="#0b233d" stroke-width="16"/>'+
+  Array.from({length:61},(_,i)=>{const a=i*3-90;return tick(a,i%5===0?11:7,2,(oct?a>=threshold:a<=threshold)?'#5de0c3':'#ff9856')}).join('')+
+  tick(threshold,18,3,'white')+
+  '<g class="assayNeedle" style="--start:'+threshold+'deg;--end:'+needle+'deg"><path d="M65 73L70 16L75 73Z" fill="#fff9e6" stroke="#0a2d4b"/><circle cx="70" cy="72" r="7" fill="#ffb258" stroke="#0a2d4b" stroke-width="2"/></g></svg>';
+ const [title,body]=reason.split(' — ');
+ const split=body?.indexOf('. ');
+ if(!body||split<0)return;
+ const report=$('panelBody').querySelector('p');
+ report.outerHTML='<div class="blendReport"><div class="blendDial" aria-hidden="true">'+dial+'<div><small>'+spec.label+'</small><strong>'+title+'</strong><b>'+reading+(oct?' OCT':' psi')+'</b><span>'+limit+(oct?' minimum':' psi maximum')+'</span></div></div><p><span class="readOnlyBlend">'+reason.slice(0,reason.length-body.length+split+2)+'</span>'+body.slice(split+2)+'</p></div>';
+}
+
 let lastMiss='',misses=0;
 function retryLab(reason){
  coach();openPanel('retry','Try the lab again','<p>'+reason+'</p><button id="retryLab">Review and retry</button>');
@@ -349,6 +368,7 @@ function retryLab(reason){
  }
  $('retryLab').onclick=()=>{closePanel();showPhase('4')};
  if(state.product==='gasoline'){
+  showBlendReading(reason);
   misses=lastMiss===state.gasProduct?misses+1:1;lastMiss=state.gasProduct;
   $('retryLab').textContent='Try again';
   $('retryLab').onclick=()=>{closePanel();setupMinigame()};

@@ -1643,3 +1643,21 @@ body.run #game-container:has(#phase-4.active #hg){background:#112f48!important}
 .oilFocus{padding:14px;background:#e5f4f6;border-radius:14px;margin:10px 0;text-align:left}
 .run #panel .oilFocus p{margin:8px 0}
 .oilPath li.picked{background:#e9f7f5;border-radius:0 10px 10px 0}
+
+/* On-spec range and lab result */
+.run #panel:has(.blendReport){width:min(94vw,460px);padding:0 16px 16px;border-radius:21px}
+.run #panel:has(.blendReport) .panelTop{border:0;padding:14px 0 10px;font-size:20px}
+.run #panel:has(.blendReport) #panelBody{display:flex;gap:8px;flex-wrap:wrap}
+.run #panel:has(.blendReport) #panelBody>button{flex:auto;font-size:16px;margin:0;padding:12px}
+.blendReport{width:100%;text-align:left}
+.blendDial{display:grid;grid-template-columns:46% 1fr;align-items:center;padding:14px 8px 14px 4px;column-gap:5px;color:white;border-radius:14px;background:linear-gradient(135deg,#204c6c,#0b2946)}
+.blendDial svg{width:100%;display:block}
+.blendDial small{display:block;text-transform:uppercase;color:#a5dbe9;font-size:12px;letter-spacing:1px;font-weight:bold}
+.blendDial strong{display:block;font-size:clamp(15px,4.4vw,19px);line-height:1.18;margin:4px 0}
+.blendDial b{font-size:clamp(23px,7vw,31px);line-height:1.2;display:block;color:#ffb775;font-variant-numeric:tabular-nums}
+.blendDial span{display:block;font-size:14px;color:#e0edf4}
+.run #panel .blendReport p{font-size:16px;line-height:1.38;margin:12px 2px 6px}
+.readOnlyBlend{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+.assayNeedle{transform-origin:70px 72px;transform:rotate(var(--end))}
+@media(prefers-reduced-motion:no-preference){.assayNeedle{animation:readSample .54s ease-out both}@keyframes readSample{from{transform:rotate(var(--start))}to{transform:rotate(var(--end))}}}
+@media(max-height:450px){.blendDial{grid-template-columns:110px 1fr;padding:5px 8px}.blendDial b,.blendDial span{display:inline;margin-right:6px}.run #panel:has(.blendReport) .panelTop{font-size:17px;padding:6px 0}}
