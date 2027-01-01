@@ -32,7 +32,16 @@ for(const url of urls){
 }
 for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html')&&f!=='game.html')){
  const html=readPage(file);
- const menu=destinations(html.split('<details class="topics">')[1].split('</details>')[0]);
+ // The homepage has nested category disclosures inside Learn.
+ const start=html.indexOf('<details class="topics">');
+ assert(start>=0,file+' missing Learn');
+ let depth=0,end=0;
+ for(const tag of html.slice(start).matchAll(/<\/?details\b[^>]*>/gi)){
+  depth+=tag[0][1]==='/'?-1:1;
+  if(depth===0){end=start+tag.index;break}
+ }
+ assert(end>start,file+' unclosed Learn');
+ const menu=destinations(html.slice(start,end));
  for(const path of questions)assert(menu.has(path),file+' Learn menu missing '+path);
 }
 console.log('PASS homepage coverage and shared navigation for',questions.size,'questions');
