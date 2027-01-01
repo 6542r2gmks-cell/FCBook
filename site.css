@@ -94,3 +94,7 @@ footer .wrap>div>a{display:inline-flex;align-items:center;min-height:32px}
 .guide .bridge6>div:only-child{grid-column:1/-1}
 @media(max-width:720px){.guide .try-unit{align-items:stretch;flex-direction:column;gap:14px}}
 @media print{.guide .try-unit,.guide .letter-preview{display:none}}
+
+.schoolLinks{display:grid;gap:4px}
+@media(min-width:1001px){nav .schoolLinks a:last-child{color:#07645f;font-size:13px}}
+@media(max-width:1000px){.schoolLinks{gap:0}}
