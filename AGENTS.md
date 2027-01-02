@@ -4,6 +4,8 @@ Read this file and [README.md](README.md) before editing. These are standing pro
 
 ## Starting a fresh conversation
 
+Read [monitoring responsibilities and manual validation](docs/MONITORING.md) before changing checks. Use native results first and reserve AI review for exceptions.
+
 Read [the project handoff](docs/HANDOFF.md) for the last verified release, ownership of each feature and checks that reach beyond the homepage. For consulting, start with [the discovery brief](docs/CONSULTING.md). Recheck the current repository and production before relying on dated observations. A request for an assessment does not approve a build, publication, outreach or a new analytics deployment. Keep commercial data and private review links out of this repository.
 
 ## Start from the current project

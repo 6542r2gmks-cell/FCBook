@@ -29,6 +29,14 @@ run(async(newPage,origin)=>{
    }
   }
   console.log(width,pages.length,'headers checked');
+  await p.goto(origin+'/learn.html');
+  const guides=await p.locator('.feature57').boundingBox();
+  const directory=await p.locator('#tour').boundingBox();
+  assert(guides.y+guides.height<=directory.y,'Illustrated guides cover the directory');
+  const pump=p.locator('#topic2 a[href="gas-pump-shutoff.html"]');
+  if(mobile)await pump.tap();
+  else await pump.click();
+  await p.waitForURL(origin+'/gas-pump-shutoff.html');
   await p.close();
  }
 }).catch(e=>{console.error(e);process.exitCode=1});

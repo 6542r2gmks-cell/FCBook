@@ -108,7 +108,7 @@ def main():
     if not wait_for_pages(sha):
         return
     current = urls(sha)
-    previous = api("actions/workflows/indexnow.yml/runs?branch=main&status=success&per_page=100")["workflow_runs"]
+    previous = api("actions/workflows/indexnow.yml/runs?branch=main&event=push&status=success&per_page=100")["workflow_runs"]
     # A superseded run never submitted. Only use a baseline deployed by Pages.
     base = None
     for r in previous:
