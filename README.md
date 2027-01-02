@@ -198,3 +198,17 @@ For each `codex/*` branch:
 - SRU renders cleanly on desktop and phone.
 - V-804 shows `16`.
 - Homepage activity-pack link still points to `fueling-curiosity-stem-activity-pack.pdf`.
+
+## Native monitoring
+
+The existing IndexNow workflow separates PR tests, search submission and public site verification. Only production pushes and manual runs on main can trigger search submissions. Hourly checks at minute 19 use health mode, switching to release mode during the Monday 8 a.m. Chicago hour. GitHub can delay scheduled runs. Fork PRs stop before checkout for manual review. Internal PRs targeting staging or main run the FC regression checks job without secrets. Require that exact job name in each branch rule to enforce it. Never require the production job on a PR.
+
+After Pages completes, the verification job checks the public pages, navigation, quote forms and configuration, same-origin assets and jet benchmark. The observation may be at most seven calendar days old in Chicago. The check uses GET only and retries anomalies. Run locally from the repository root with Python 3.11 or newer.
+
+```sh
+python3 .github/production.py local
+python3 .github/production.py health
+python3 .github/production.py release
+```
+
+Local mode checks linked files and fragments. Health mode probes the key public endpoints. Release mode compares against your checkout, so use the revision deployed on main. Inspect the failed job before taking action. A failure does not roll back a deployment. IndexNow and verification run independently. Keep the separate private monitor for notification, outage checks between releases and weekly review. See the [quote Worker](workers/quotes/README.md) for handling uncertain receipts.
