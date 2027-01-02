@@ -1,4 +1,4 @@
-// Optional adult measurement. No external requests before an affirmative choice.
+// Optional tags require adult permission. US daily totals have no cross-page identity.
 (()=>{
 'use strict';
 const id='G-9HQSSELPK5', key='fcstats';
@@ -15,7 +15,7 @@ const settings=document.querySelector('.settings'),panel=document.createElement(
 panel.id='choiceDialog';panel.setAttribute('aria-label','Visitor choices');document.body.append(panel);
 let frame=null,adult=false,limited=false,expiryTimer;
 const adsId='AW-18046036427', destination=adsId+'/WzU9CJiQ7JEcEMvTgp1D';
-const bookOrigin=['delivery','distillation'].includes(new URLSearchParams(location.search).get('from'))?'game':'site';
+const bookOrigin=['delivery','distillation','game'].includes(new URLSearchParams(location.search).get('from'))?'game':'site';
 const homepage=!game&&['/','/index.html'].includes(location.pathname);
 const amazon=new Set(['amazon_hero','amazon_sample','amazon_author']);
 let ads=false,sent=false;
@@ -51,6 +51,54 @@ function previous(){
  }catch{}
  return '';
 }
+
+// Separate from the optional analytics session. No identifier or journey history.
+const practicePage=game&&new URLSearchParams(location.search).has('mission');
+const tally=(()=>{
+ const path=location.pathname;
+ const page=homepage?(bookOrigin==='game'?'game_home':'home'):
+   game?(practicePage?'practice':'game'):
+   question||marketing?path.slice(1).replace(/\.html$/,''):'';
+ const optOut=()=>{try{return localStorage.getItem('fc.noCounts')==='1'}catch{return true}};
+ let halted=false;
+ const denied=()=>halted||blocked()||optOut()||previous()==='limited';
+ const noop=()=>{};
+ if(!page||location.origin!=='https://fuelingcuriosity.com'||denied())return noop;
+ // A fixed first-party request checks US eligibility before any events leave the browser.
+ const options={mode:'same-origin',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'};
+ const eligibility=fetch('/api/count',{...options,headers:{'X-FC-Count':'1'}})
+   .then(r=>r.status===204,()=>false);
+ const sent=new Set();
+ function count(action){
+   if(denied()||sent.has(action))return;
+   sent.add(action);
+   eligibility.then(ok=>{
+    if(!ok||denied())return;
+    fetch('/api/count',{...options,method:'POST',keepalive:true,headers:{'X-FC-Count':'1','Content-Type':'text/plain'},body:page+':'+action}).catch(noop);
+   });
+ }
+ function view(){if(document.visibilityState==='visible'){count('view');document.removeEventListener('visibilitychange',view)}}
+ document.addEventListener('visibilitychange',view);view();
+ window.addEventListener('fc-stop-counts',()=>{halted=true});
+ document.addEventListener('click',event=>{
+   const link=event.target.closest('a[href]');
+   if(!link||link.origin!==location.origin)return;
+   if(link.hash==='#book'&&['/','/index.html'].includes(link.pathname))count('book_link');
+   if(!game&&link.pathname==='/game.html'&&!link.search.includes('educator=1'))count('game_link');
+   if(question&&link.pathname==='/educator-guide.pdf')count('pdf_guide');
+   if(homepage&&link.pathname==='/schools.html')count('bulk_link');
+ },true);
+ if(homepage&&'IntersectionObserver' in window){
+   const reader=document.querySelector('.reader');
+   if(reader){
+    const watch=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=0.25)){count('preview_read');watch.disconnect()}
+    },{threshold:0.25});
+    watch.observe(reader);
+   }
+ }
+ return count;
+})();
 
 function landing(path,allowAds){
  const u=new URL(location.origin+path),incoming=new URLSearchParams(location.search);
@@ -140,7 +188,12 @@ function enable(withAds=false){
  const tag=doc.createElement('script');tag.async=true;tag.onerror=()=>{if(frame?.contentWindow===win)settings.textContent='Analytics unavailable · Turn off'};tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+(ads?adsId:id);doc.head.append(tag);
  settings.textContent=ads?'Analytics and Ads on · Turn off':'Analytics on · Turn off';
 }
-window.measure=k=>{if(blocked()){if(frame)stop();return}if(!frame||!events.has(k))return;
+window.measure=k=>{
+ if(marketing&&events.has(k)){
+   tally(k);
+   if(homepage&&(amazon.has(k)||k==='bn_click'))tally('retailer');
+ }
+ if(blocked()){if(frame)stop();return}if(!frame||!events.has(k))return;
  const g=frame.contentWindow.gtag;
  if(homepage&&amazon.has(k)){
    g('event','amazon_click',{placement:k.slice(7),book_origin:bookOrigin,send_to:id});
@@ -156,7 +209,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-event]');
 const close=()=>{if(panel.open)panel.close();panel.replaceChildren()};
 const banner=document.createElement('aside');
 banner.id='fcCookies';banner.setAttribute('aria-label','Cookie choices');
-const detail='<a href="privacy.html" target="_blank" rel="noopener">Privacy</a>';
+const detail='<a href="privacy.html#counts" target="_blank" rel="noopener">Privacy &amp; count opt-out</a>';
 const signup=()=>{panel.innerHTML='<h3>Email updates</h3><p>Subscribe on Mailchimp for occasional book and classroom updates. Unsubscribe anytime.</p><p><a href="https://fuelingcuriosity.us2.list-manage.com/subscribe?u=02e6b77d4f08f66dcd6e46354&amp;id=a5e67c4b9a" target="_blank" rel="noreferrer noopener">Continue to Mailchimp ↗</a></p><button>Close</button>';panel.querySelector('button').onclick=close};
 function message(msg){
  panel.innerHTML='<p></p><button>Close</button>';panel.querySelector('p').textContent=msg;
@@ -168,7 +221,7 @@ function disable(){
 function choices(root,news=false){
  const inline=root===banner;
  const title=question?'Question page statistics':news?'Email updates':game?'Share adult play statistics?':'Cookie choices';
- const copy=question?'Allow Cloudflare to count question page visits and measure load times in this tab for 30 minutes?':news?'Choose your age group to continue.':game?'Playing yourself? Allow Google Analytics session cookies for this game, including units, routes and retries. Turn off in Pause before sharing.':'Allow Google Analytics cookies to count visits, book clicks and downloads? Cloudflare measures performance on the homepage and question pages.';
+ const copy=question?'Allow Cloudflare to count question page visits and measure load times in this tab for 30 minutes?':news?'Choose your age group to continue.':game?'Playing yourself? Allow Google Analytics session cookies for this game, including units, routes and retries. Turn off in Pause before sharing.':'US visitors contribute to daily totals without analytics cookies. Allow optional Google Analytics cookies and Cloudflare performance measurement too?';
  root.innerHTML='<h3>'+title+'</h3><p>'+copy+' '+detail+'</p>'+
  (homepage&&!news?'<label class="adOpt"><input type="checkbox"> Also allow Google Ads cookies for Amazon clicks. No personalized ads.</label>':'')+
  '<div class="fcActions"><button type="button" class="fcNo">'+(news?'Cancel':'Decline')+'</button><button type="button" class="fcYes">'+(news?'Continue':'Accept')+'</button></div>';
@@ -239,6 +292,9 @@ if(game){
  const units=new Set('home extraction desalter distillation hydrotreating gasoline jetfuel ulsd logistics pump-swap pipe-xray vac alky reformer fcc coker coker-frac sru heat water control dock transport finale'.split(' '));
  const products=new Set('lpg naphtha jetfuel diesel gasoline resid vtb vgo gasoil truck railcar ship barge pipeline'.split(' '));
  window.fcEvent=(event,unit,item,mode)=>{
+  if(['run_start','mission_start','first_delivery','game_complete'].includes(event)){
+   if((event==='mission_start')===practicePage)tally(event);
+  }
   if(!frame)return;
   if(blocked()){stop();return}
   if(!allowed.has(event)||!units.has(unit))return;
@@ -249,7 +305,7 @@ if(game){
 }
 window.fcClassChange=on=>{
  classroom=on;
- if(on){adult=false;remember(null);banner.remove();purge();close();stop()}
+ if(on){window.dispatchEvent(new Event('fc-stop-counts'));adult=false;remember(null);banner.remove();purge();close();stop()}
  settings.hidden=game&&on;
 };
 window.addEventListener('storage',e=>{if(e.key==='rr50.class'&&e.newValue==='1')window.fcClassChange(true)});

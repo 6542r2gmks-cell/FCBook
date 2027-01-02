@@ -9,7 +9,7 @@ run(async(newPage,origin)=>{
  const checkRibbon=async()=>{
    const links=page.locator('#siteLinks a');
    assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
-     ['index.html','learn.html','index.html#book']);
+     ['index.html','learn.html','index.html?from=game#book']);
    assert(await links.evaluateAll(nodes=>nodes.every(a=>{
      const r=a.getBoundingClientRect();
      return r.height>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight+1&&
@@ -79,8 +79,8 @@ run(async(newPage,origin)=>{
  await play.tap();
  await page.locator('#deck').waitFor();
  await checkRibbon();
- await page.locator('#siteLinks a[href="index.html#book"]').tap();
- await page.waitForURL('**/index.html#book');
+ await page.locator('#siteLinks a[href="index.html?from=game#book"]').tap();
+ await page.waitForURL('**/index.html?from=game#book');
  await page.locator('#book .sample:visible').first().waitFor();
  await page.goBack();
  await checkRibbon();
