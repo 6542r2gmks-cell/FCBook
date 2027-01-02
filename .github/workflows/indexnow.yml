@@ -1,5 +1,8 @@
 name: IndexNow
 on:
+  pull_request:
+    branches: [main, staging]
+  merge_group:
   push:
     branches: [main]
   workflow_dispatch:
@@ -12,11 +15,29 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: indexnow-production
+  group: fc-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  verify:
+    name: FC regression checks
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: node tests/lesson-links.js
+      - run: node tests/question-privacy.js
   notify:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
