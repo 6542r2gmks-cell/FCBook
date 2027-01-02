@@ -14,7 +14,7 @@
     "test:game": "node tests/full-flow-check.js",
     "test:site": "node tests/continuity-check.js && node tests/navigation.js",
     "test:orders": "node tests/site-metadata.js && node workers/quotes/test.mjs && node tests/planner.js",
-    "test:questions": "node tests/questions.js && node tests/pressure-control.js && node tests/research.js && node workers/count/test.mjs && node tests/count-transport.js && node tests/counts.js",
+    "test:questions": "node tests/questions.js && node tests/pressure-control.js && node tests/research.js && node workers/count/test.mjs && node tests/count-transport.js && node tests/counts.js && node tests/lesson-links.js && node tests/question-privacy.js",
     "test": "npm run test:syntax && npm run test:questions && npm run test:orders && npm run test:game && npm run test:site"
   },
   "repository": {

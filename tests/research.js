@@ -11,6 +11,8 @@ run(async(newPage,origin)=>{
  const p=await newPage({hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
  const open=f=>p.goto(origin+f+'.html');
  const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url());
+ await open('glossary');await p.fill('#find6 input','tanker truck');await fit();
+ assert(await p.locator('#find6 li a[href="tanker-truck.html"]').count());
  await open('learn');
  for(const [word,file] of Object.entries({'refinery game':'game','printable refinery game':'refinery-team-game','chemical formula':'how-gasoline-is-made','tanker truck':'how-fuel-travels','feedback loop':'process-control','balloon':'refinery-flares','bulk orders':'schools','teachers':'educators','weight calculator':'oil-products','barrels calculator':'barrel-of-oil'})){
   await p.fill('#q6',word);assert(await p.locator('#find6 li a[href^="'+file+'.html"]').count(),word);

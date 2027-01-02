@@ -4,6 +4,9 @@
 const id='G-9HQSSELPK5', key='fcstats';
 const live=location.protocol==='https:'&&['www.fuelingcuriosity.com','fuelingcuriosity.com'].includes(location.hostname);
 const question=document.currentScript?.hasAttribute('data-question')===true;
+const resourcePage=document.currentScript?.hasAttribute('data-resource');
+const resource=resourcePage&&
+ /^\/(educators|activities|teacher-guide|coloring|activity-pack)\.html$/.test(location.pathname);
 const game=document.body.classList.contains('run');
 let classroom=new URLSearchParams(location.search).get('educator')==='1';
 function isSchool(){
@@ -58,7 +61,7 @@ const tally=(()=>{
  const path=location.pathname;
  const page=homepage?(bookOrigin==='game'?'game_home':'home'):
    game?(practicePage?'practice':'game'):
-   question||marketing?path.slice(1).replace(/\.html$/,''):'';
+   resource||question||marketing?path.slice(1).replace(/\.html$/,''):'';
  const optOut=()=>{try{return localStorage.getItem('fc.noCounts')==='1'}catch{return true}};
  let halted=false;
  const denied=()=>halted||blocked()||optOut()||previous()==='limited';
@@ -83,6 +86,12 @@ const tally=(()=>{
  document.addEventListener('click',event=>{
    const link=event.target.closest('a[href]');
    if(!link||link.origin!==location.origin)return;
+   if(resource){
+     const pdf={'/educator-guide.pdf':'pdf_guide','/refinery-coloring-book.pdf':'pdf_coloring',
+       '/fueling-curiosity-stem-activity-pack.pdf':'pdf_pack','/classroom-sponsorship.pdf':'sponsorship_pdf'}[link.pathname];
+     if(pdf)count(pdf);
+     if(link.pathname==='/schools.html')count('bulk_link');
+   }
    if(link.hash==='#book'&&['/','/index.html'].includes(link.pathname))count('book_link');
    if(!game&&link.pathname==='/game.html'&&!link.search.includes('educator=1'))count('game_link');
    if(question&&link.pathname==='/educator-guide.pdf')count('pdf_guide');
@@ -99,6 +108,8 @@ const tally=(()=>{
  }
  return count;
 })();
+// Resource pages never initialize third-party tags or cookie controls.
+if(resourcePage){panel.remove();return}
 
 function landing(path,allowAds){
  const u=new URL(location.origin+path),incoming=new URLSearchParams(location.search);

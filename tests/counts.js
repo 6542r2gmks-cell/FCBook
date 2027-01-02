@@ -40,15 +40,32 @@ run(async(newPage,origin)=>{
  assert(calls.includes('game:book_link')&&calls.includes('game_home:view'));
  await visit('octane.html?private=none');
  assert.deepEqual(calls,['octane:view']);
+ for(const [name,file,action] of [
+   ['educators','classroom-sponsorship.pdf','sponsorship_pdf'],['activities','educator-guide.pdf','pdf_guide'],
+   ['teacher-guide','educator-guide.pdf','pdf_guide'],['coloring','refinery-coloring-book.pdf','pdf_coloring'],
+   ['activity-pack','fueling-curiosity-stem-activity-pack.pdf','pdf_pack']]){
+   await visit(name+'.html?educator=1');assert.equal(probes,0);
+   await visit(name+'.html');
+   await page.locator('a[href="'+file+'"]').first().evaluate(a=>{
+     a.addEventListener('click',e=>e.preventDefault());a.click();a.click();
+   });
+   await page.waitForTimeout(200);
+   assert.deepEqual(calls.sort(),[name+':'+action,name+':view'].sort());
+ }
+ us=false;await visit('educators.html');assert.deepEqual(calls,[]);
  us=false;await visit('index.html');assert.equal(probes,1);assert.deepEqual(calls,[]);
  us=true;await visit('privacy.html#counts');await page.click('#countPreference');
  await visit('index.html');assert.equal(probes,0);
  await visit('privacy.html#counts');await page.click('#countPreference');
  await visit('game.html?educator=1');assert.equal(probes,0);
  await visit('octane.html');assert.equal(probes,0);
+ await visit('coloring.html');assert.equal(probes,0);
  await page.evaluate(()=>localStorage.clear());
+ await page.addInitScript(()=>{if(location.pathname==='/educators.html')Object.defineProperty(navigator,'doNotTrack',{value:'1'})});
+ await visit('educators.html');assert.equal(probes,0);
  await page.addInitScript(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:true}));
  await visit('index.html');assert.equal(probes,0);
+ await visit('teacher-guide.html');assert.equal(probes,0);
  assert.deepEqual(bad,[]);assert.deepEqual(outside,[]);
  await page.unrouteAll({behavior:'wait'});
 });

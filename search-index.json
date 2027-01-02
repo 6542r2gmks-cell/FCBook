@@ -8,8 +8,8 @@
  {
   "title": "How much gasoline comes from a barrel of oil?",
   "url": "barrel-of-oil.html",
-  "keywords": "",
-  "summary": "A 42-gallon barrel of crude yields about 20 gallons of gasoline on average in the US. See why all the products together can exceed 42 gallons."
+  "keywords": " barrels gallons liters litres bbl calculator volume conversion",
+  "summary": "Convert oil barrels to US gallons and liters. See how a 42-gallon barrel yields about 20 gallons of gasoline and compare diesel, jet fuel and other products."
  },
  {
   "title": "Why does the US import oil if it also exports oil?",
@@ -20,8 +20,8 @@
  {
   "title": "Why are so many refineries near rivers and oceans?",
   "url": "refinery-locations.html",
-  "keywords": "geography ports barges oceans rivers coastal refinery location corpus christi water shipping cooling transport draft air draft berth ship tankers laytime demurrage bridge clearance tide ballast towboat channel port",
-  "summary": "Compare a tanker and a river barge, unload their cargo to see draft change, and find out when waiting for a refinery dock costs money."
+  "keywords": "geography ports barges oceans rivers coastal refinery location corpus christi water shipping cooling transport",
+  "summary": "A deep channel can serve as both a front door for crude oil and a back door for finished fuels. Tankers and barges can carry large loads to places a pipeline may never reach."
  },
  {
   "title": "Why are refinery towers so tall?",
@@ -51,19 +51,19 @@
   "title": "How is gasoline made?",
   "url": "how-gasoline-is-made.html",
   "keywords": "",
-  "summary": "Trace crude oil through separation, conversion and blending. Compare gasoline ingredients and see why summer and winter blends differ."
+  "summary": "Follow crude oil through separation and blending. Compare three molecules to discover what gasoline is made of and why it has no single chemical formula."
  },
  {
-  "title": "What do 87, 89 and 93 on the gas pump mean?",
+  "title": "What do 87, 89 and 93 octane mean?",
   "url": "octane.html",
-  "keywords": "87 89 93 AKI RON MON premium regular engine knock",
-  "summary": "87, 89 and 93 are US gasoline octane ratings. See how knock starts and whether a car that takes regular benefits from premium fuel."
+  "keywords": "87 89 91 92 93 gas pump AKI RON MON engine knock regular premium",
+  "summary": "Compare regular and premium gas, see what causes engine knock and use the octane calculator to estimate the rating and cost of a mixed fill-up."
  },
  {
   "title": "How much does a gallon of gasoline weigh?",
   "url": "oil-products.html",
-  "keywords": "",
-  "summary": "A US gallon of gasoline weighs about 6.2 pounds. Compare equal volumes of gasoline and water to see how density changes the weight."
+  "keywords": " gallon of gas weight calculator pounds kilos kg gasoline weigh mass gallons conversion",
+  "summary": "A gallon of gas weighs about 6.2 pounds. Calculate the weight of any fuel load in pounds and kilograms and compare it with the same volume of water."
  },
  {
   "title": "What happens if you put diesel in a gas car or gas in a diesel truck?",
@@ -84,6 +84,12 @@
   "summary": "As jet fuel cools, wax crystals can form and restrict flow. Watch a filter change and learn why refineries test fuel before it flies."
  },
  {
+  "title": "How much does jet fuel cost for one flight?",
+  "url": "flight-cost.html",
+  "keywords": "jet fuel cost flight calculator plane price passenger gallons airline nonstop connection aviation fuel burn",
+  "summary": "Compare nonstop and connecting flights from Houston. Choose an airplane, fill its seats and split the estimated jet fuel bill among the passengers."
+ },
+ {
   "title": "Why does diesel fuel have so little sulfur?",
   "url": "fuel-blending.html",
   "keywords": "sulfur sulphur diesel hydrogen hydrotreating H2S bus",
@@ -96,10 +102,40 @@
   "summary": "Gasoline and diesel travel in batches through a shared pipeline. See where they mix and how terminals separate the mixed fuel called transmix."
  },
  {
-  "title": "Do all gas stations get their gas from the same refinery?",
+  "title": "How many gallons does a fuel tanker truck hold?",
+  "url": "tanker-truck.html",
+  "keywords": "capacity weight oval round compartments gasoline delivery",
+  "summary": "Load a tanker and see why the trailer can have space for more gasoline when the truck is already too heavy."
+ },
+ {
+  "title": "How does a gas pump know when to stop?",
+  "url": "gas-pump-shutoff.html",
+  "keywords": "automatic shutoff full tank click venturi nozzle",
+  "summary": "Look inside the nozzle and see why a splash can make it click off early."
+ },
+ {
+  "title": "Why do oil refineries have so many pipes?",
+  "url": "refinery-pipes.html",
+  "keywords": "distillation split streams mixing steam rack instrument air cooling water expansion loop pipes",
+  "summary": "Follow ten lines across one pipe rack, from the crude feed to the four separate products."
+ },
+ {
+  "title": "Why do gas stations run out of gas?",
+  "url": "how-fuel-travels.html#runout",
+  "keywords": "gas station sells out gasoline underground storage tanks delivery late traffic tanker truck capacity",
+  "summary": "Move through a beach weekend and see which tank runs dry when the truck is late."
+ },
+ {
+  "title": "What happens when a refinery loses power?",
+  "url": "refinery-power-outage.html",
+  "keywords": "cooling water heat up control room power outage restart pumps",
+  "summary": "Watch pressure rise when cooling stops. Follow the vapor to the flare, then bring cooling back."
+ },
+ {
+  "title": "Where do gas stations get their gas?",
   "url": "how-fuel-travels.html",
-  "keywords": "station brands additives terminal pipeline truck",
-  "summary": "Different brands can sell gasoline from the same refinery. Follow fuel through shared pipelines, terminal tanks and the loading rack."
+  "keywords": "where does gas come from fuel delivery terminal truck pipeline same brand station",
+  "summary": "Trace fuel from the refinery to your gas station. Look inside a tanker truck and see how long a delivery lasts when sales double."
  },
  {
   "title": "Can used cooking oil or plants become jet fuel?",
@@ -108,10 +144,10 @@
   "summary": "Yes. A refinery can use hydrogen and catalysts to change fats and plant oils into hydrocarbons suitable for a jet fuel blend. Filtering fryer oil alone leaves the wrong molecules for an airplane."
  },
  {
-  "title": "Why do refineries burn gas instead of using it?",
+  "title": "Why do oil refineries flare?",
   "url": "refinery-flares.html",
-  "keywords": "",
-  "summary": "Why does a refinery flare burn gas? Follow vapor from a vessel to a flare and see how a restricted outlet can cause pressure to rise."
+  "keywords": "why do oil refineries burn off gas flare flaring fire flame pressure relief balloon popping stack",
+  "summary": "Add gas to a balloon and a steel vessel. Watch the gauge rise and see how a relief valve sends vapor to a refinery flare."
  },
  {
   "title": "Why does oil float on water?",
@@ -126,21 +162,21 @@
   "summary": "A floating roof moves with the oil level to reduce vapor space and evaporation. Change the tank level to see how the roof and edge seal work."
  },
  {
-  "title": "Why can two instruments disagree about the same oil?",
+  "title": "How does refinery process control work?",
   "url": "process-control.html",
-  "keywords": "shower analyzer sensor delay oscillation temperature controls feedback",
-  "summary": "Why does a shower get hotter after you turn it down? Compare feedback delays, overshoot and oscillation, then see how refinery control loops interact."
+  "keywords": "sensors analyzer delay feedback shower oscillation valves temperature tower controller loop control loops simulator",
+  "summary": "Adjust a shower, follow three control loops in a refinery tower and see why an octane analyzer takes time to show the effect of a change."
  },
  {
   "title": "Why do refineries look like glowing cities at night?",
   "url": "refineries-at-night.html",
-  "keywords": "lights smoke steam clouds glow night cooling towers shifts flare lighting cooling tower plume reflections steam night shift",
-  "summary": "Slide from daylight to night to see how electric lights trace refinery towers, illuminate cooling tower clouds and reflect across the water."
+  "keywords": "lights smoke steam clouds glow night cooling towers shifts flare",
+  "summary": "Many refineries run around the clock. Rows of work lights trace the stairs, platforms and pipes people need to see. A bright flame above the plant has a different job."
  },
  {
   "title": "What happens during a refinery turnaround?",
   "url": "refinery-turnaround.html",
-  "keywords": "maintenance turnaround shutdown outage repair pit stop cranes inspection traffic workers jobs P6 critical path float shifts schedule startup trays",
+  "keywords": "maintenance turnaround shutdown outage repair pit stop cranes inspection traffic workers jobs P6 critical path float shifts schedule startup trays length duration shift weeks family",
   "summary": "A refinery turnaround is a planned shutdown for inspection and repairs. See why crews work around the clock and how one late job can change the restart date."
  },
  {
@@ -152,7 +188,7 @@
  {
   "title": "Free refinery STEM activities for educators",
   "url": "educators.html",
-  "keywords": "lesson teacher classroom school guide pdf NGSS TEKS",
+  "keywords": "lesson teacher classroom school guide pdf NGSS TEKS teachers resources worksheets",
   "summary": "Plan a free refinery STEM lesson with printable worksheets, a teacher guide and classroom mode in The Great Refinery Run."
  },
  {
@@ -164,7 +200,7 @@
  {
   "title": "Refinery coloring book",
   "url": "coloring.html",
-  "keywords": "",
+  "keywords": " coloring pages printable kids",
   "summary": "Print a free oil refinery coloring book and trace the path from a distillation tower to a storage tank. Use different colors for liquids and vapors."
  },
  {
@@ -194,7 +230,7 @@
  {
   "title": "Put a refinery in every student’s hands.",
   "url": "schools.html",
-  "keywords": "bulk sponsor donations prices classroom books pricing",
+  "keywords": "bulk sponsor donations prices classroom books pricing orders quote sets school",
   "summary": "Request books for school visits, employee family days, museum shops and library donations."
  },
  {
@@ -364,5 +400,47 @@
   "url": "author.html",
   "keywords": "author engineer biography sources editorial corrections",
   "summary": "Meet Taylor and see how the refinery lessons are written."
+ },
+ {
+  "title": "Can you mix regular and premium gas?",
+  "url": "octane.html#blend",
+  "keywords": "octane calculator mixing gasoline gas 87 89 91 92 93 tank price gallons cost",
+  "summary": "Change the mix and compare the estimated octane and cost of a fill-up."
+ },
+ {
+  "title": "Free oil refinery simulator game",
+  "url": "game.html",
+  "keywords": "refinery games simulator free oil simulation run online browser playable",
+  "summary": "Play The Great Refinery Run from the well to the customer."
+ },
+ {
+  "title": "Printable refinery team game",
+  "url": "refinery-team-game.html",
+  "keywords": "teachers classroom printable games elementary refinery activity project worksheet",
+  "summary": "Route three trucks, compare plans and try a detour. Print the student page and teacher key."
+ },
+ {
+  "title": "What is gasoline made of?",
+  "url": "how-gasoline-is-made.html#composition",
+  "keywords": "molecule chemical formula components composition ingredients",
+  "summary": "Pick a molecule and see why gasoline has more than one formula in the tank."
+ },
+ {
+  "title": "How often does a gas station get refilled?",
+  "url": "how-fuel-travels.html#tanker",
+  "keywords": "tanker truck delivery fuel gas tanker compartments gallons grades",
+  "summary": "Follow two fuel grades from a truck to separate tanks."
+ },
+ {
+  "title": "Classroom sponsorship",
+  "url": "sponsor.html",
+  "keywords": "sponsor sponsorship classroom budget company schools",
+  "summary": "Estimate how many books your budget can provide."
+ },
+ {
+  "title": "How long does a refinery turnaround last?",
+  "url": "refinery-turnaround.html#duration",
+  "keywords": "shift work duration days weeks",
+  "summary": "Follow the day and night crews through a four-week example."
  }
 ]
