@@ -51,6 +51,8 @@ Read [the project handoff](docs/HANDOFF.md) for the last verified release, owner
 
 ## Game behavior to protect
 
+- Keep the Home, Questions and Book ribbon usable from question launches, Full game, active play, dialogs and bonus missions. Reserve its space above the phone safe area. Book opens the site’s sample reader. Educator mode hides website links and explains why on the start screen.
+
 - Audit before introducing or widening any reduced-motion behavior anywhere. Never apply a blanket animation override. Compare normal and reduced preferences on the affected interactions and on game progression. Check timers, visible cues, animation callbacks, inputs, retries, phase changes and saved credit. See [the regression checklist](docs/HANDOFF.md#motion-and-game-regression-checks).
 - Keep the oil journey visible on desktop and stage recaps available on phones. Keep blend failure feedback specific and actionable without giving away the first attempt. Preserve the reformer’s everyday examples of benzene, toluene and xylene uses.
 

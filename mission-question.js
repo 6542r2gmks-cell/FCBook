@@ -1,4 +1,16 @@
 (()=>{
+  // A modal makes everything outside it inert, including the website navigation.
+  const ribbon=document.getElementById('siteLinks');
+  const panel=document.getElementById('panel');
+  const footer=document.querySelector('.footer');
+  if(ribbon&&panel&&footer){
+    const placeRibbon=()=>{
+      if(panel.open)panel.append(ribbon);
+      else footer.before(ribbon);
+    };
+    new MutationObserver(placeRibbon).observe(panel,{attributes:true,attributeFilter:['open']});
+    placeRibbon();
+  }
   const link=document.getElementById('missionQuestion');
   const mission=new URLSearchParams(location.search).get('mission');
   const lessons=new Map([
