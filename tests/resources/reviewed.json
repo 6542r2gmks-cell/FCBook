@@ -1,0 +1,19 @@
+{
+  "game.html": "9db37ecb355c9174c176da170584ffec92cd5fa3044acbd38356c980f83c2b2a",
+  "script.js": "b4624e694f93a7df4f89167179797f17cb282c7932018a481ed427fae035d7d7",
+  "styles.css": "941357dbf24104af155e0b4a93c97f1a2291a904ecceb687d9e762b9c00e413a",
+  "run.css": "6058c94f42376c5bda7441e0a8f6c8567748a4c9a630119e5e5f854701d0e972",
+  "units56.js": "7f435b63b08326268277929245569e55d17e4ce317a605f462094891e7bdd950",
+  "units56.css": "4db5b48c957a219d8a0d8315fab476482ea46560966757ba8dbce4e50d85011a",
+  "mission-question.js": "8914dfa994d377fe28c5c753f269cee99b6b51c2602f098f3cdc7756c826e730",
+  "tests/resources/capture.js": "7a075d021eaa9c9fa4ecc891feea4e4f9351f4a65a86fedc61ac7c23a07a333d",
+  "tests/resources/build.py": "90417811093b68005d8bc972e2677f9abeaca82acc20660dbeb5d5ac23d0763f",
+  "media/DMSans_400Regular.woff2": "d21aa0a5c0c3b19d0d273200524646e5ccb3ce74676e61fab17ed445910b08ef",
+  "media/DMSans_700Bold.woff2": "9046879774d3953502401ad2497a678d5aa0fe09b5167e45f432de1d6be54ddd",
+  "media/Fraunces_700Bold.woff2": "236424d8c43798f94d2e537b7d31e0178495fb6e81bce3ada7c4550afbe4536a",
+  "educator-guide.pdf": "663fefca02171f310f52580a1eafdfbcbdee914aaa75da0d5a21dc35cf7baadb",
+  "student-worksheet.pdf": "626ba8ca9400c7986dec2e7ebea84a6a03f83156fb8ad48efc71df0a189b8765",
+  "teacher-key.pdf": "4285a2c99f6e0c5e296c512b042db6af8d741c2f441743451ea8c7cb1212c779",
+  "fueling-curiosity-stem-activity-pack.pdf": "2f1f911a721c690033ba2fc515d4336c1682715baef0f1e637827fe3b71b2ace",
+  "refinery-coloring-book.pdf": "6b3117bdc36da7bc25fddd5db37811c4b959e0b83a630cde25ae4825e9bf8314"
+}
