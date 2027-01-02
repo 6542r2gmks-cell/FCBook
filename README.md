@@ -212,3 +212,9 @@ python3 .github/production.py release
 ```
 
 Local mode checks linked files and fragments. Health mode probes the key public endpoints. Release mode compares against your checkout, so use the revision deployed on main. Inspect the failed job before taking action. A failure does not roll back a deployment. IndexNow and verification run independently. Keep the private monitor for alerts and fallback coverage, plus the weekly review. See the [quote Worker](workers/quotes/README.md) for handling uncertain receipts.
+
+## Refreshing classroom PDFs
+
+Install Python dependencies in a virtual environment with `python3 -m pip install reportlab pymupdf pillow fonttools brotli`. Run `npm ci` and `npm run resources:build` from the repository root. Chromium captures Educator mode on loopback. The PDF builder reads the three original illustrations from the existing coloring book and validates the page sizes, navigation, artwork, facts and screenshot count.
+
+Review the five PDFs in `test-results/guide/` against the game, including randomized tasks, printed answers and mobile controls. Keep the guide link version in script.js aligned with game.html. After review, copy the five PDFs to the root, run `node tests/resources/check.js --record`, then `npm test`. Commit the PDFs and reviewed.json together. The regression check flags changes to the reviewed inputs or downloads. Keep captures and temporary fonts out of git.
