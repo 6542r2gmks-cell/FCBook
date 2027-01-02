@@ -116,7 +116,7 @@ def main():
             continue
         jobs = api(f"actions/runs/{r['id']}/jobs")["jobs"]
         if any(step["name"] == "Record successful notification" and step["conclusion"] == "success"
-               for job in jobs for step in job["steps"]):
+               for job in jobs for step in (job.get("steps") or [])):
             base = r["head_sha"]
             break
     if not base or os.environ.get("FULL") == "true":

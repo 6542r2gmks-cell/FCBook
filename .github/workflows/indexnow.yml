@@ -1,5 +1,10 @@
 name: IndexNow
 on:
+  schedule:
+    - cron: '19 * * * *'
+  pull_request:
+    branches: [main, staging]
+  merge_group:
   push:
     branches: [main]
   workflow_dispatch:
@@ -12,11 +17,35 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: indexnow-production
+  group: fc-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  verify:
+    name: FC regression checks
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Require a trusted repository branch for executable tests
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo 'Review external contributions manually before testing on a trusted branch.'
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 .github/production.py local
+      - run: npm test
+      - run: node tests/lesson-links.js
+      - run: node tests/question-privacy.js
   notify:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -33,3 +62,57 @@ jobs:
       - name: Record successful notification
         if: steps.notify.outputs.sent == 'true'
         run: echo "IndexNow is up to date for $GITHUB_SHA"
+
+  production:
+    name: FC public site verification
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for Pages and check the deployed site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd .github
+          python3 - <<'PYTHON'
+          import os
+          import time
+          import indexnow
+          import production
+          sha = os.environ['GITHUB_SHA']
+          if indexnow.wait_for_pages(sha):
+              os.chdir('..')
+              for attempt in range(3):
+                  if indexnow.api('commits/main')['sha'] != sha:
+                      print('Superseded by a newer release')
+                      break
+                  if not production.main('release'):
+                      break
+                  if attempt == 2:
+                      raise SystemExit(1)
+                  time.sleep(120)
+          PYTHON
+
+  scheduled:
+    name: FC scheduled public checks
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check availability hourly and audit public files Monday morning
+        env:
+          TZ: America/Chicago
+        run: |
+          if [ "$(date +%u-%H)" = "1-08" ]; then
+            python3 .github/production.py release
+          else
+            python3 .github/production.py health
+          fi
