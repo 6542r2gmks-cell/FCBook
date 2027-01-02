@@ -817,7 +817,7 @@ body.run{--ink:#102e50;--ocean:#106b73;--sand:#ffbc62;color:var(--ink);backgroun
 .run #panel #extras46 button{background:#e7f5ff;color:#113453;border:2px solid #8fb4cf;margin:0;display:grid;justify-items:center;font-size:15px}
 #extras46 svg{width:62px;background:#174165;border-radius:10px;padding:3px}
 .run #panel.playing46{width:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:0;border-radius:0;margin:0;inset:0}
-#panel.playing46>:not(#b45){display:none!important}
+#panel.playing46>:not(#b45,#siteLinks){display:none!important}
 #panel #b45:not([hidden]){display:flex;position:relative;background:linear-gradient(#fff,#e9f7ff);font-family:inherit}
 #panel #b45 header{background:#112f50;color:#fff;padding:6px;border-radius:12px}
 #panel #b45 .play45,#panel #b45 .hub45,#panel #b45 .hub45 p{background:none;color:#123758}
@@ -1661,3 +1661,43 @@ body.run #game-container:has(#phase-4.active #hg){background:#112f48!important}
 .assayNeedle{transform-origin:70px 72px;transform:rotate(var(--end))}
 @media(prefers-reduced-motion:no-preference){.assayNeedle{animation:readSample .54s ease-out both}@keyframes readSample{from{transform:rotate(var(--start))}to{transform:rotate(var(--end))}}}
 @media(max-height:450px){.blendDial{grid-template-columns:110px 1fr;padding:5px 8px}.blendDial b,.blendDial span{display:inline;margin-right:6px}.run #panel:has(.blendReport) .panelTop{font-size:17px;padding:6px 0}}
+
+/* Keep a way back to the website from practice, full runs and bonus games. */
+body.run:not(.school50){
+ --ribbon:calc(48px + env(safe-area-inset-bottom,0px));
+ padding-bottom:var(--ribbon);
+}
+.run #siteLinks{
+ position:fixed;inset:auto 0 0;z-index:1100;
+ display:flex;justify-content:center;align-items:center;
+ box-sizing:border-box;height:var(--ribbon);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ background:#0b2845;box-shadow:inset 0 1px #ffffff38;
+}
+.run #siteLinks a{
+ flex:1;max-width:180px;display:flex;align-items:center;justify-content:center;gap:7px;
+ height:100%;font:700 15px/1.2 system-ui,sans-serif;color:#fff;text-decoration:none;touch-action:manipulation;
+}
+.run #siteLinks svg{width:20px;height:20px;fill:none;stroke:#91efdf;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.run #siteLinks a:last-child svg{stroke:#ffbd70}
+.run #siteLinks a:is(:hover,:active,:focus-visible){background:#184768}
+.run #siteLinks a:focus-visible{outline:3px solid #ffbd70;outline-offset:-4px}
+.run:not(.school50) #game-container #phase-0.active:is(.screen,#phase-0){min-height:min(810px,100dvh - var(--ribbon))}
+.run:not(.school50) #panel:not(.playing46){
+ bottom:var(--ribbon);max-height:min(89dvh,100dvh - var(--ribbon) - 12px);
+}
+.run:not(.school50) #panel.playing46 #b45{height:calc(100dvh - var(--ribbon))}
+.run.school50 #phase-0 .splash-actions:after{
+ content:"Educator mode hides website links";grid-column:1/-1;color:#a6efe5;font-size:14px;text-align:center;
+}
+@media(max-width:380px){
+ .run #siteLinks a{gap:4px;font-size:13px}
+ .run #siteLinks svg{width:17px;height:17px}
+ .run #siteLinks a:nth-child(2){flex:1.3}
+}
+@media(min-width:1024px) and (min-height:600px){
+ .run:not(.school50) #panel:not(.playing46){max-height:calc(87dvh - var(--ribbon))}
+}
+@media(min-width:1400px) and (min-height:980px){
+ .run:not(.school50) #panel:not(.playing46){max-height:calc(76dvh - var(--ribbon))}
+}
+@media print{.run #siteLinks{display:none!important}}

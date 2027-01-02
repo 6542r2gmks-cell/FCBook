@@ -6,6 +6,16 @@ run(async(newPage,origin)=>{
  const page=await newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const open=async name=>{await page.goto(origin+'/'+name);await page.evaluate(()=>document.fonts.ready)};
  const saved=()=>page.evaluate(()=>['refineryRunProgress','run3','rr50.2.refineryRunProgress','rr50.2.run3'].map(k=>localStorage.getItem(k)));
+ const checkRibbon=async()=>{
+   const links=page.locator('#siteLinks a');
+   assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href'))),
+     ['index.html','learn.html','index.html#book']);
+   assert(await links.evaluateAll(nodes=>nodes.every(a=>{
+     const r=a.getBoundingClientRect();
+     return r.height>=44&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight+1&&
+       a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+   })),'Website links must fit and accept taps on '+page.url());
+ };
  const play=page.locator('.btn-splash');
  await open('game.html');
  await play.tap();
@@ -42,6 +52,7 @@ run(async(newPage,origin)=>{
    await page.locator('main a[href="'+href+'"]').tap();
    await page.waitForURL('**/'+href);
    await page.waitForFunction(()=>document.querySelector('.btn-splash').textContent.includes('Practice'));
+   await checkRibbon();
    await play.tap();
    const key=href.split('=')[1],bonus={water:'Wastewater',control:'Control room',dock:'Dock scheduling'}[key];
    if(bonus)await page.locator('#b45').getByText(bonus,{exact:true}).first().waitFor();
@@ -49,10 +60,38 @@ run(async(newPage,origin)=>{
      const phase=await page.locator('.map-grid [data-unit="'+key+'"]').getAttribute('data-phase');
      await page.waitForFunction(id=>Game.__debug.getSmokeSnapshot().phase===id,phase);
    }
+   await checkRibbon();
    assert.deepEqual(await saved(),before,href);
    console.log(href,'ok');
  }
- await open('game.html');
+ // Enter from an actual question, switch back, and resume the saved run.
+ await open('refinery-towers.html');
+ await page.locator('main a[href="game.html?mission=distillation"]').first().tap();
+ await page.waitForURL('**/game.html?mission=distillation');
+ await checkRibbon();
+ await page.getByRole('button',{name:'Full game',exact:true}).tap();
+ await page.waitForURL('**/game.html');
+ await checkRibbon();
  assert.match(await play.innerText(),/Continue/);
  assert.deepEqual(await saved(),before);
+ await page.reload();
+ await checkRibbon();
+ await play.tap();
+ await page.locator('#deck').waitFor();
+ await checkRibbon();
+ await page.locator('#siteLinks a[href="index.html#book"]').tap();
+ await page.waitForURL('**/index.html#book');
+ await page.locator('#book .sample:visible').first().waitFor();
+ await page.goBack();
+ await checkRibbon();
+ await page.locator('#siteLinks a[href="index.html"]').tap();
+ await page.waitForURL('**/index.html');
+ await open('game.html?mission=distillation&educator=1');
+ assert(await page.locator('#siteLinks').isHidden());
+ await page.locator('#player50').tap();
+ await page.waitForURL('**/game.html?educator=1');
+ assert(await page.locator('#siteLinks').isHidden());
+ await page.locator('#school50').tap();
+ await page.locator('#enable50').tap();
+ await checkRibbon();
 });
