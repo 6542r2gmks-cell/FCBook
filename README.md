@@ -201,7 +201,7 @@ For each `codex/*` branch:
 
 ## Native monitoring
 
-The existing IndexNow workflow separates PR tests, search submission and public site verification. Only production pushes and manual runs on main can reach the live jobs. PRs targeting staging or main run the FC regression checks job without secrets. Require that exact job name in each branch rule to enforce it. Never require the production job on a PR.
+The existing IndexNow workflow separates PR tests, search submission and public site verification. Only production pushes and manual runs on main can trigger search submissions. Hourly checks at minute 19 use health mode, switching to release mode during the Monday 8 a.m. Chicago hour. GitHub can delay scheduled runs. Fork PRs stop before checkout for manual review. Internal PRs targeting staging or main run the FC regression checks job without secrets. Require that exact job name in each branch rule to enforce it. Never require the production job on a PR.
 
 After Pages completes, the verification job checks the public pages, navigation, quote forms and configuration, same-origin assets and jet benchmark. The observation may be at most seven calendar days old in Chicago. The check uses GET only and retries anomalies. Run locally from the repository root with Python 3.11 or newer.
 

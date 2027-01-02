@@ -1,5 +1,7 @@
 name: IndexNow
 on:
+  schedule:
+    - cron: '19 * * * *'
   pull_request:
     branches: [main, staging]
   merge_group:
@@ -26,6 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Require a trusted repository branch for executable tests
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo 'Review external contributions manually before testing on a trusted branch.'
+          exit 1
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -88,3 +95,24 @@ jobs:
                       raise SystemExit(1)
                   time.sleep(120)
           PYTHON
+
+  scheduled:
+    name: FC scheduled public checks
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check availability hourly and audit public files Monday morning
+        env:
+          TZ: America/Chicago
+        run: |
+          if [ "$(date +%u-%H)" = "1-08" ]; then
+            python3 .github/production.py release
+          else
+            python3 .github/production.py health
+          fi
