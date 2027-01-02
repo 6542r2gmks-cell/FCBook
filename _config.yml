@@ -1,5 +1,8 @@
 # Keep development files out of the GitHub Pages output.
 exclude:
+  - workers
+  - docs
+  - AGENTS.md
   - tests
   - playwright.config.js
   - package.json

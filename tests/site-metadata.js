@@ -62,3 +62,28 @@ for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html')&&f!=='game.h
  for(const path of questions)assert(menu.has(path),file+' Learn menu missing '+path);
 }
 console.log('PASS homepage coverage and shared navigation for',questions.size,'questions');
+
+const search=JSON.parse(readPage('search-index.json'));
+for(const file of ['learn.html','glossary.html']){
+ const embedded=readPage(file).match(/id="index6">([\s\S]*?)<\/script>/)[1];
+ assert.deepEqual(JSON.parse(embedded),search,file+' has stale search data');
+}
+const found=new Set();
+for(const row of search){
+ assert(!found.has(row.url),row.url);found.add(row.url);
+ const target=new URL(row.url,rootURL);
+ assert.equal(target.origin,new URL(rootURL).origin);
+ const path=target.pathname.slice(1);
+ assert(fs.existsSync(path),path);
+ if(target.hash)assert(readPage(path).includes('id="'+target.hash.slice(1)+'"'),row.url);
+}
+for(const path of questions)assert(found.has(path.slice(1)),path);
+assert(readPage('glossary.html').includes('href="distillation.html">Distillation</a>'));
+for(const file of fs.readdirSync('.').filter(f=>f.endsWith('.html'))){
+ for(const [img] of readPage(file).matchAll(/<img\b[^>]*>/gi)){
+   assert(/\salt=/.test(img),file+' missing alt '+img);
+   if(file==='index.html')assert(/ width="\d+"/.test(img)&&/ height="\d+"/.test(img),img);
+ }
+}
+for(const path of ['workers','docs','AGENTS.md','tests'])assert(readPage('_config.yml').split('exclude:')[1].split('\n').includes('  - '+path),path);
+console.log('PASS search parity and destinations for',found.size,'entries, image attributes and Pages exclusions');

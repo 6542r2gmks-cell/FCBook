@@ -6,6 +6,7 @@ Each action is counted at most once per document, including when a visitor repea
 
 - Compare retailer / view for home and game_home separately. The latter is a public link label, not proof of gameplay. Retailer combines Amazon and Barnes & Noble once per document. Placement counts overlap. Clicks cannot confirm sales.
 - Compare preview_read (at least a quarter of the sample viewer visible), preview_open (enlarged sample) and preview_page (page change, including direct sample selection) to views.
+- For public educator and printable pages compare PDF and bulk order clicks to page loads. Educator mode and classroom launches remain excluded.
 - Compare question book_link and game_link to that question’s views. PDF counts mean clicks. No downstream tracking.
 - Compare schools and sponsor quote_submitted to views. quote_draft and quote_email do not establish submission or delivery.
 - For game use run_start (including resumes), first_delivery and game_complete. Practice has its own mission_start. No scores, player identities, equipment details or linked sessions. Completion may span multiple page loads.
@@ -14,4 +15,4 @@ Each action is counted at most once per document, including when a visitor repea
 
 Use a dedicated D1 database with schema.sql and only the TOTALS binding, no public workers.dev or preview URLs, logs, traces or log forwarding. Route the module exclusively to fuelingcuriosity.com/api/count. Run scheduled daily for expiry. Cloudflare processes normal transport data including IP and user agent. Country is checked at the edge and never stored. Cloudflare backup and security retention is separate from the live table. Set ENABLED to no until the notice is deployed and the browser and worker tests pass. Set yes for collection. Set no again for an immediate stop. Do not repurpose stored totals for targeting.
 
-Run npm test and both additional README checks. Exercise GET and POST through tests/count-transport.js and tests/counts.js. Unknown country, privacy signals, a disabled worker or missing configuration must never fall back to collecting. If totals are absent, check the route, binding and aggregate Worker response status before assuming zero activity. No test data belongs in production.
+Run npm test including the lesson and privacy suites. Exercise GET and POST through tests/count-transport.js and tests/counts.js. Unknown country, privacy signals, a disabled worker or missing configuration must never fall back to collecting. If totals are absent, check the route, binding and aggregate Worker response status before assuming zero activity. No test data belongs in production.

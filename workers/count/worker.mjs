@@ -7,6 +7,12 @@ const pages = {
  game:'view run_start first_delivery game_complete book_link',
  practice:'view mission_start book_link'
 };
+for(const page of ['educators','activities','teacher-guide','coloring','activity-pack']){
+ pages[page]='view game_link book_link bulk_link pdf_guide';
+}
+pages.educators+=' pdf_pack pdf_coloring sponsorship_pdf';
+pages.coloring+=' pdf_coloring';
+pages['activity-pack']+=' pdf_pack';
 for(const page of 'barrel-of-oil control-room cooking-oil-jet-fuel cracking crude-trade distillation flight-cost fuel-blending gas-prices gas-pump-shutoff how-fuel-travels how-gasoline-is-made how-refineries-work jet-fuel octane oil-products pipelines process-control refineries-at-night refinery-flares refinery-locations refinery-pipes refinery-power-outage refinery-towers refinery-turnaround summer-winter-gasoline tanker-truck water-treatment wrong-fuel'.split(' '))pages[page]='view book_link game_link pdf_guide';
 const valid=new Set(Object.entries(pages).flatMap(([p,actions])=>actions.split(' ').map(a=>p+':'+a)));
 const reply=status=>new Response(null,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
