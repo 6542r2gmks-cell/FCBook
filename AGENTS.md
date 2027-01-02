@@ -85,3 +85,7 @@ Before any build release, the releasing agent must set up localhost and run `npm
 - Use the same calculator on both pages. At 25, 100 and 500 books the planning rate is $10.99, $9.99 and $8.99 respectively for every copy. Leave smaller orders for custom pricing. Include price breaks when computing reach and show when a larger order costs less. Shipping and taxes are separate.
 - Keep the email draft available when direct service is offline. See workers/quotes/README.md. Route inquiries to hello@fuelingcuriosity.com only. No visitor-entered values in analytics. Keep form submissions disabled in previews.
 - Run npm run test:orders for the calculator, privacy-safe simulated submission, failure recovery, deduplication and sitemap metadata.
+
+## US daily counts
+
+Use workers/count/README.md and privacy.html#counts. Keep US-only, per-document aggregate actions independent of optional tags. Do not add visitor identifiers, unrestricted event values, raw referrers, attribution IDs, form data, scores or per-request logs. Preserve the separate counts opt-out, browser signals, classroom exclusion, Google and advertising opt-ins, and the daily retention job. Verify the Worker allowlist and browser coverage when adding questions or game routes. Keep automatic RUM off.
