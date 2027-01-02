@@ -106,6 +106,7 @@ async function check(newPage,origin){
     await page.mouse.up();
     await expect(slider).not.toHaveValue(old);
   }
+  await require('./sru.spec.js')(page,drag);
   await drag('#sru-drain-input',0.65);
   await click('#sru-feed-high');
   await expect(el('#sru-feed-value')).toContainText(/High.*x/);

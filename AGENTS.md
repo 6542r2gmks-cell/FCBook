@@ -78,7 +78,7 @@ Before any build release, the releasing agent must set up localhost and run `npm
 - Use one relevant B, D, F or O sample (index.html?sample=b#book, d, f or o) or one quiet family link at the end. Omit both if neither fits. Keep a useful discussion question in the lesson itself. Preserve the free teacher guide and the shared navigation and footer. Direct bulk inquiries to the dedicated school and educator routes. The homepage book storefront, necessary attribution, privacy disclosures and citations serve separate purposes.
 - Review every sitemap page on mobile and desktop. Check rendered text and artwork as well as links. The site continuity suite enforces this rule, including on Distillation and Cracking.
 - Cloudflare automatic injection is excluded for all paths. Keep the manual question beacon behind adult permission, scoped to the question pages. No Google tags on questions, no Cloudflare beacon on the game or classroom pages. Keep game playtest permission separate. Do not enable a sitewide automatic rule. Edge requests are not unique visitors.
-- Run node tests/lesson-links.js and node tests/question-privacy.js alongside the release checks. The latter serves local files under a simulated live hostname and intercepts outbound requests.
+- Keep tests/lesson-links.js and tests/question-privacy.js in npm test. The latter serves local files under a simulated live hostname and intercepts outbound requests.
 
 ## School orders and sponsorship
 
@@ -88,4 +88,4 @@ Before any build release, the releasing agent must set up localhost and run `npm
 
 ## US daily counts
 
-Use workers/count/README.md and privacy.html#counts. Keep US-only, per-document aggregate actions independent of optional tags. Do not add visitor identifiers, unrestricted event values, raw referrers, attribution IDs, form data, scores or per-request logs. Preserve the separate counts opt-out, browser signals, classroom exclusion, Google and advertising opt-ins, and the daily retention job. Verify the Worker allowlist and browser coverage when adding questions or game routes. Keep automatic RUM off.
+Use workers/count/README.md and privacy.html#counts. Keep US-only, per-document aggregate actions independent of optional tags. Do not add visitor identifiers, unrestricted event values, raw referrers, attribution IDs, form data, scores or per-request logs. Preserve the separate counts opt-out, browser signals, classroom exclusion, Google and advertising opt-ins, and the daily retention job. Verify the Worker allowlist and browser coverage when adding questions or game routes. Keep automatic RUM off. Public resource pages use only the first-party counter. Exclude classroom launches and Educator mode. Keep the Texas resource listing in the teacher section only.

@@ -32,4 +32,6 @@ for(const f of lessons)assert.equal(await send(f.slice(0,-5)+':view'),204);
 db.exec("INSERT INTO totals VALUES('2000-01-01','home','view',99)");
 await worker.scheduled({},env);
 assert.equal(db.prepare('SELECT SUM(n) n FROM totals').get().n,36);
+for(const event of ['educators:pdf_guide','activities:view','teacher-guide:pdf_guide','coloring:pdf_coloring','activity-pack:pdf_pack'])assert.equal(await send(event),204);
+for(const event of ['educators:class_link','coloring:pdf_pack','teacher-guide:email'])assert.equal(await send(event),400);
 console.log('PASS US gate, request filters, 29 questions, increments and expiry');

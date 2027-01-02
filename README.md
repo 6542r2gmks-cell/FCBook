@@ -31,8 +31,6 @@ The agent doing the release owns setup, execution, investigation and cleanup. Ru
 ```sh
 npm ci
 npm test
-node tests/lesson-links.js
-node tests/question-privacy.js
 ```
 
 On Windows use `npm.cmd` and `npx.cmd` if PowerShell restricts scripts. On macOS or Windows, install the matching browser after npm ci with `npx playwright install chromium --only-shell`. Linux x64 can use the same command. If Playwright's headless shell is absent on Linux x64, the runner uses the npm-pinned Chromium package automatically, including where the browser CDN is blocked. Set CHROMIUM_PATH to the absolute path of a working local Chromium executable to override browser selection. A package download failure is a setup error, never a passing test.
@@ -44,13 +42,13 @@ Each suite starts its own HTTP server on 127.0.0.1 with a free port, blocks requ
 | `npm run test:syntax` | Game script and test runner syntax |
 | `npm run test:game` | Homepage links and PDF download, game boot, tuning, fuel labs, sulfur recovery controls and trip, pump failure and successful retry, delivery card, receipt, map and saved credit |
 | `npm run test:site` | Sitemap pages at 320, 390 and 1366 px, links, structured data parsing, turnaround controls, both modes, every fact and its expanded text, smoke and mission checks |
-| `npm run test:questions` | Interactive lessons, calculations, pressure and control examples, research and search checks |
+| `npm run test:questions` | Interactive lessons, calculations, pressure and control examples, research, search, lesson links and privacy checks |
 | `npm run test:orders` | Page metadata, lesson paths, simulated quote service and bulk planner |
 | `npm test` | Syntax, questions, orders, game and site in order. The site suite also runs the shared menu checks at phone and desktop widths. |
 | `node tests/lesson-links.js` | Lesson art, book samples, practice links and preservation of saved progress |
 | `node tests/question-privacy.js` | Intercepted requests under a simulated production hostname, consent, educator mode and privacy choices |
 
-A pass requires exit code 0 from all four commands and successful completion of each suite. Tests use stage jumps to isolate scenarios. They do not play every possible route from extraction to the certificate. Manually exercise the changed interaction on phone and desktop, including orientation changes, touch and reduced motion where relevant.
+A pass requires exit code 0 from both commands and successful completion of each suite. Tests use stage jumps to isolate scenarios. They do not play every possible route from extraction to the certificate. Manually exercise the changed interaction on phone and desktop, including orientation changes, touch and reduced motion where relevant.
 
 ### When a check fails
 
