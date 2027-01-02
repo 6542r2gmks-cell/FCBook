@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import time
+from xml.etree import ElementTree
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -59,6 +60,8 @@ def check(path):
             require(b'learn.html' in body and b'class="category"' in body, 'Missing Learn menu')
             if name in ('schools.html', 'sponsor.html'):
                 require(re.search(rb'<form[^>]+id="quote"', body), 'Missing quote form')
+    elif name.endswith('.pdf'):
+        require(body.startswith(b'%PDF-'), 'Expected PDF')
     elif name.endswith('.js'):
         require(b'javascript' in mime and not body.lstrip().startswith(b'<'), 'Expected JavaScript')
     else:
@@ -86,7 +89,36 @@ class Page(HTMLParser):
 
 def inventory():
     pages = {p.name: Page(p.read_bytes()) for p in Path('.').glob('*.html')}
+    locs = [node.text for node in ElementTree.parse('sitemap.xml').findall('{*}url/{*}loc')]
+    require(len(locs) == len(set(locs)), 'Duplicate sitemap destination')
     assets = set()
+    for name, page in pages.items():
+        target = ROOT + ('' if name == 'index.html' else name)
+        require(page.canonical == [target] and target in locs, name+' canonical or sitemap mismatch')
+    for loc in locs:
+        if loc == ROOT or (loc.startswith(ROOT) and loc[len(ROOT):] in pages and loc != ROOT+"index.html"):
+            continue
+        require(re.fullmatch(re.escape(ROOT)+r'[a-zA-Z0-9_-]+[.]pdf', loc) and
+                Path(loc[len(ROOT):]).is_file(), 'Unexpected sitemap entry')
+        assets.add(loc[len(ROOT):])
+    directory = Path('learn.html').read_text()
+    topics = re.findall(r'<div id="topic[0-9]+"><strong>(.*?)</strong>(.*?)</div>', directory, re.S)
+    require(topics and topics[-1][0] == 'Reference', 'Check Learn directory')
+    def links(block):
+        return {urlsplit(href).path for href in re.findall(r'<a [^>]*href="([^"]+)"', block)}
+    questions = [x for _, block in topics[:-1] for x in links(block)]
+    require(len(set(questions)) == len(questions) and questions, 'Duplicate or missing lessons')
+    label = f'Explore all {len(questions)} questions'
+    require('<h2>'+label+'</h2>' in directory, 'Learn directory total')
+    for name in pages:
+        if name == 'game.html':
+            continue
+        nav = Path(name).read_text().split('<nav id="nav">')[-1].split('</nav>')[0]
+        groups = re.findall(r'<details class="category"[^>]*><summary>(.*?)<b aria-hidden="true">([0-9]+)</b></summary>(.*?)</details>', nav, re.S)
+        require(label in nav and len(groups) == len(topics), name+' Learn categories')
+        for (heading, count, body), (title, block) in zip(groups, topics):
+            require(heading == title and int(count) == len(links(block)) and
+                    sorted(links(body)) == sorted(links(block)), name+' Learn mismatch in '+title)
     for name, page in pages.items():
         for href in page.links:
             u = urlsplit(urljoin(ROOT+name, href))
@@ -112,6 +144,7 @@ def verify(path, deep):
     if not path or path.endswith('.html'):
         # Cloudflare rewrites email addresses and may append inline scripts.
         live, source = Page(data), Page(expected)
+        require(source.ids <= live.ids, 'Missing deployed anchor')
         require(live.canonical == source.canonical, 'Canonical mismatch')
         def stable(page):
             return [x for x in page.links if not x.startswith(('mailto:', '/cdn-cgi/'))]

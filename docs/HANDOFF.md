@@ -4,6 +4,8 @@ Last verified website release on January 1, 2027. Treat this as a dated baseline
 
 ## Recover the working state
 
+Read [monitoring responsibilities and manual validation](MONITORING.md) before changing checks. Use native results first and reserve AI review for exceptions.
+
 1. Check [production](https://fuelingcuriosity.com/), the current heads of [main](https://github.com/6542r2gmks-cell/FCBook/tree/main) and [staging](https://github.com/6542r2gmks-cell/FCBook/tree/staging), and open issues and pull requests. Compare both directions and inspect actual tree differences. Merge commits can change ancestry without changing files.
 2. The last website build was [PR 54](https://github.com/6542r2gmks-cell/FCBook/pull/54) into staging at `1d32e18`, followed by [PR 55](https://github.com/6542r2gmks-cell/FCBook/pull/55) into main at `8c3d8b5`. Their site files matched. Later documentation commits are expected. No website changes were waiting for approval at that point.
 3. Before the documentation branch, 29 of 30 feature branches had no commits ahead of main. The exception was `codex/linked-heaters`, 84 behind and one ahead. [PR 8](https://github.com/6542r2gmks-cell/FCBook/pull/8) was closed unmerged. Use the current process-control lesson. Do not revive that experiment just because it has a unique commit.
