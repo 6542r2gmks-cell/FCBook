@@ -39,5 +39,11 @@ export default {
    return answer(200,{ref});
   }catch{return answer(503)}
  },
- async scheduled(event,env){await env.DB.prepare("DELETE FROM receipts WHERE created < unixepoch()-86400").run()}
+ async scheduled(event,env){
+  // Check only counts. Never re-send an uncertain submission or log any request fields.
+  const row=await env.DB.prepare('SELECT count(*) AS pending FROM receipts WHERE sent=0 AND created < unixepoch()-900').first();
+  await env.DB.prepare("DELETE FROM receipts WHERE created < unixepoch()-86400").run();
+  if(!Number.isSafeInteger(row?.pending)||row.pending<0)throw Error('Quote health check unavailable');
+  if(row.pending)throw Error('Quote receipts pending over 15 minutes: '+row.pending);
+ }
 };

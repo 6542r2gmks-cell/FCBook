@@ -20,3 +20,20 @@ assert.equal(a.status,200);assert.deepEqual(await a.json(),await b.json());asser
 fail=true;assert.equal((await worker.fetch(req({...form,qty:100}),env)).status,503);
 assert.equal((await worker.fetch(req({...form,qty:100}),env)).status,409);
 console.log('PASS quote Worker with simulated spam, database and email bindings');
+
+for(const pending of [0,2,null]){
+ let cleaned=false;
+ const db={prepare(sql){
+  if(sql.startsWith('SELECT')){
+   assert.match(sql,/count\(\*\) AS pending FROM receipts WHERE sent=0 AND created < unixepoch\(\)-900$/);
+   return {async first(){return {pending}}};
+  }
+  assert.equal(sql,'DELETE FROM receipts WHERE created < unixepoch()-86400');
+  return {async run(){cleaned=true}};
+ }};
+ const result=worker.scheduled({},{DB:db});
+ if(pending===0)await result;
+ else await assert.rejects(result,pending===2?/pending over 15 minutes: 2$/:/unavailable/);
+ assert(cleaned);
+}
+console.log('PASS scheduled count, failure signal and cleanup without email');

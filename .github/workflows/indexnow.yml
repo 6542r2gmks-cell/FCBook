@@ -33,6 +33,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 .github/production.py local
       - run: npm test
       - run: node tests/lesson-links.js
       - run: node tests/question-privacy.js
@@ -54,3 +55,36 @@ jobs:
       - name: Record successful notification
         if: steps.notify.outputs.sent == 'true'
         run: echo "IndexNow is up to date for $GITHUB_SHA"
+
+  production:
+    name: FC public site verification
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for Pages and check the deployed site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd .github
+          python3 - <<'PYTHON'
+          import os
+          import time
+          import indexnow
+          import production
+          sha = os.environ['GITHUB_SHA']
+          if indexnow.wait_for_pages(sha):
+              os.chdir('..')
+              for attempt in range(3):
+                  if indexnow.api('commits/main')['sha'] != sha:
+                      print('Superseded by a newer release')
+                      break
+                  if not production.main('release'):
+                      break
+                  if attempt == 2:
+                      raise SystemExit(1)
+                  time.sleep(120)
+          PYTHON
