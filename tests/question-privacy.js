@@ -7,6 +7,7 @@ run(async(newPage,origin)=>{
  const calls=[];
  await page.route('**/*',async route=>{
    const url=route.request().url();
+   if(url===live+'api/count')return route.fulfill({status:403});
    if(url.startsWith(live))return route.fulfill({response:await route.fetch({url:origin+'/'+url.slice(live.length),maxRedirects:0})});
    calls.push(url);
    return route.fulfill({status:200,contentType:'application/javascript',body:''});
@@ -32,4 +33,5 @@ run(async(newPage,origin)=>{
  await page.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
  await page.addInitScript(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:true}));
  await load('octane.html');await click('Analytics choices');assert.deepEqual(calls,[]);
+ await page.unrouteAll({behavior:"wait"});
 });

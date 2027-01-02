@@ -25,6 +25,7 @@ run(async(newPage,origin)=>{
  const live='https://fuelingcuriosity.com/';let attempts=0;
  await page.route('**/*',async route=>{
   const req=route.request(),url=req.url();
+   if(url===live+'api/count')return route.fulfill({status:403});
   if(url===live+'api/quote'){
    if(req.method()==='GET')return route.fulfill({json:{sitekey:'unit'}});
    assert.equal(req.postDataJSON().qty,100);attempts++;
